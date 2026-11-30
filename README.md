@@ -61,4 +61,3 @@ The two media tools need Node.js 22 or later and a local Chrome or Edge:
 ## Licence
 
 The project code is released under the MIT licence (see `LICENSE`). Notices for included fonts, the page-turn library and case logos are in `assets/CREDITS.md` and `assets/logos/logo-provenance.md`.
-
