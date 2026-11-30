@@ -1,0 +1,74 @@
+# Implementation Plan: Final Design V2
+
+- [x] 1. Inspect the repo, existing specs and the ZIP (read-only), and diff ZIP files against the active source
+- [x] 2. Author `requirements.md`, `design.md` and `tasks.md` before any source change
+- [x] 3. Add `src/css/design-lab.css` unchanged from the ZIP (9,098 bytes, copied from the archive stream)
+- [x] 4. Link it after `responsive-coroner.css` in `index.html`; add `role="region"` to `#persistent-controls`
+- [x] 5. Evaluate the ZIP's `fitBoard`. CSS alone left 4 overlapping card pairs at 1280 px and 3 at 768 px. Merged `fitBoard`, `movedCards` and `er-scroll-note` into the repo `evidence-room.js` (verdict `<picture>` kept). Overlap is 0 at 360, 390, 768 and 1280 px
+- [x] 6. `node --check` on every `src/js` file passed. Case, final-pack and evidence-room validators passed. `check-intro-freeze.mjs` fails on a missing `main.js` marker, a failure that predates this work
+- [x] 7. Preview on `scripts/dev-server.mjs` port 8125; screenshots at 360, 390, 768 and 1280 px; no horizontal overflow in grounds, Mausoleum, book, Evidence Room or verdict
+- [x] 8. Interaction check at 1280 px and 390 px: drag, thread drag, hint, reset, zoom, tap-connect, back to book, saved progress after reload, verdict image
+- [x] 9. Record discrepancies and limits (see `docs/kiro-log.md`)
+- [x] 10. Update `docs/kiro-log.md`
+- [x] 11. (R6) Measure board height needs at 768, 1024, 1280, 1366 and 1920
+- [x] 12. (R6) `fitBoard` chooses 2-column or 3x2 layout by measurement; hides the scrollbar only when everything fits; `resetFit` for phones
+- [x] 13. (R6) Scoped `#evidence` CSS for the logo strip and the in-band label (`evidence-room.css`)
+- [x] 14. (R6) Re-verify at 360, 390, 768 and 1280: board and page overflow, overlap, clipping, controls, interactions (bitconnect and ftx)
+- [x] 15. (R6) Update `docs/kiro-log.md`
+- [x] 16. (R6) Short screens: 1024x768 and 1366x768 now fit with no board scrollbar (all eight cases). Wider 3-column cards (31.6%), 6 px gaps, 40 px logo strip, 6 px room block padding, 1.05 heading line height, 4 px card bottom padding in compact mode, and a measured label-in-band check. Text sizes unchanged (17, 18.7 and 19.9 px)
+- [x] 17. (R6) Found that the **Clue** hint line (and long status text) takes height above the board. `fitBoard` gained a third layout (3 columns without the logo strip) that is used only when the strip layout cannot fit. Worst board overflow measured during hint and status states: 0 px at 768x1024, 1024x768, 1280x800 and 1366x768
+- [x] 18. (R6) Investigated "thread drag 3/5": a probe flaw, not a regression (see `docs/kiro-log.md`). 5/5 at all four sizes with fresh pin coordinates
+- [x] 19. (R6) Final captures and measurements at 360, 390, 768, 1024, 1280 and 1366 px; validators and syntax checks run with real exit codes
+- [ ] 20. (R6, open) Not covered: heights other than 768, 800 and 1024; landscape tablet; browsers other than Chromium; a physical device; keyboard focus order in the 3-column layout. `check-intro-freeze.mjs` exits 1 and `verify-world.mjs` hangs for the owner (pre-existing, not touched)
+- [x] 21. (R7 verification) Re-ran the intro-freeze check and isolated `verify-world.mjs` screenshot output to `%TEMP%\cg-final-verification`; documented both tool failures without modifying the intro or repository screenshots.
+- [x] 22. (R7 verification) Ran production HTML/CSS local-asset scan (48 references, 0 missing), 21 JavaScript syntax checks, and five case/evidence validators (all exit 0). Audited ghost scope and assets read-only.
+- [ ] 23. (R7 open) Fresh full browser verification remains blocked: CDP `Page.enable` does not answer after target attachment, causing `browser.newPage()` to remain unsettled. Consequently all-eight-case drag/drop, automated console/navigation checks, and complete keyboard/focus coverage were not freshly verified. One compact-width focus-ring spot check passed in Chrome. Firefox headless capture timed out; WebKit was unavailable.
+- [x] 24. (2026-11-27, sound planning batch) Temporarily silence site effects, page-pull audio and intro/closing video tracks; hide the sound control; preserve all audio assets and implementation behind `AUDIO_PAUSED`. Record that this pass was not executed through Kiro because the active agent session was unrelated and its UI failed to start a new task. No tests, commit or push.
+
+## Batch 1–8 follow-through (2026-11-27)
+- [x] Batch 1: preserve implementation/assets and verify temporary site/video mute in Chrome.
+- [x] Batch 2: verify compact Grounds → Mausoleum → canonical Grounds return and consistent exit label.
+- [x] Batch 3: remove saved puzzle links, shuffle cards per mount, verify tap-to-connect and refresh reset; dispose activity listeners.
+- [x] Batch 4: check 1–4 spirit encounter plans, 10–18 second delay bounds, short duration bounds, and Grounds/Mausoleum-only scope. Live visual ghost confirmation remains open.
+- [x] Batch 5: remove Skip behavior and verify intro arrival / user-triggered Approach path without changing gate art/video.
+- [x] Batch 6: verify one visible book page indicator, compact exit wording, and add reduced-motion-aware verdict arrival animation.
+- [ ] Batch 7: configure real nomination email delivery and follow-up. Waiting for an owner-approved endpoint/service configuration; do not transmit personal data without it.
+- [x] Batch 8: archive six no-runtime-reference legacy font/logo files; preserve assets, documentation, backups, and historical material.
+- [ ] Remaining verification: visually observe a live ghost encounter; solve all eight boards end-to-end; drive the verdict reveal; verify all book page contents at target breakpoints; complete Firefox/WebKit and console/network checks.
+
+## R8 responsive entrance and exit media (2026-11-28)
+- [x] 25. Map the supplied clips and gate stills. Add responsive clip selection and the entrance poster. 54/54 headless checks at 1280×800 and 390×844.
+- [x] 26. Fast-start remux of both exit clips with `scripts/faststart-mp4.mjs`. Browser validation 14/14:
+  - Identical duration (7.93 s), dimensions, end-to-end decode, audio decoded bytes (2,473,938 and 2,473,371 B) and 32 sampled frames per clip (max channel difference 0).
+  - Cold-cache play → first frame without preload: Fast 3G 5.61→4.29 s (landscape) and 5.07→3.76 s (portrait); 4G 0.87→0.69 s and 0.79→0.61 s.
+  - With preload, equal within noise: Fast 3G 0.92→0.91 and 0.91→0.74 s; 4G 146→149 ms and 156→120 ms.
+  - Replaced `assets/closing-scene-landscape.mp4` (SHA-256 `D216FC82…`) and `assets/closing-scene-portrait.mp4` (`86787EE7…`). The signed originals (`591AA9A4…`, `E0C3AE75…`) are kept in `work/crypto-graveyard-media-originals/` and in Downloads.
+- [x] 27. Opaque exit cover, orientation-only priming, and the progress-aware 12 s stall fallback.
+- [x] 28. Resolved failures found by the stress suites:
+  - Portrait devices fetched both exit clips (prime order).
+  - A lost connection stranded the visitor in the exit room.
+  - The first, playback-only watchdog cut Fast 3G films at 1.63 s (rebuffer gaps of 13–19.8 s).
+  - Test-side defects were fixed: freshness during seeking, CDP throttling of the whole page, a too-high screenshot control limit, a Back-during-exit expectation, the arrival-stage timing wait, and a detector control that needed a 2.5 s / 20 KB/s network once fast-start primed in about 0.6 s.
+- [x] 29. Final runs on the fast-start clips, 365 checks plus the 2-check detector control, 0 failures:
+  - Full 150/150.
+  - Cold cache 121/122, where the 1 failure was the superseded control. The re-run control passed 2/2 (518 violating frames and 2.49% violet with the cover disabled).
+  - Motion 30/30.
+  - Slow 8/8.
+  - Reduced motion and tablets 55/55.
+- [x] 30. Measured Exit → film visible on fast-start clips:
+  - Primed: 1.14–1.41 s on Fast 3G and 4G (the dusk veil alone is 1.1 s).
+  - Exit pressed immediately: Fast 3G desktop 1.14 / 3.73 / 3.70 s, Fast 3G mobile 3.22 / 3.27 / 3.28 s (originals: 1.14–5.12 and 4.31–4.71 s); 4G 1.14–1.23 s.
+  - Full Fast 3G exit playback: 52–58 s, gaps up to 19.2 s, never cut off. 4G: 11–13 s.
+  - Network lost: back at the entrance in 17 s.
+- [ ] 31. Open:
+  - Real phones and tablets, Safari/iOS and Firefox, real network variability.
+  - Signed provenance is lost on the live exit clips (the originals are kept).
+  - The exit room has no Skip on very slow networks (existing design).
+  - Back during the exit transition is ignored, though the URL hash changes (pre-existing navigation).
+  - About 0.6–2.2 MB of the one entrance clip is read before ENTER.
+  - The lightning flash in the entrance has only an approximate photosensitivity screen.
+- [x] 32. (2026-11-29) Investigated moving the C2PA `uuid` box after `mdat` (`ftyp moov mdat uuid`). The candidate is media-identical: `uuid`/`mdat`/`ftyp` bytes are SHA-256-identical, 64 frames per clip are pixel-identical, and decoded audio and video bytes are equal. It was rejected because it is slower:
+  - Unprimed start: Fast 3G 4317→4717 and 3783→4373 ms; 4G 724→767 and 617→710 ms.
+  - Index readiness: +95 to +612 ms.
+  - Cause: Chrome fetches the file tail (the trailing `uuid`) before playback.
+  - The live clips are unchanged, and the six-viewport journeys were not run because the gate failed. A faster unprimed start needs an owner re-export.

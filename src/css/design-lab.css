@@ -1,0 +1,98 @@
+/* Design Lab V1: final cascade, deliberately separate from production. */
+:root{--color-void-black:#0b0c0e;--color-deep-charcoal:#191b1e;--color-cemetery-purple:#303236;--color-haunted-violet:#55575b;--color-moonlight-lavender:#b8b6b2;--color-blood-red:#702d32;--color-antique-gold:#b49a64;--color-aged-parchment:#c8b899;--color-bone-ivory:#e5ded0;--color-fog-grey:#a5a19a;--lab-ink:#29231d;--lab-hover:#893c42;--lab-focus:#e1c78e;--lab-rail:76px;--lab-button:clamp(20px,1.2vw + 12px,26px)}
+html{font-size:clamp(16px,15px + .2vw,18px)}
+body{background:var(--color-void-black);color:var(--color-bone-ivory)}
+:is(.world-button,.world-control,.parchment__action,.scene-return,.mv-investigate,.mv-controls button,.mv-close,.er-controls button,.er-inspect,.er-handle,.er-dialog button,.er-exit,.cinematic__skip,.nav-toggle,.book-open){background:#191b1e!important;color:#e5ded0!important;border:1px solid #b49a64!important;border-radius:4px!important;min-height:44px;min-width:44px;font-size:var(--lab-button);line-height:1.1;box-shadow:0 3px 9px #0006!important;text-shadow:none!important;transition:background .15s,border-color .15s,box-shadow .15s,filter .15s;cursor:pointer}
+:is(.world-button--primary,.parchment__action--primary,.mv-investigate,.er-finish,.book-open){background:#702d32!important;color:#f3e8d6!important;border:1px solid #b49a64!important}
+@media(hover:hover){:is(.world-button,.world-control,.parchment__action,.scene-return,.mv-investigate,.mv-controls button,.mv-close,.er-controls button,.er-inspect,.er-handle,.er-dialog button,.er-exit,.cinematic__skip,.nav-toggle,.book-open):hover:not(:disabled){background:#3d4045!important;border-color:#e1c78e!important;box-shadow:0 0 12px #b49a6433!important}:is(.world-button--primary,.parchment__action--primary,.mv-investigate,.er-finish,.book-open):hover:not(:disabled){background:#893c42!important}}
+button:active:not(:disabled){filter:brightness(.86)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e1c78e!important;outline-offset:3px!important}button:disabled{opacity:.55;cursor:not-allowed!important}button[hidden]{display:none!important}
+.persistent-controls{inset:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto!important}.persistent-controls .world-control{min-height:44px!important;min-width:44px!important;font-size:clamp(18px,1.3vw,22px);padding:6px 10px!important}.persistent-controls #world-sound{width:44px!important;padding:6px!important}.persistent-controls [aria-pressed=true]{border-color:#e1c78e!important;background:#34312a!important;color:#f3e8d6!important}.persistent-controls__right{gap:6px!important}
+.room-mausoleum .mv-layout{padding-top:var(--lab-rail);gap:16px}.mv-header h1{font-size:clamp(36px,4vw,64px);margin:0;text-align:center}.mv-header{min-height:48px}.mv-controls button{font-size:32px}.mv-nominate{border:1px solid #b49a64;border-radius:4px;background:#191b1ee8;color:#e5ded0}.mv-nominate:hover{background:#303236}.mv-dialog,.er-dialog{border-color:#8a7350;color:#29231d}.mv-dialog input,.mv-dialog textarea{font-size:20px;min-height:44px}.mv-dialog label{font-size:20px}.mv-dialog h2{font-size:36px}.mv-close{float:right}.room-mausoleum .mv-side .plaque__line,.plaque__comment,.parchment__line{font-size:clamp(19px,1.2vw + 9px,24px);line-height:1.35}.mv-investigate{padding:10px 16px}.mv-grave:focus-visible{outline-offset:-4px!important}
+#evidence > .evidence-room-root{top:var(--lab-rail)}#evidence .er-room{background:#191b1ef5;border-color:#766b57}.er-room h2{font-size:clamp(32px,3vw,48px)}.er-room .er-card h3{font-size:clamp(20px,1.5vw,24px);line-height:1.12}.er-room .er-card p{font-size:clamp(17px,1.15vw,20px);line-height:1.28}.er-room .er-card small{font-size:14px}.er-room .er-inspect,.er-room .er-handle{font-size:18px;min-height:44px}.er-room .er-card{padding-top:50px}.er-room .er-pin{color:#f3e8d6;background:#702d32;border-color:#b49a64}.er-room .er-pin[aria-pressed=true]{outline:3px solid #e1c78e}.er-controls button{font-size:clamp(18px,1.2vw,22px);padding:6px 10px}.er-status,.er-hint{font-size:20px;color:#e5ded0}.er-paper{color:#29231d}.er-paper h2{font-size:clamp(32px,4vw,54px)}.er-cause{font-size:clamp(24px,2.6vw,36px)}.er-complete{font-size:18px}.er-exit{bottom:max(12px,env(safe-area-inset-bottom));right:12px}.er-verdict{padding-top:var(--lab-rail);padding-bottom:76px}.archive-book-stage{top:var(--lab-rail)}.archive-book-stage .book-controls .world-button{font-size:clamp(18px,1.3vw,24px);min-height:44px}.grabfold-page-content{overflow:auto!important;overscroll-behavior:contain}.world-veil{background:#0b0c0e}.world-veil span{background:radial-gradient(ellipse at 50% 60%,#a5a19a44,transparent 65%)}.world-veil span+span{background:radial-gradient(ellipse at 20% 40%,#77777744,transparent 60%)}.world-veil[data-kind=verdict]{background:#0b0c0e}.world-veil[data-kind=verdict] span{opacity:.2}
+@media(max-width:767px){:root{--lab-rail:68px}.persistent-controls .world-control{font-size:18px}.persistent-controls .world-exit span{font-size:18px}.room-mausoleum .mv-layout{padding:var(--lab-rail) 10px 12px}.mv-header h1{font-size:36px}.mv-header{gap:8px}.mv-graves{height:clamp(200px,36dvh,350px)}.er-room .er-card h3{font-size:20px}.er-room .er-card p{font-size:18px}.er-room .er-card small{font-size:13px}.er-controls button{font-size:18px;padding:5px 8px}.er-status,.er-hint{font-size:18px}#evidence .er-feedback{flex:0 0 auto;height:auto;min-height:0;max-height:22dvh}.er-verdict{padding:var(--lab-rail) 12px 76px}.er-paper{padding:16px}.er-verdict>img{object-position:32% center}.room-grounds .grounds-note{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));max-height:46dvh;overflow:auto}.room-grounds .grounds-note .parchment__line{font-size:20px}.room-grounds .grounds-note .parchment__action--primary{min-height:44px;min-width:0;width:100%}.archive-book-stage .book-controls .world-button{padding:5px 8px}.er-dialog{border-radius:4px 4px 0 0}}
+@media(max-height:500px) and (orientation:landscape){:root{--lab-rail:60px}.room-grounds .grounds-note{max-height:48dvh;overflow:auto}.er-verdict{align-items:flex-start}.er-paper{margin-bottom:60px}.mv-graves{min-height:180px}.er-controls button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){button,.world-veil,.app-scene{transition:none!important}}
+/* V2 responsive type scale and scene refinements. */
+:root{--lab-title:clamp(44px,5.85vw,80px);--lab-heading:clamp(36px,4.1vw,56px);--lab-section:clamp(28px,2.93vw,40px);--lab-card:clamp(24px,2.2vw,30px);--lab-body:clamp(17px,1.46vw,20px);--lab-secondary:clamp(14px,1.17vw,16px);--lab-button:clamp(22px,1.9vw,26px)}
+.mv-header h1,.info-scene__panel h2{font-size:var(--lab-heading)}
+.room-mausoleum .mv-side .plaque__title{font-size:var(--lab-section)}
+.room-mausoleum .mv-side .plaque__line,.room-mausoleum .mv-side .plaque__comment,.info-scene__panel p{font-size:var(--lab-body);line-height:1.4}
+.coroner-dialogue #opening-dialogue-text{font-size:clamp(18px,1.61vw,22px);line-height:1.45}
+.coroner-dialogue .eyebrow,.mv-nominate small{font-size:var(--lab-secondary)}
+.er-room,.er-room *,.er-verdict,.er-verdict *{font-family:'Jolly Lodger',serif!important}
+.er-room .er-card small{font-size:14px;letter-spacing:.02em}
+.er-room .er-card h3{font-size:clamp(20px,1.6vw,24px);font-weight:400}
+.er-room .er-card p{font-size:var(--lab-body);line-height:1.25}
+.er-room .er-card{padding:46px 10px 8px;min-height:0}
+.er-room .er-card .er-inspect{padding:4px 10px}
+.er-room .er-hub strong{font-size:var(--lab-card)}
+.er-feedback{flex:0 0 auto;max-height:20dvh;overflow:auto}
+.er-viewport{scrollbar-color:#b49a64 #191b1e;scrollbar-width:auto}
+.er-scroll-note{font-size:14px;text-align:center;color:#e5ded0;margin:0;flex:none;order:2}
+.er-paper{padding:clamp(16px,2.5vw,36px)}
+.er-cause{line-height:1.25;font-weight:400}
+.grabfold-copy,.grabfold-timeline,.grabfold-list{font-size:clamp(17px,1.32vw,19px);line-height:1.45}
+.grabfold-page-title{font-size:clamp(22px,2vw,28px)}
+#book .grabfold-page-content .grabfold-page-title{font-size:clamp(22px,2vw,28px)}
+#evidence .er-dialog .er-label{font-size:var(--lab-secondary)}
+.casebook-shell{flex:1 1 0;min-height:0;margin:0 auto}
+.archive-book-stage .book-controls{flex-shrink:0}
+@media(min-width:768px){.er-field{min-width:0;height:100%;min-height:0}.er-room .er-card{width:30%;padding-top:44px}.er-room .er-card p,.er-room .er-card h3{margin:3px 0}.er-room .er-hub{left:34%;width:32%;top:36%;height:28%}.er-room .er-hub img{height:clamp(45px,10vh,90px)}.er-room h2{font-size:clamp(32px,3vw,44px);margin:0}.er-status,.er-hint{margin:2px 0;font-size:18px}}
+@media(max-width:767px){.er-room .er-card p{font-size:17px}.er-scroll-note{order:1}.er-room h2{font-size:30px}.mv-header h1{margin:0;font-size:36px}.mv-header{gap:8px}.grabfold-copy,.grabfold-timeline,.grabfold-list{font-size:17px}.grabfold-page-title{font-size:22px}.er-paper{width:min(100%,480px)}}
+
+/* ENTER IF YOU DARE (#begin-cinematic): the one authoritative decorative rule.
+   Realistic stone slab: the artwork is assets/enter-gate-stone.png (1688x932, opaque; the slab with
+   its iron corner plates sits at about x 44-1644, y 146-728 on black, i.e. 1600x582, 2.75:1). The button takes the
+   slab's own proportion and the background is cropped to the slab, so the artwork is scaled uniformly (no stretching,
+   no black margin). Width: about 92vw on phones, capped at 720px, and limited by viewport height on short screens.
+   The label scales with the slab and stays between the corner plates.
+   Layout, centring and the enter fade stay in gate-cinematic.css. !important is used only to beat the
+   global Jolly Lodger font rule and the global focus-ring rule; everything else wins on the id selector. */
+#begin-cinematic.cinematic-enter{
+  --slab-w:min(60vw,360px,55dvh);
+  width:var(--slab-w);height:auto;aspect-ratio:1600/582;min-width:0;min-height:0;padding:0 calc(var(--slab-w) * .1);
+  font-family:var(--font-display)!important;font-weight:400;font-size:calc(var(--slab-w) * .102);line-height:1;letter-spacing:.09em;white-space:nowrap;
+  color:#e7ddcf;text-shadow:0 2px 1px #100d16,0 0 8px rgb(16 13 22 / .95),0 0 2px #100d16;
+  border:0;border-radius:0;box-shadow:none;
+  background:#2b2928 url("../../assets/enter-gate-stone.png") 50% 41.75% / 105.5% 160.14% no-repeat;
+  filter:drop-shadow(0 8px 14px rgb(16 13 22 / .85));
+  -webkit-tap-highlight-color:rgb(184 50 58 / .35);
+  cursor:pointer;
+  transition:opacity .34s ease,transform .34s ease,filter .2s ease,color .2s ease,text-shadow .2s ease,translate .16s ease;
+}
+#begin-cinematic.cinematic-enter::before,#begin-cinematic.cinematic-enter::after{content:none}
+/* Desktop hover: brighter stone and fissures, restrained red glow, slight lift. */
+@media(hover:hover){#begin-cinematic.cinematic-enter:hover:not(:disabled){
+  color:#ff3b30;text-shadow:0 2px 1px #100d16,0 0 6px rgb(255 59 48 / .9),0 0 16px rgb(220 30 30 / .75);
+  filter:brightness(1.14) contrast(1.08) drop-shadow(0 0 16px rgb(184 50 58 / .5)) drop-shadow(0 10px 16px rgb(16 13 22 / .85));
+  translate:0 -3px;
+}}
+/* Keyboard focus: the site's gold focus ring plus the hover glow. */
+#begin-cinematic.cinematic-enter:focus-visible{
+  outline:3px solid #e1c78e!important;outline-offset:5px!important;
+  color:#ff3b30;text-shadow:0 2px 1px #100d16,0 0 6px rgb(255 59 48 / .9),0 0 16px rgb(220 30 30 / .75);
+  filter:brightness(1.14) contrast(1.08) drop-shadow(0 0 16px rgb(184 50 58 / .5)) drop-shadow(0 10px 16px rgb(16 13 22 / .85));
+}
+/* Press (touch and mouse): pressed in, darker stone, red flare. The tap highlight above also covers touch
+   browsers that do not apply :active without a touchstart listener (iOS Safari). */
+#begin-cinematic.cinematic-enter:active:not(:disabled){
+  text-shadow:0 1px 1px #100d16,0 0 8px rgb(16 13 22 / .95),0 0 2px #100d16;
+  filter:brightness(.88) contrast(1.12) drop-shadow(0 0 20px rgb(200 50 55 / .7)) drop-shadow(0 3px 5px rgb(16 13 22 / .9));
+  translate:0 3px;
+}
+/* Reduced motion: no lift, press offset or animated transitions; the colour feedback stays. */
+@media(prefers-reduced-motion:reduce){
+  #begin-cinematic.cinematic-enter{transition:none}
+  #begin-cinematic.cinematic-enter:hover:not(:disabled),#begin-cinematic.cinematic-enter:active:not(:disabled){translate:none}
+}
+/* Back to Mausoleum label uses the existing primary-label ivory. Colour only; id beats the shared :is(.world-button,…) !important rule. */
+#book-back-mausoleum{color:#f3e8d6!important}
+/* Typography pass: bring text that rendered below the V2 type scale up to it (secondary 14-16px, button 22-26px). */
+#cemetery #approach-mausoleum{font-size:var(--lab-button)}
+#cemetery .cinematic__skip{font-size:max(15px,clamp(.85rem,1vw,1rem))}
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) #world-exit{font-size:max(14px,.8rem)}
+.room-mausoleum .mv-side .plaque__eyebrow{font-size:var(--lab-secondary)}
+.room-mausoleum .mv-inscription{font-size:clamp(14px,2.5cqw,1.5rem)}
+.grabfold-kicker{font-size:var(--lab-secondary)}
+.grabfold-cover .cover-case-name{font-size:clamp(14px,1.2vw,1.05rem)}
+.grabfold-cover .book-open{font-size:var(--lab-button)}

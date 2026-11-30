@@ -1,0 +1,29 @@
+CRYPTO GRAVEYARD — VISUAL INTEGRATION PACK
+
+This package is based on Crypto-Graveyard-Complete.zip and integrates the latest supplied visual references.
+
+INSTALL (Windows PowerShell)
+1. Keep your existing repository backup and migration branch.
+2. Download this ZIP.
+3. Open PowerShell and run:
+
+$root = "C:\dev\crypto-graveyard"
+$zip = "$HOME\Downloads\Crypto-Graveyard-Visual-Integration.zip"
+Expand-Archive -LiteralPath $zip -DestinationPath $root -Force
+Set-Location $root
+node scripts\dev-server.mjs 8080
+
+4. Open http://127.0.0.1:8080/
+
+The archive does not contain or replace .git. It overlays project files and assets only.
+
+VISUAL UPDATES
+- Updated mausoleum artwork.
+- Updated open casebook reference artwork and added a cover reference.
+- Updated evidence-board reference artwork.
+- Added the transparent ghost as a separate, brief, irregular-interval Halloween scare visual.
+- The ghost is not the Coroner.
+- Changed the mausoleum plaque wording from “Last examined” to “Selected case”.
+
+IMPORTANT
+This is a visual-integration package based on the supplied project archive, not a claim that every interaction has been independently browser-tested. Launch locally and report anything you want adjusted.

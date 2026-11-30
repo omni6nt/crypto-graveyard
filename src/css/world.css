@@ -1,0 +1,406 @@
+/*
+ * world.css — shared world layer: global controls (sound, exit), fog veil,
+ * art plates, hotspots, parchment dialogue and buttons.
+ * Colours come from tokens.css only. Room-specific styles are in rooms.css.
+ */
+
+/* ── Global controls ───────────────────────────────────────────────────── */
+.world-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-deep-charcoal);
+  color: var(--color-bone-ivory);
+  border: 1px solid var(--color-antique-gold);
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+body[data-current-scene="cemetery"] .site-header, body[data-current-scene="departure"] .site-header { display:none !important; }
+.world-control:hover { background-color: var(--color-cemetery-purple); }
+
+/* Icons must never size from their container: fixed, small, no shrink. */
+.world-exit__icon,
+.world-sound__icon {
+  flex: 0 0 auto;
+  width: 1.375rem;
+  height: 1.375rem;
+  display: block;
+}
+
+.world-exit { flex: 0 0 auto; }
+
+/* Sound control: compact, fixed, bottom-left, above every scene. */
+.world-sound {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 60;
+  width: auto;
+  max-width: 11rem;
+  background-color: rgb(27 23 34 / 92%);
+}
+.world-sound__mute { display: inline; }
+.world-sound__waves { display: none; }
+.world-sound[aria-pressed="true"] .world-sound__mute { display: none; }
+.world-sound[aria-pressed="true"] .world-sound__waves { display: inline; }
+.world-sound[hidden] { display: none; }
+
+
+/* Ghost encounters (ghost-encounters.js): one non-interactive layer above the
+   scenes and below the control rail (z-index 120). Grounds and mausoleum only. */
+.wraith-flight-layer { position:fixed; inset:0; z-index:100; overflow:hidden; pointer-events:none; }
+.ghost-encounter-canvas { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+
+/* A larger reading spread and page numbers that stay centered under the book. */
+.casebook-shell { width:min(96vw,102rem); height:min(84vh,calc(100dvh - 6.3rem)); }
+.grabfold-book--mobile { display:none !important; }
+.archive-book-stage .book-controls { width:min(82rem,96%); }
+#book-page-indicator { min-width:9rem; text-align:center; font-size:clamp(.9rem,1.3vw,1.1rem); letter-spacing:.08em; }
+.grabfold-case-logo { width:clamp(4rem,8vw,7rem); font-weight:800; text-shadow:0 1px #fff9; }
+.grabfold-page { padding:clamp(.8rem,2vw,1.8rem); }
+.grabfold-copy { font-size:clamp(.82rem,1.15vw,1.08rem); line-height:1.55; }
+.grabfold-page-title { font-size:clamp(1.15rem,1.8vw,1.7rem); }
+.grabfold-kicker,.grabfold-stamp { font-size:clamp(.72rem,.9vw,.86rem); }
+.grabfold-list,.grabfold-timeline { font-size:clamp(.76rem,1vw,.96rem); line-height:1.45; }
+.grabfold-list li,.grabfold-timeline li { margin-bottom:.6rem; }
+.grabfold-source-list { max-height:calc(100% - 4rem); overflow:auto; padding-right:.5rem; }
+.grabfold-page { position:relative; }
+.grabfold-folio { position:absolute; bottom:.45rem; right:.8rem; left:auto; color:#795b36; font:700 .78rem/1 var(--font-narrative); }
+.grabfold-page.is-left-page .grabfold-folio { left:.8rem; right:auto; }
+.grabfold-mobile-blank { background:linear-gradient(90deg,#c4a579,#ead8b8 12%,#f0e2c6 88%,#c4a579); }
+/* Single-page book on phones and portrait tablets; the two-page spread stays for landscape tablets and desktop.
+   Keep this query in step with SINGLE_PAGE_BOOK in src/js/world/archive.js. */
+@media(max-width:639px),(orientation:portrait) and (max-width:1024px) {
+  .grabfold-book--desktop { display:none !important; }
+  .grabfold-book--mobile { display:block !important; }
+  .casebook-shell { width:98vw; height:min(84vh,calc(100dvh - 5.8rem)); }
+  .grabfold-mobile-blank { display:none; }
+  .grabfold-book--mobile .grabfold-folio { left:auto; right:.8rem; }
+}
+@media(max-width:700px) {
+  .casebook-shell { width:98vw; height:min(82vh,calc(100dvh - 5.5rem)); }
+  .grabfold-page { padding:clamp(.55rem,2.2vw,.8rem); }
+  .grabfold-copy { font-size:clamp(.78rem,2.5vw,.95rem); line-height:1.38; }
+  .grabfold-page-title { font-size:clamp(1rem,3.4vw,1.28rem); }
+  .grabfold-list,.grabfold-timeline { font-size:clamp(.7rem,2.2vw,.85rem); }
+}
+@media(prefers-reduced-motion:reduce) { .ghost-encounter-canvas { display:none !important; } }
+
+@media(max-width:480px) {
+  .world-sound { left:.65rem; }
+  .world-sound { bottom:.65rem; }
+}
+
+/* ── Fog veil used for room transitions ────────────────────────────────── */
+.world-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--color-void-black);
+  transition: opacity .5s ease, visibility .5s;
+}
+.world-veil.is-covering { opacity: 1; visibility: visible; }
+.world-veil[data-kind="dusk"] { transition-duration: 1s; }
+.world-veil[data-kind="thread"] { background:#08070a; transition-duration:.62s; }
+.world-veil span {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(ellipse at 50% 60%, rgb(184 162 214 / 22%), transparent 65%);
+}
+.world-veil span + span { background: radial-gradient(ellipse at 20% 40%, rgb(112 71 163 / 28%), transparent 60%); }
+
+/* The casebook thread pulls the next room in from the edge it reaches. */
+.app-scene.is-thread-pulling {
+  z-index:3;
+  animation:case-thread-pull-in .96s cubic-bezier(.18,.76,.18,1) both;
+  transform-origin:right center;
+  will-change:clip-path,transform,filter;
+}
+@keyframes case-thread-pull-in {
+  0% { clip-path:inset(0 0 0 100%); transform:translate3d(12vw,0,0) scale(.985); filter:brightness(.42); }
+  58% { clip-path:inset(0 0 0 24%); transform:translate3d(2.5vw,0,0) scale(.996); filter:brightness(.78); }
+  82% { clip-path:inset(0); transform:translate3d(-.6vw,0,0); filter:brightness(1.08); }
+  100% { clip-path:inset(0); transform:none; filter:none; }
+}
+
+/* ── World scenes and art plates ───────────────────────────────────────── */
+.world-scene { background: var(--color-void-black); color: var(--color-bone-ivory); }
+.scene-camera { position: absolute; inset: 0; overflow: hidden; }
+.art-plate { position: absolute; left: 0; top: 0; }
+.art-plate__img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.scene-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(16 13 22 / 80%) 100%);
+}
+.fog { position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; opacity: .5;
+  background: linear-gradient(0deg, rgb(184 162 214 / 22%), transparent); }
+.fog--far { height: 60%; opacity: .35; }
+
+/* Glows sit on the plate in percentages, so they stay on the painting. */
+.lantern-glow, .moon-glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.lantern-glow { width: 7%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgb(177 138 83 / 45%), transparent 70%); }
+.lantern-glow--left { left: 39.5%; top: 33%; }
+.lantern-glow--right { left: 88%; top: 32%; }
+.moon-glow { left: 73.5%; top: 10%; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgb(184 162 214 / 30%), transparent 70%); }
+
+/* Hotspot over the chapel door. */
+.hotspot {
+  position: absolute; left: 68.5%; top: 41%;
+  transform: translate(-50%, -50%);
+  min-width: 44px; min-height: 44px;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  padding: 0; background: none; border: 0; color: var(--color-bone-ivory); cursor: pointer;
+}
+.hotspot__halo { width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  border: 2px solid var(--color-antique-gold);
+  background: radial-gradient(circle, rgb(177 138 83 / 35%), transparent 70%); }
+.hotspot__label { padding: var(--space-1) var(--space-2); background: rgb(16 13 22 / 88%);
+  border: 1px solid var(--color-antique-gold); font-family: var(--font-ui); font-size: var(--text-sm); white-space: nowrap; }
+.hotspot:hover .hotspot__halo { background: radial-gradient(circle, rgb(177 138 83 / 60%), transparent 70%); }
+
+/* ── Scene HUD ─────────────────────────────────────────────────────────── */
+.scene-hud { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.scene-hud > * { pointer-events: auto; }
+.room-title { position: absolute; top: var(--space-4); left: var(--space-4); max-width: calc(100% - 2rem);
+  padding: var(--space-2) var(--space-4); background: rgb(16 13 22 / 80%); border-left: 3px solid var(--color-antique-gold); }
+.room-title__eyebrow { margin: 0; font-family: var(--font-ui); font-size: var(--text-xs); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--color-aged-parchment); }
+.room-title h2 { font-size: var(--text-2xl); }
+
+/* ── Parchment (inline notes, theatre card, dialog) ────────────────────── */
+.parchment { color: var(--color-void-black); }
+.parchment__paper {
+  position: relative; padding: var(--space-5) var(--space-6);
+  background: var(--color-aged-parchment); color: var(--color-void-black);
+  border: 1px solid var(--color-antique-gold); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 55%);
+}
+.parchment__paper h2, .parchment__paper h3 { color: var(--color-void-black); }
+.parchment__eyebrow { margin: 0 0 var(--space-2); font-family: var(--font-ui); font-size: var(--text-xs);
+  font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-blood-red); }
+.parchment__line, .parchment__body p { margin: 0 0 var(--space-3); font-family: var(--font-narrative); font-size: var(--text-sm); line-height: 1.7; }
+.parchment__status { margin: 0 0 var(--space-3); font-family: var(--font-ui); font-size: var(--text-sm); }
+.parchment__title { margin: 0 0 var(--space-3); font-size: var(--text-2xl); }
+.parchment__seal { position: absolute; top: var(--space-3); right: var(--space-3); width: 2rem; height: 2rem;
+  display: grid; place-items: center; border-radius: 50%; background: var(--color-blood-red);
+  color: var(--color-bone-ivory); font-family: var(--font-display); }
+.parchment__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.parchment__action {
+  min-height: 44px; padding: var(--space-2) var(--space-4);
+  background: transparent; color: var(--color-void-black);
+  border: 1px solid var(--color-void-black); border-radius: 2px;
+  font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+}
+.parchment__action:hover { background: rgb(16 13 22 / 10%); }
+.parchment__action--primary { background: var(--color-blood-red); color: var(--color-bone-ivory); border-color: var(--color-blood-red); }
+.parchment__action--primary:hover { background: var(--color-blood-red); filter: brightness(1.15); }
+.parchment :focus-visible { outline-color: var(--color-void-black); }
+
+.parchment-dialog { width: min(34rem, calc(100% - 2rem)); padding: 0; border: 0; background: transparent; color: var(--color-void-black); }
+.parchment-dialog::backdrop { background: rgb(16 13 22 / 75%); }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.world-button {
+  min-height: 44px; padding: var(--space-2) var(--space-4);
+  background: linear-gradient(180deg,#7b2930,#36131b); color: var(--color-bone-ivory);
+  border: 1px solid var(--color-antique-gold); border-radius: 2px;
+  font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+}
+.world-button:hover { filter: brightness(1.15); box-shadow:0 0 1rem #c49146a6,inset 0 1px #fff5; }
+.world-button--ghost { background: rgb(16 13 22 / 85%); }
+.world-button--small { min-height: 44px; }
+
+/* ── Motion ────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .world-veil { transition: none; }
+  .app-scene.is-thread-pulling { animation:none; clip-path:none; transform:none; filter:none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+
+/* Update v3: quiet header on Cemetery Grounds; preserve brand, tagline and Exit. */
+body[data-current-scene="grounds"] .site-nav { display:none !important; }
+body[data-current-scene="grounds"] .site-header {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:nowrap; gap:.75rem; min-height:54px; padding:.35rem clamp(.65rem,2vw,1.25rem);
+  background:rgba(16,13,22,.88); border-bottom:1px solid rgba(177,138,83,.38);
+}
+body[data-current-scene="grounds"] .site-brand { gap:.08rem; }
+body[data-current-scene="grounds"] .site-name {
+  font-family:var(--font-title); font-size:clamp(1.15rem,2vw,1.55rem);
+  line-height:1.05; color:var(--color-aged-parchment);
+}
+body[data-current-scene="grounds"] .site-tagline {
+  display:block; font-family:var(--font-narrative); font-size:.72rem; line-height:1.15;
+  color:#c8b89a;
+}
+body[data-current-scene="grounds"] #world-exit {
+  display:inline-flex; min-height:38px; padding:.35rem .7rem; font-size:.8rem;
+}
+body[data-current-scene="grounds"] #world-exit .world-exit__icon { width:1rem; height:1rem; }
+
+
+/* The entrance cinematic hides the global header until the Coroner reaches the Grounds. */
+body[data-current-scene="cemetery"] .site-header { display:none !important; }
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) .site-header {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:nowrap; gap:.75rem; min-height:54px; padding:.35rem clamp(.65rem,2vw,1.25rem);
+  background:rgba(16,13,22,.88); border-bottom:1px solid rgba(177,138,83,.38);
+}
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) .site-nav { display:none !important; }
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) .site-brand { gap:.08rem; }
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) .site-name {
+  font-family:var(--font-title); font-size:clamp(1.15rem,2vw,1.55rem);
+  line-height:1.05; color:var(--color-aged-parchment);
+}
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) .site-tagline {
+  display:block; font-family:var(--font-narrative); font-size:.72rem; line-height:1.15;
+  color:#c8b89a;
+}
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) #world-exit {
+  display:inline-flex; min-height:38px; padding:.35rem .7rem; font-size:.8rem;
+}
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) #world-exit .world-exit__icon {
+  width:1rem; height:1rem;
+}
+
+/* Persistent navigation/control rail: always above scenes, never in document flow. */
+.site-header { display:none !important; }
+.persistent-controls { position:fixed; z-index:120; inset: max(.65rem, env(safe-area-inset-top)) .75rem auto .75rem; display:flex; align-items:center; justify-content:space-between; gap:.65rem; pointer-events:none; }
+.persistent-controls > *, .persistent-controls__right > * { pointer-events:auto; }
+.persistent-controls__right { display:flex; align-items:center; gap:.45rem; }
+.persistent-controls .world-control { min-height:40px; padding:.4rem .7rem; border-radius:4px; background:rgba(16,13,22,.9); backdrop-filter:blur(8px); box-shadow:0 2px 12px #0008; font-size:clamp(.9rem,1vw,1.05rem); }
+.persistent-controls .world-exit { display:inline-flex; }
+.persistent-controls .world-back:disabled { opacity:.35; cursor:not-allowed; }
+.world-sound { position:static; left:auto; bottom:auto; max-width:none; }
+body[data-current-scene="cemetery"] .persistent-controls { display:flex; }
+body[data-current-scene="departure"] .persistent-controls .world-exit { opacity:.45; pointer-events:none; }
+@media(max-width:600px) {
+ .persistent-controls { inset:max(.4rem,env(safe-area-inset-top)) .4rem auto .4rem; gap:.3rem; }
+ .persistent-controls__right { gap:.3rem; }
+ .persistent-controls .world-control { min-height:36px; padding:.3rem .48rem; font-size:.85rem; }
+ .persistent-controls .world-exit span { display:none; }
+ .persistent-controls .world-exit__icon { width:1.1rem; height:1.1rem; }
+ .world-sound__label { font-size:0; }
+}
+
+
+/* Persistent control bar: a single, predictable home for the global controls. */
+.persistent-controls {
+  position: fixed; z-index: 120;
+  inset: max(.65rem, env(safe-area-inset-top)) .75rem auto .75rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .65rem; pointer-events: none;
+}
+.persistent-controls > *, .persistent-controls__right > * { pointer-events: auto; }
+.persistent-controls__right { display: flex; align-items: center; gap: .45rem; }
+.persistent-controls .world-control {
+  position: static; inset: auto; left: auto; bottom: auto; z-index: auto;
+  min-height: 40px; width: auto; max-width: none; padding: .4rem .7rem;
+  border-radius: 4px; background: rgba(16,13,22,.92);
+  backdrop-filter: blur(8px); box-shadow: 0 2px 12px #0008;
+  font-size: clamp(.9rem, 1vw, 1.05rem);
+}
+.persistent-controls .world-exit { display: inline-flex; }
+.persistent-controls .world-back:disabled { opacity: .35; cursor: not-allowed; }
+
+/* Back is absent during both the opening and closing cinematic sequences. */
+body[data-current-scene="cemetery"] #world-back,
+body[data-current-scene="departure"] #world-back { display: none !important; }
+body[data-current-scene="departure"] #world-exit { display: none !important; }
+
+@media (max-width: 640px) {
+  .persistent-controls { inset: max(.4rem, env(safe-area-inset-top)) .4rem auto .4rem; gap: .3rem; }
+  .persistent-controls__right { gap: .3rem; }
+  .persistent-controls .world-control { min-height: 38px; padding: .3rem .48rem; font-size: .85rem; }
+  .persistent-controls .world-exit span { display: none; }
+  .persistent-controls .world-exit__icon { width: 1.1rem; height: 1.1rem; }
+}
+
+
+/* Final unified controls: one right-aligned rail, no Back control, no duplicate
+   cinematic sound control. Sound and Scares are always available. */
+.persistent-controls {
+  inset: max(.7rem, env(safe-area-inset-top)) .8rem auto auto !important;
+  width: auto;
+  display: flex !important;
+  justify-content: flex-end !important;
+  pointer-events: none;
+}
+.persistent-controls__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  pointer-events: auto;
+}
+.persistent-controls .world-control {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 42px;
+  width: auto;
+  padding: .45rem .7rem;
+}
+.persistent-controls #world-sound {
+  width: 44px;
+  min-width: 44px;
+  padding: .45rem;
+}
+.persistent-controls #world-sound .world-sound__icon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.persistent-controls #world-exit { display: none !important; }
+body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) #world-exit {
+  display: inline-flex !important;
+}
+body:not([data-current-scene="cemetery"]):not([data-current-scene="departure"]) #world-exit {
+  display: inline-flex !important;
+}
+body.is-departing #world-exit,
+body[data-current-scene="departure"] #world-exit { display: none !important; }
+body[data-current-scene="cemetery"] .persistent-controls,
+body[data-current-scene="departure"] .persistent-controls {
+  display: flex !important;
+}
+.persistent-controls .world-sound__label { display: none !important; }
+.persistent-controls .world-sound__waves { display: none; }
+.persistent-controls .world-sound__mute { display: inline; }
+.persistent-controls #world-sound[aria-pressed="true"] .world-sound__waves { display: inline; }
+.persistent-controls #world-sound[aria-pressed="true"] .world-sound__mute { display: none; }
+.persistent-controls .world-exit { gap:.38rem; white-space:nowrap; }
+.persistent-controls .world-exit span { position:static !important; display:inline !important; width:auto !important; height:auto !important; overflow:visible !important; clip:auto !important; clip-path:none !important; white-space:nowrap; }
+.cinematic-sound, #world-back { display: none !important; }
+
+@media (max-width: 640px) {
+  .persistent-controls {
+    inset: max(.45rem, env(safe-area-inset-top)) .45rem auto auto !important;
+  }
+  .persistent-controls__right { gap: .32rem; }
+  .persistent-controls .world-control {
+    min-height: 38px;
+    min-width: 38px;
+    padding: .32rem .48rem;
+    font-size: .85rem;
+  }
+  .persistent-controls #world-sound { width: 40px; min-width: 40px; }
+  .persistent-controls .world-exit span { display: inline !important; }
+}
+/* Sound paused: the icon stays visible but reads as inactive. */
+.persistent-controls #world-sound[aria-disabled="true"] { opacity: .65; cursor: not-allowed; }

@@ -19,7 +19,7 @@
     ]
   },
   "incident": {
-    "description": "UST de-pegged from the dollar in May 2022. The SEC's trial summary states that UST and Terraform's other tokens then fell close to zero, wiping out more than $40 billion in combined market value nearly overnight. The SEC's amended complaint describes the algorithm failing to maintain the peg after large UST sales beginning around May 7, 2022. LFG's own audit reports substantial UST purchases and transfers of bitcoin to trading firms during May 8–12 in an attempt to defend the peg. On April 5, 2024, a jury found Terraform and Do Kwon liable for securities fraud; on June 12, 2024, a final consent judgment followed. In December 2025, Do Kwon was sentenced to 15 years in the separate U.S. criminal case.",
+    "description": "UST lost its peg to the dollar in May 2022. The SEC's trial summary states that UST and Terraform's other tokens then fell close to zero, wiping out more than $40 billion in combined market value nearly overnight. The SEC's amended complaint describes the algorithm failing to maintain the peg after large UST sales beginning around May 7, 2022. LFG's own audit reports substantial UST purchases and transfers of bitcoin to trading firms from May 8 to 12 in an attempt to defend the peg. On April 5, 2024, a jury found Terraform and Do Kwon liable for securities fraud; on June 12, 2024, a final consent judgment followed. In December 2025, Do Kwon was sentenced to 15 years in the separate U.S. criminal case.",
     "claimType": "court_finding",
     "sourceIds": [
       "terra-luna-src-001",
@@ -164,7 +164,7 @@
     },
     {
       "title": "Emergency reserve deployment",
-      "description": "LFG reported major transfers and purchases to defend the peg during May 8–12.",
+      "description": "LFG reported major transfers and purchases to defend the peg from May 8 to 12.",
       "evidenceAvailable": "The public could observe emergency announcements and market conditions, but not independently verify every reserve movement at the time.",
       "visibility": "during_incident",
       "claimType": "official_statement",
@@ -218,7 +218,7 @@
   "sources": [
     {
       "id": "terra-luna-src-001",
-      "title": "SEC v. Terraform Labs PTE Ltd. and Do Hyeong Kwon — amended complaint",
+      "title": "SEC v. Terraform Labs PTE Ltd. and Do Hyeong Kwon: amended complaint",
       "publisher": "U.S. Securities and Exchange Commission",
       "author": null,
       "date": "2023-04-03",
@@ -252,7 +252,7 @@
     },
     {
       "id": "terra-luna-src-003",
-      "title": "United States v. Kwon — sentencing update",
+      "title": "United States v. Kwon: sentencing update",
       "publisher": "U.S. Attorney's Office, Southern District of New York",
       "author": null,
       "date": "2025-12-12",
@@ -268,7 +268,7 @@
     },
     {
       "id": "terra-luna-src-004",
-      "title": "SEC v. Terraform Labs — investor distribution and bankruptcy information",
+      "title": "SEC v. Terraform Labs: investor distribution and bankruptcy information",
       "publisher": "U.S. Securities and Exchange Commission",
       "author": null,
       "date": "2025-09-18",
@@ -300,7 +300,7 @@
     },
     {
       "id": "terra-luna-src-006",
-      "title": "Luna Foundation Guard Audit — UST peg defense transactions",
+      "title": "Luna Foundation Guard Audit: UST peg defense transactions",
       "publisher": "Luna Foundation Guard",
       "author": null,
       "date": "2022-11-14",
@@ -329,7 +329,7 @@
         "Beltran escrow recovery and ongoing litigation matters described in the status update"
       ],
       "accessDate": "2026-11-19",
-      "reliabilityNotes": "Official bankruptcy status update, Case No. 24-10070 (BLS), D.I. 1392, filed November 13, 2026. Exhibit A pages 11–12 provides the claims-process flow and figures. Paragraph 8 says the Distribution Record Date had not yet been determined. Claims determinations are not proof that Crypto Loss Claim distributions have commenced."
+      "reliabilityNotes": "Official bankruptcy status update, Case No. 24-10070 (BLS), D.I. 1392, filed November 13, 2026. Exhibit A pages 11 and 12 provides the claims process flow and figures. Paragraph 8 says the Distribution Record Date had not yet been determined. Claims determinations are not proof that Crypto Loss Claim distributions have commenced."
     }
   ],
   "intuitionReferences": [],

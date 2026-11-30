@@ -1,0 +1,29 @@
+# Dependencies and generated files
+node_modules/
+dist/
+# The vendored grabfold bundle is loaded at runtime by index.html; keep it tracked.
+!/assets/vendor/grabfold/dist/
+build/
+coverage/
+test-results/
+playwright-report/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Logs and editor/OS temporary files
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Preserved legacy copies and research snapshots; keep local, do not stage by accident
+/casebook-backup/
+/Crypto-Graveyard-Casebook-Update/
+/data/data/
+/data/cases/*.pre-batch*.bak
+/data/schema.md.pre-batch*.bak
+/docs/research.pre-batch*.bak/

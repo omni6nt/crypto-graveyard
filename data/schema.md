@@ -147,7 +147,7 @@ Each object field has a `description` string and a `sourceIds` array. The `descr
   - `author` — string or `null` if not applicable
   - `date` — string, publication or filing date (ISO 8601 where possible)
   - `url` — string, direct link to the source
-  - `sourceType` — one of `"primary"`, `"secondary"`, `"community"`
+  - `sourceType` — one of `"primary"`, `"secondary"`, `"community"`, `"reported"`. Use `reported` when source details are reported secondarily and the referenced primary record has not been directly inspected; this does not make the source primary evidence.
   - `claimsSupported` — string array, brief list of the claims this source supports
   - `accessDate` — string, ISO 8601 date when the URL was last verified
   - `reliabilityNotes` — string or `null`

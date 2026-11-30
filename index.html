@@ -3,14 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Crypto Graveyard — an educational investigation experience exploring consequential failures, collapses, and misconduct in cryptocurrency. Investigate the evidence. Learn the lessons.">
-  <title>Crypto Graveyard — Where Failed Projects Rest in Peace</title>
+  <meta name="description" content="Crypto Graveyard: an educational investigation experience exploring consequential failures, collapses, and misconduct in cryptocurrency. Investigate the evidence. Learn the lessons.">
+  <title>Crypto Graveyard: Where Failed Projects Rest in Peace</title>
 
-  <!-- Google Fonts: Pirata One (main title), Grenze Gotisch (section headings),
-       and Merriweather (narrative body). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Grenze+Gotisch:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -22,6 +17,17 @@
   <link rel="stylesheet" href="src/css/navigation.css">
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/gate-cinematic.css">
+  <link rel="stylesheet" href="src/css/world.css">
+  <link rel="stylesheet" href="src/css/rooms.css">
+  <link rel="stylesheet" href="src/css/readability-polish.css">
+  <link rel="stylesheet" href="src/css/evidence-lab.css">
+  <link rel="stylesheet" href="src/css/evidence-room.css">
+  <link rel="stylesheet" href="src/css/mausoleum-v1.css">
+  <link rel="stylesheet" href="src/css/component-integration.css">
+  <link rel="stylesheet" href="src/css/page-curl-transition.css">
+  <link rel="stylesheet" href="src/css/jolly-paper-consistency.css">
+  <link rel="stylesheet" href="src/css/responsive-coroner.css">
+  <link rel="stylesheet" href="src/css/design-lab.css">
 </head>
 <body>
 
@@ -47,82 +53,145 @@
       </button>
 
       <ul class="nav-list" id="nav-list" role="list">
-        <li><a href="#cemetery" data-scene-target="cemetery" aria-current="page">The Cemetery</a></li>
-        <li><a href="#case-archives" data-scene-target="grounds">Case Archives</a></li>
-        <li><a href="#journal" data-scene-target="journal">The Journal</a></li>
-        <li><a href="#about" data-scene-target="about">About the Graveyard</a></li>
+        <li><a href="#cemetery" data-scene-target="cemetery">The Cemetery</a></li>
+        <li><a href="#mausoleum" data-scene-target="mausoleum">Case Archives</a></li>
+        <li><a href="#book" data-scene-target="book">Case Book</a></li>
+        <li><a href="#lab" data-scene-target="evidence">Evidence Lab</a></li>
       </ul>
     </nav>
+
+
   </header>
 
   <!-- tabindex="-1" allows the skip link to move focus here programmatically
        without placing <main> in the natural tab order. -->
   <main id="main-content" tabindex="-1" class="scene-stage">
     <section class="app-scene app-scene--active cinematic" id="cemetery" data-scene="cemetery" aria-labelledby="hero-title" aria-hidden="false">
-      <div class="cinematic__backdrop" aria-hidden="true"></div>
+      <h1 class="visually-hidden" id="hero-title">Crypto Graveyard entrance</h1>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/gate-closed-portrait.jpg"><img class="cinematic__gate-art" id="gate-art" src="assets/gate-closed-landscape.jpg" alt="A closed iron cemetery gate between lantern-lit stone pillars, with fog, a full moon and a gothic mausoleum beyond."></picture>
       <div class="cinematic__vignette" aria-hidden="true"></div>
-      <div class="gate-stage" id="gate-stage" aria-hidden="true">
-        <div class="gate-leaf gate-leaf--left">
-          <img src="assets/gate-leaf.svg" alt="">
-        </div>
-        <div class="gate-leaf gate-leaf--right">
-          <img src="assets/gate-leaf.svg" alt="">
-        </div>
-        <div class="gate-lock" id="gate-lock"><span>✥</span></div>
-        <div class="gate-glow"></div>
+      <div class="opening-fog" aria-hidden="true"></div>
+      <div class="cinematic-blackout" id="cinematic-blackout" aria-hidden="true"></div>
+      <div class="gate-film" id="gate-film" aria-hidden="true" hidden>
+      <video class="gate-film__video" id="gate-video" playsinline muted preload="none" data-landscape-src="assets/opening-scene-landscape.mp4" data-portrait-src="assets/opening-scene-portrait.mp4" data-landscape-poster="assets/gate-closed-landscape.jpg" data-portrait-poster="assets/gate-closed-portrait.jpg"><source src="assets/opening-scene-landscape.mp4" type="video/mp4"></video>
       </div>
-      <div class="cinematic-camera" aria-hidden="true"></div>
-      <div class="cinematic__masthead">
-        <p class="cinematic__eyebrow">An archive of ambition, collapse & consequence</p>
-        <h1 id="hero-title">Crypto Graveyard</h1>
-        <p class="cinematic__tagline">Where Failed Projects Rest in Peace.</p>
-        <p class="cinematic__motto">Investigate <span>◆</span> Learn <span>◆</span> Remember</p>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-crawling-mobile.jpg"><img class="cinematic__scene-art cinematic__crawler-art" id="crawler-art" src="assets/professor-crawling-still.png" alt="The Coroner crawling from the earth in the moonlit cemetery." aria-hidden="true" hidden></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-lantern-mobile.jpg"><img class="cinematic__scene-art cinematic__coroner-art" id="coroner-art" src="assets/professor-lantern-closeup.png" alt="The Coroner smiles while holding a lantern among the graves." aria-hidden="true" hidden></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/cemetery-coroner-mobile.jpg"><img class="cinematic__scene-art cinematic__cemetery-art" id="cemetery-arrival-art" src="assets/cemetery-coroner-back-to-camera.png" alt="The Coroner faces the Mausoleum through a foggy cemetery." aria-hidden="true" hidden></picture>
+      <button class="cinematic__skip" id="skip-cinematic" type="button" hidden>Skip</button>
+      <button class="button button--primary cinematic-enter" id="begin-cinematic" type="button" aria-label="Enter if you dare">ENTER IF YOU DARE</button>
+      <div class="coroner-dialogue" id="coroner-dialogue" aria-live="polite" hidden>
+        <p class="eyebrow" id="opening-dialogue-label" hidden></p>
+        <p id="opening-dialogue-text"></p>
       </div>
-
-      <div class="grave-emergence" id="grave-emergence" aria-hidden="true">
-        <div class="grave-emergence__soil"></div>
-        <svg class="grave-emergence__hand grave-emergence__hand--one" viewBox="0 0 160 190" role="presentation">
-          <path d="M70 188c-9-25-15-43-17-60l-8-39c-2-11 12-17 18-7l13 27-8-68c-1-13 16-15 19-2l12 55-1-66c0-14 17-14 19 0l4 66 8-48c2-12 18-8 17 4l-9 78c-3 24-16 44-31 60z" fill="#c4a58c" stroke="#352536" stroke-width="6" stroke-linejoin="round"/>
-        </svg>
-        <svg class="grave-emergence__hand grave-emergence__hand--two" viewBox="0 0 160 190" role="presentation">
-          <path d="M70 188c-9-25-15-43-17-60l-8-39c-2-11 12-17 18-7l13 27-8-68c-1-13 16-15 19-2l12 55-1-66c0-14 17-14 19 0l4 66 8-48c2-12 18-8 17 4l-9 78c-3 24-16 44-31 60z" fill="#c4a58c" stroke="#352536" stroke-width="6" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <div class="coroner-emergence" id="coroner-emergence" aria-hidden="true">
-        <div class="grave-rim"></div>
-        <div class="grave-dirt grave-dirt--one"></div>
-        <div class="grave-dirt grave-dirt--two"></div>
-        <img class="coroner-emergence__figure" src="assets/coroner-emerging.png"
-          alt="The Coroner climbing out of a grave, wearing an aged ivory coat and burgundy waistcoat, holding a glowing brass lantern.">
-        <div class="coroner-dialogue" id="coroner-dialogue" aria-live="polite">
-          <p class="eyebrow">The Coroner <span>· Keeper of the Records</span></p>
-          <p>“Ahh… another curious soul. Excellent. The departed left clues behind. Come, let us examine the evidence — carefully, and without confusing rumor for fact.”</p>
-          <button class="coroner-continue" id="coroner-continue" type="button">Enter the grounds <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="cinematic__story" id="cinematic-story" aria-live="polite">
-        <p class="story-step" id="story-step">01 / THE ARRIVAL</p>
-        <p class="story-line" id="story-line">A quiet road ends here. Beyond these gates, forgotten fortunes have found their final resting place.</p>
-      </div>
-      <div class="cinematic__actions">
-        <button class="button button--primary" id="begin-cinematic" type="button">Begin the Visit <span aria-hidden="true">→</span></button>
-        <button class="cinematic__skip" id="skip-cinematic" type="button" hidden>Skip cinematic</button>
-      </div>
-      <div class="cinematic__progress" aria-label="Opening sequence progress">
-        <span class="is-current" data-progress="0">Arrival</span><span data-progress="1">The Gates</span><span data-progress="2">Something Moves</span><span data-progress="3">The Coroner</span><span data-progress="4">Welcome</span>
+      <div class="cinematic-arrival-actions" id="cinematic-arrival-actions" hidden>
+        <button class="world-button world-button--primary" id="approach-mausoleum" type="button">Approach the Mausoleum</button>
       </div>
     </section>
 
-    <section class="app-scene grounds" id="case-archives" data-scene="grounds" aria-labelledby="grounds-title" aria-hidden="true" inert>
-      <div class="grounds__backdrop" aria-hidden="true"></div>
-      <div class="container grounds__content">
-        <p class="eyebrow">Beyond the gates</p>
-        <h2 id="grounds-title">The Cemetery Grounds</h2>
-        <p class="grounds__intro">Eight fallen projects. Eight lessons. Choose a grave to examine the record, follow the evidence, and separate what is known from what is alleged.</p>
-        <div id="case-list-region" class="graveyard-directory" aria-live="polite" aria-label="Case graves"><p>Consulting the records…</p></div>
-        <button class="scene-return" type="button" data-scene-target="cemetery">Return to the Entrance</button>
+    <section class="app-scene info-scene archive-scene archive-book-scene" id="book" data-scene="book" aria-labelledby="book-heading" aria-hidden="true" inert>
+      <div class="info-scene__backdrop"></div>
+      <div class="archive-book-stage">
+        <h2 class="visually-hidden" id="book-heading" data-scene-heading>Case Book</h2>
+        <div class="book-controls" aria-label="Book page controls">
+          <button class="world-button" id="book-prev" type="button" aria-label="Previous page">← Previous</button>
+          <button class="world-button" id="book-back-mausoleum" type="button" data-go="mausoleum">Back to Mausoleum</button>
+          <span id="book-page-indicator" class="visually-hidden" aria-live="polite">COVER</span>
+          <button class="world-button" id="book-next" type="button" aria-label="Next page">Next →</button>
+        </div>
+        <div class="casebook-shell" id="casebook-shell">
+          <grab-fold id="grabfold-book-desktop" class="grabfold-book grabfold-book--desktop" covers="hard" fit="contain" page-ratio="0.72" duration="760" label="Autopsy case book" thickness="18" shadow="0.32">
+            <section class="grabfold-page grabfold-cover" data-cover="front">
+              <div class="cover-frame"><p class="cover-imprint">THE CORONER'S PRIVATE ARCHIVE</p><div class="cover-emblem">✦</div><h3>AUTOPSY<br>REPORT</h3><p class="cover-case-name">CASE FILE</p><button class="world-button world-button--primary book-open" type="button">OPEN BOOK</button></div>
+            </section>
+            <section class="grabfold-page" data-page-number="1"></section><section class="grabfold-page" data-page-number="2"></section>
+            <section class="grabfold-page" data-page-number="3"></section><section class="grabfold-page" data-page-number="4"></section>
+            <section class="grabfold-page" data-page-number="5"></section><section class="grabfold-page" data-page-number="6"></section>
+            <section class="grabfold-page" data-page-number="7"></section><section class="grabfold-page" data-page-number="8"></section>
+            <section class="grabfold-page" data-page-number="9"></section><section class="grabfold-page" data-page-number="10"></section>
+            <section class="grabfold-page grabfold-cover grabfold-back-cover" data-cover="back"><div class="cover-frame" aria-hidden="true"></div></section>
+          </grab-fold>
+          <grab-fold id="grabfold-book-mobile" class="grabfold-book grabfold-book--mobile" spread-query="not all" covers="hard" fit="contain" page-ratio="0.72" duration="760" label="Autopsy case book, mobile pages" thickness="12" shadow="0.32">
+            <section class="grabfold-page grabfold-cover" data-cover="front"><div class="cover-frame"><p class="cover-imprint">THE CORONER'S PRIVATE ARCHIVE</p><div class="cover-emblem">✦</div><h3>AUTOPSY<br>REPORT</h3><p class="cover-case-name">CASE FILE</p><button class="world-button world-button--primary book-open" type="button">OPEN BOOK</button></div></section>
+            <section class="grabfold-page" data-page-number="1"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="2"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="3"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="4"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="5"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="6"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="7"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="8"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="9"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page" data-page-number="10"></section><section class="grabfold-page grabfold-mobile-blank" aria-hidden="true"></section>
+            <section class="grabfold-page grabfold-cover grabfold-back-cover" data-cover="back"><div class="cover-frame" aria-hidden="true"></div></section>
+          </grab-fold>
+        </div>
       </div>
+    </section>
+    <section class="app-scene info-scene archive-scene" id="evidence" data-scene="evidence" aria-label="Evidence room" aria-hidden="true" inert>
+      <div class="info-scene__backdrop"></div>
+      <div id="lab-board" class="evidence-room-root"></div>
+    </section>
+    <section class="app-scene info-scene archive-scene" id="case-closed" data-scene="case-closed" aria-labelledby="case-closed-heading" aria-hidden="true" inert>
+      <div class="info-scene__backdrop"></div><div class="case-closed-card"><header><p class="eyebrow">The Coroner's final note</p><h2 id="case-closed-heading" data-scene-heading>Well done.</h2><p class="case-closed-case" id="case-closed-name"></p></header><div class="case-closed-content"><div class="case-closed-crest" id="case-closed-crest" aria-hidden="true">✦</div><article class="case-closed-verdict"><h3>The Verdict</h3><p id="case-closed-classification"></p><p id="case-closed-text"></p><h3>Key Takeaways</h3><ul id="case-closed-lessons"></ul></article><aside class="case-closed-next"><h3>Where next?</h3><button class="world-button world-button--primary" data-go="mausoleum" type="button">Back to Mausoleum</button></aside></div><p id="case-closed-score" class="case-closed-score"></p></div>
+    </section>
+
+    <!-- ═══ ENVIRONMENT B — MAUSOLEUM ══════════════════════════════════════ -->
+    <section class="app-scene world-scene room-mausoleum" id="mausoleum" data-scene="mausoleum" aria-labelledby="mausoleum-title" aria-hidden="true" inert>
+      <div class="scene-camera crypt mv-background" aria-hidden="true"></div>
+      <div class="mv-layout">
+        <header class="mv-header"><button class="world-button" type="button" data-go="cemetery">Back to the Cemetery</button><h1 id="mausoleum-title" data-scene-heading>The Mausoleum</h1></header>
+        <div class="mv-carousel" aria-label="Case archives">
+          <ol id="crypt-graves" class="mv-graves" aria-label="Eight interactive graves"></ol>
+          <div class="mv-controls"><button id="mv-prev" type="button" aria-label="Previous grave">‹</button><span id="mv-counter" aria-live="polite">Lighting the candles…</span><button id="mv-next" type="button" aria-label="Next grave">›</button></div>
+        </div>
+        <aside class="mv-side"><div class="crypt-plaque" id="crypt-plaque" aria-live="polite" hidden></div><button id="mv-nominate" class="mv-nominate" type="button"><img src="assets/mausoleum/nominate.png" alt=""><span><strong>Nominate a Corpse</strong><small>Who deserves a grave?</small></span></button></aside>
+      </div>
+      <dialog id="mv-dialog" class="mv-dialog"><button class="mv-close" type="button" aria-label="Close">×</button><h2>Nominate a Corpse</h2><p>Not every collapse has been laid to rest.</p><form><label>Project name<input name="project" required maxlength="100"></label><label>Why does it deserve a grave?<textarea name="reason" required maxlength="3000" rows="4"></textarea></label><label>Supporting evidence<input type="url" name="source"></label><label>Your email<input type="email" name="email" required></label><small>Your email is requested only for communication about this nomination.</small><button class="mv-investigate" type="submit">Submit to the Coroner</button><p role="status"></p></form></dialog>
+    </section>
+
+    <!-- ═══ ENVIRONMENT C — AUTOPSY THEATRE ═════════════════════════════════ -->
+    <section class="app-scene world-scene room-theatre" id="theatre" data-scene="theatre" aria-labelledby="theatre-title" aria-hidden="true" inert>
+      <div class="scene-camera theatre" aria-hidden="true">
+        <div class="theatre__dome"></div>
+        <div class="theatre__tiers"><span></span><span></span><span></span></div>
+        <div class="theatre__skylight"></div>
+        <div class="theatre__beam"></div>
+        <div class="theatre__table">
+          <div class="theatre__slab"></div>
+          <div class="theatre__book">
+            <span class="theatre__book-no" id="theatre-book-no"></span>
+            <span class="theatre__book-title" id="theatre-book-title"></span>
+          </div>
+        </div>
+        <span class="theatre__lamp theatre__lamp--left"></span>
+        <span class="theatre__lamp theatre__lamp--right"></span>
+        <div class="fog fog--theatre"></div>
+        <div class="scene-vignette"></div>
+      </div>
+      <div class="theatre__titlecard" id="theatre-titlecard" aria-hidden="true"></div>
+      <div class="scene-hud theatre-hud">
+        <article class="parchment theatre-record-card">
+          <div class="parchment__paper">
+            <p class="parchment__eyebrow">The Autopsy Theatre</p>
+            <h2 class="theatre-title" id="theatre-title" data-scene-heading></h2>
+            <div class="theatre-record" id="theatre-record" aria-live="polite"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ EXIT BRANCH — DEPARTURE ═════════════════════════════════════════ -->
+    <section class="app-scene world-scene room-departure" id="departure" data-scene="departure" aria-labelledby="departure-title" aria-hidden="true" inert>
+      <video class="departure-film" id="closing-video" playsinline muted preload="none" aria-hidden="true" data-landscape-src="assets/closing-scene-landscape.mp4" data-portrait-src="assets/closing-scene-portrait.mp4"><source src="assets/closing-scene-landscape.mp4" type="video/mp4"></video>
+      <div class="scene-camera departure" aria-hidden="true">
+        <div class="art-plate" data-plate data-aspect="1.7768" data-fx="0.6" data-fy="0.4">
+          <img class="art-plate__img" src="assets/cemetery-environment.webp" alt="" width="1672" height="941">
+        </div>
+        <div class="fog fog--far"></div>
+        <div class="departure__night"></div>
+      </div>
+      <h2 class="visually-hidden" id="departure-title" data-scene-heading>The Gates Close Behind You</h2>
     </section>
 
     <section class="app-scene info-scene" id="journal" data-scene="journal" aria-labelledby="journal-heading" aria-hidden="true" inert>
@@ -131,7 +200,7 @@
         <p class="eyebrow">Your field notes</p>
         <h2 id="journal-heading">The Journal</h2>
         <p>Investigation notes and progress tracking will be introduced in a later phase. For now, the archive is open. Follow the evidence and keep your own field notes.</p>
-        <button class="scene-return" type="button" data-scene-target="grounds">Return to the Cemetery</button>
+        <button class="scene-return" type="button" data-scene-target="cemetery">Return to the Cemetery</button>
       </div>
     </section>
 
@@ -144,13 +213,40 @@
         <button class="scene-return" type="button" data-scene-target="cemetery">Return to the Entrance</button>
       </div>
     </section>
+    <!-- Fog veil used for cinematic room transitions. -->
+    <div class="world-veil" aria-hidden="true"><span></span><span></span></div>
   </main>
 
+  <div class="wraith-flight-layer" id="wraith-flight-layer" aria-hidden="true"></div>
+
+  <!-- One persistent control rail. Scares are always available;
+       Exit appears only after the Coroner reaches the cemetery. -->
+  <div class="persistent-controls" id="persistent-controls" role="region" aria-label="Graveyard controls">
+    <div class="persistent-controls__right">
+      <button class="world-sound world-control" id="world-sound" type="button" aria-pressed="false" aria-label="Sound is temporarily unavailable" title="Sound is temporarily unavailable" hidden>
+        <svg class="world-sound__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+          <path class="world-sound__waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="world-sound__mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden world-sound__label">Sound off</span>
+      </button>
+      <button class="world-exit world-control" id="world-exit" type="button" aria-haspopup="dialog">
+        <svg class="world-exit__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 21V9a7 7 0 0 1 14 0v12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 21v-7a3 3 0 0 1 6 0v7M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Exit Graveyard</span>
+      </button>
+    </div>
+  </div>
+
   <footer class="site-footer scene-footer">
-    <p>Crypto Graveyard &mdash; Educational purposes only. Not financial advice.</p>
+    <p>Crypto Graveyard: educational purposes only. Not financial advice.</p>
   </footer>
 
   <!-- ES module entry point: entrance interaction, navigation, and case directory. -->
+  <script type="module" src="assets/vendor/grabfold/dist/element.js"></script>
   <script type="module" src="src/js/main.js"></script>
 
 </body>

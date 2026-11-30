@@ -1,0 +1,27 @@
+CRYPTO GRAVEYARD — EXIT / CONTROLS / FRIGHTMARE PATCH
+
+Baseline: Crypto-Graveyard-Updated.zip supplied 2026-11-22.
+Changed:
+- src/css/tokens.css: use the supplied Frightmare Demo font for display/title tokens.
+- src/css/world.css: hide the site header during Coroner arrival, show a dedicated Exit control,
+  and move Sound / Scares controls into a compact top-right row.
+- src/js/world/world.js: allow Exit to work from the completed cinematic arrival screen.
+- assets/fonts/Frightmare-Demo.otf and Frightmare_License.txt: supplied font and license note.
+
+Install by extracting this ZIP into C:\dev\crypto-graveyard and overwriting changed files.
+
+FONT LICENSE WARNING:
+The supplied Frightmare_License.txt says this demo is free for PERSONAL USE ONLY.
+Before publishing, submitting to a public contest, or distributing the project, obtain the
+appropriate commercial license from the font creator. The font is included here because
+you supplied it; this patch does not grant additional rights.
+
+Exit flow:
+The closing video should return to the cemetery entrance scene. The entrance reset handler
+restores the Enter button and clears the previous Coroner arrival state.
+
+QA:
+Source-inspected and packaged. Not browser-tested in this environment. Please verify:
+1. Enter -> arrival -> Exit -> closing video -> Enter screen.
+2. Enter -> arrival -> Approach -> Mausoleum -> Back.
+3. Sound and Scares controls remain visible, compact, and do not cover parchment.

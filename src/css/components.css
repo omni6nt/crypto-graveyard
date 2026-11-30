@@ -1,61 +1,12 @@
 /* Crypto Graveyard — Phase 1 production entrance */
 :root { --cg-ink:#100d16; --cg-plum:#21162d; --cg-violet:#7047a3; --cg-lilac:#b8a2d6; --cg-red:#8e252b; --cg-gold:#b18a53; --cg-parchment:#d7c3a0; --cg-bone:#e7ddcf; }
-.cinematic { min-height: min(900px, calc(100svh - 5rem)); position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:clamp(3rem,7vh,6rem) clamp(1rem,4vw,4rem) 2rem; color:var(--cg-bone); background:#100d16; }
-.cinematic__backdrop,.cinematic__vignette { position:absolute; inset:0; z-index:-2; pointer-events:none; }
-.cinematic__backdrop { background-image:url("../../assets/cemetery-environment.webp"); background-size:cover; background-position:center 48%; transform:scale(1.02); transition:transform 2.4s ease, filter 2s ease; }
-.cinematic__vignette { z-index:-1; background:linear-gradient(180deg,rgba(10,7,16,.4),rgba(10,7,16,.08) 36%,rgba(10,7,16,.5) 72%,#100d16 100%),linear-gradient(90deg,rgba(10,7,16,.32),transparent 24%,transparent 76%,rgba(10,7,16,.4)); }
-.cinematic__masthead { width:min(900px,100%); text-align:center; position:relative; z-index:3; padding:1.1rem 1.5rem 1.5rem; background:linear-gradient(180deg,rgba(16,13,22,.78),rgba(16,13,22,.18)); border-top:1px solid rgba(177,138,83,.65); border-bottom:1px solid rgba(177,138,83,.4); box-shadow:0 12px 45px rgba(0,0,0,.22); }
-.cinematic__eyebrow,.eyebrow { color:var(--cg-gold); text-transform:uppercase; letter-spacing:.2em; font:700 .7rem/1.5 var(--font-ui); }
-.cinematic h1 { margin:.2rem 0; font:clamp(3.6rem,9vw,7.4rem)/.95 var(--font-title); color:#f0dfc4; text-shadow:0 3px 0 #5c2828,0 7px 26px #100d16,0 0 32px rgba(184,162,214,.28); }
-.cinematic__tagline { margin:.6rem 0 0; color:#e8d3b2; font:italic clamp(1rem,2vw,1.35rem)/1.5 var(--font-narrative); }
-.cinematic__motto { margin:.8rem 0 0; color:#d7c3a0; letter-spacing:.28em; text-transform:uppercase; font:700 .7rem/1.5 var(--font-ui); }
-.cinematic__motto span { color:#b18a53; padding:0 .45rem; }
-.cinematic__gate { position:absolute; z-index:1; top:20%; left:50%; width:min(82vw,1050px); height:62%; transform:translateX(-50%); pointer-events:none; display:flex; justify-content:space-between; perspective:1200px; opacity:.88; }
-.gate-leaf { width:27%; height:100%; filter:drop-shadow(0 0 12px rgba(0,0,0,.8)); transition:transform 2.2s cubic-bezier(.2,.75,.15,1); }
-.gate-leaf--left { transform-origin:left center; }
-.gate-leaf--right { transform-origin:right center; }
-.cinematic.is-playing .gate-leaf--left { transform:rotateY(-72deg); }
-.cinematic.is-playing .gate-leaf--right { transform:rotateY(72deg); }
-.cinematic__story { position:absolute; z-index:4; left:50%; bottom:clamp(7rem,14vh,10rem); transform:translateX(-50%); width:min(620px,calc(100% - 2rem)); padding:1rem 1.4rem; text-align:center; background:linear-gradient(135deg,rgba(16,13,22,.94),rgba(38,25,47,.91)); border:1px solid rgba(177,138,83,.8); box-shadow:0 10px 35px rgba(0,0,0,.5),inset 0 0 24px rgba(112,71,163,.16); }
-.story-step { margin:0 0 .35rem; color:#d2a86c; letter-spacing:.18em; font:700 .67rem/1.4 var(--font-ui); }
-.story-line { margin:0; color:#eadbc6; font:clamp(.85rem,1.5vw,1rem)/1.65 var(--font-narrative); }
-.cinematic__actions { position:absolute; z-index:5; left:50%; bottom:clamp(3.5rem,7vh,5.2rem); transform:translateX(-50%); display:flex; gap:1.2rem; align-items:center; }
+.cinematic { position:relative; isolation:isolate; overflow:hidden; color:var(--cg-bone); background:#100d16; }
+.eyebrow { color:var(--cg-gold); text-transform:uppercase; letter-spacing:.2em; font:700 .7rem/1.5 var(--font-ui); }
 .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:1rem; padding:.8rem 1.6rem; border:1px solid #d0a064; cursor:pointer; font:700 .85rem/1.3 var(--font-ui); }
 .button--primary { color:#fff0d9; background:linear-gradient(180deg,#76252b,#3b111b); box-shadow:0 0 0 2px rgba(177,138,83,.2),0 0 28px rgba(142,37,43,.55),inset 0 0 18px rgba(255,180,90,.1); text-shadow:0 1px 4px #100d16; }
+/* ENTER IF YOU DARE (#begin-cinematic) decoration lives in one scoped rule in design-lab.css. */
 .button--primary:hover { filter:brightness(1.2); }
 .button:focus-visible,.cinematic__skip:focus-visible,.grave__link:focus-visible { outline:3px solid var(--cg-lilac); outline-offset:4px; }
-.cinematic__skip { border:0; background:transparent; color:#eadbc6; text-decoration:underline; text-underline-offset:4px; cursor:pointer; font: .75rem/1.4 var(--font-ui); }
-.cinematic__progress { position:absolute; z-index:4; bottom:1.2rem; left:50%; transform:translateX(-50%); width:min(760px,calc(100% - 2rem)); display:flex; justify-content:space-between; gap:.4rem; color:rgba(231,221,207,.65); font: .65rem/1.3 var(--font-ui); text-align:center; }
-.cinematic__progress span { flex:1; padding-top:.6rem; border-top:1px solid rgba(215,195,160,.4); }
-.cinematic__progress span.is-current { color:#f4c47e; border-top:2px solid #d7a65d; text-shadow:0 0 12px #b18a53; }
-.cinematic__progress span.is-done { color:#e7ddcf; border-top:2px solid #8e704e; }
-.cinematic__sound-note { position:absolute; bottom:.2rem; right:1rem; color:rgba(231,221,207,.45); font: .58rem/1.3 var(--font-ui); }
-.grave-emergence { position:absolute; z-index:3; bottom:12%; left:50%; width:min(440px,55vw); height:220px; transform:translateX(-50%); opacity:0; pointer-events:none; }
-.grave-emergence__soil { position:absolute; bottom:0; left:0; right:0; height:80px; border-radius:50% 50% 0 0; background:radial-gradient(ellipse,#30202a 0,#17101b 60%,transparent 72%); filter:drop-shadow(0 0 18px #100d16); }
-.grave-emergence__hand { position:absolute; bottom:35px; width:90px; height:130px; filter:drop-shadow(0 5px 7px #100d16); }
-.grave-emergence__hand--one { left:22%; transform:translateY(65px) rotate(-15deg); }
-.grave-emergence__hand--two { right:18%; transform:translateY(70px) rotate(18deg) scale(.85); }
-.grave-emergence__dust { position:absolute; inset:20px 10%; background:radial-gradient(ellipse,rgba(177,138,83,.3),transparent 65%); }
-.cinematic[data-stage="2"] .grave-emergence { opacity:1; }
-.cinematic[data-stage="2"] .grave-emergence__hand--one { animation:hand-rise 1.1s ease-out forwards; }
-.cinematic[data-stage="2"] .grave-emergence__hand--two { animation:hand-rise 1.25s .45s ease-out forwards; }
-@keyframes hand-rise { to { transform:translateY(0) rotate(-5deg); } }
-.coroner-reveal { position:absolute; z-index:3; bottom:15%; left:50%; width:min(560px,80vw); display:grid; grid-template-columns:130px 1fr; gap:1rem; align-items:center; padding:1rem; opacity:0; transform:translate(-50%,35px) scale(.94); background:linear-gradient(135deg,rgba(16,13,22,.94),rgba(48,33,63,.94)); border:1px solid rgba(177,138,83,.85); box-shadow:0 10px 40px rgba(0,0,0,.55); transition:opacity .9s ease,transform .9s ease; }
-.cinematic.is-coroner-revealed .coroner-reveal { opacity:1; transform:translate(-50%,0) scale(1); }
-.coroner-reveal__portrait { height:145px; position:relative; display:grid; place-items:center; background:radial-gradient(ellipse,#7047a3,#1b1722 70%); overflow:hidden; }
-.coroner-reveal__hair { position:absolute; top:20px; width:90px; height:55px; border-radius:50% 50% 20% 20%; background:#c7c1c9; box-shadow:-12px 8px 0 -2px #8e8995,12px 8px 0 -2px #8e8995; }
-.coroner-reveal__face { position:absolute; top:38px; width:64px; height:76px; border-radius:45%; background:linear-gradient(90deg,#a47f64,#e0c6a2,#92715c); border:2px solid #30213f; }
-.coroner-reveal__glasses { position:absolute; top:25px; left:8px; width:48px; height:18px; border:2px solid #30213f; border-radius:12px; }
-.coroner-reveal__glasses:after { content:""; position:absolute; left:21px; top:5px; width:8px; border-top:2px solid #30213f; }
-.coroner-reveal__moustache { position:absolute; left:8px; top:49px; width:48px; height:12px; border-radius:50%; background:#c7c1c9; }
-.coroner-reveal__coat { position:absolute; bottom:-48px; width:150px; height:78px; border-radius:50% 50% 0 0; background:linear-gradient(90deg,#d7c3a0,#30213f 48%,#d7c3a0); border-top:5px solid #b18a53; }
-.coroner-reveal__lantern { position:absolute; right:6px; bottom:12px; color:#ffd48a; border:1px solid #b18a53; background:#38222a; padding:.5rem; box-shadow:0 0 20px #b18a53; }
-.coroner-reveal__dialogue .eyebrow { margin:0 0 .5rem; }
-.coroner-reveal__dialogue .eyebrow span { color:#d7c3a0; letter-spacing:0; text-transform:none; }
-.coroner-reveal__dialogue p:last-child { margin:0; color:#e7ddcf; font: .85rem/1.65 var(--font-narrative); }
-.cinematic.is-welcoming .cinematic__backdrop { filter:brightness(1.12); transform:scale(1.06); }
-.cinematic.is-welcoming .cinematic__story { bottom:clamp(10rem,22vh,15rem); }
-.cinematic.is-welcoming .cinematic__actions { bottom:clamp(3.5rem,7vh,5.2rem); }
 .grounds { position:relative; isolation:isolate; overflow:hidden; padding:clamp(3rem,7vw,6rem) 0; background:#100d16; }
 .grounds__backdrop { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(16,13,22,.55),rgba(16,13,22,.88)),url("../../assets/cemetery-environment.webp") center 72%/cover; opacity:.9; }
 .grounds__content { text-align:center; }
@@ -70,21 +21,8 @@
 .grave__name { font:600 1.05rem/1.2 var(--font-display); }
 .grave__status { color:#b8a2d6; font:700 .62rem/1.3 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; }
 @media(max-width:767px) {
- .cinematic { min-height:780px; padding-top:2.5rem; }
- .cinematic__backdrop { background-position:52% center; }
- .cinematic__gate { top:25%; width:115vw; height:45%; opacity:.6; }
- .cinematic__masthead { padding:.8rem .5rem; }
- .cinematic h1 { font-size:clamp(3rem,14vw,5rem); }
- .cinematic__motto { letter-spacing:.12em; font-size:.58rem; }
- .cinematic__story { bottom:8rem; padding:.8rem; }
- .cinematic__progress { bottom:1rem; font-size:.53rem; }
- .cinematic__sound-note { display:none; }
- .cinematic__actions { bottom:4.1rem; width:100%; justify-content:center; }
+ .cinematic { min-height:0; padding:0; }
  .button { padding:.75rem 1rem; }
- .grave-emergence { width:80vw; bottom:18%; }
- .coroner-reveal { bottom:14%; grid-template-columns:85px 1fr; width:calc(100% - 1.5rem); gap:.65rem; padding:.7rem; }
- .coroner-reveal__portrait { height:120px; }
- .coroner-reveal__dialogue p:last-child { font-size:.72rem; }
  .grave-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
  .grave__link { min-height:180px; padding:.4rem; }
  .grave__stone { min-height:145px; }
@@ -92,15 +30,7 @@
 @media(max-width:360px) { .grave-list { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) {
  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
- .cinematic__gate { display:none; }
 }
-
-
-/* Phase 2: illustrated Coroner portrait replaces the CSS placeholder */
-.coroner-reveal__portrait { overflow:hidden; background:#17101d; border:1px solid rgba(177,138,83,.7); box-shadow:inset 0 0 25px rgba(0,0,0,.35),0 0 20px rgba(177,138,83,.12); }
-.coroner-reveal__portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:38% 38%; }
-.coroner-reveal__hair,.coroner-reveal__face,.coroner-reveal__coat,.coroner-reveal__lantern { display:none; }
-@media(max-width:767px) { .coroner-reveal__portrait img { object-position:35% 36%; } }
 
 
 /* Phase 3 — discrete full-viewport scene architecture */
@@ -123,21 +53,35 @@ body { min-height:100%; display:flex; flex-direction:column; }
 .scene-hint { position:absolute; z-index:8; left:50%; bottom:1.8rem; transform:translateX(-50%); min-width:230px; }
 .scene-hint:hover,.scene-return:hover { filter:brightness(1.2); }
 .scene-footer { display:none; }
-.cinematic .cinematic__story { bottom:clamp(7.2rem,14vh,10rem); }
-.cinematic.is-welcoming .cinematic__story { display:none; }
-.cinematic.is-welcoming .coroner-reveal { width:min(760px,calc(100% - 2rem)); grid-template-columns:190px 1fr; bottom:clamp(6rem,12vh,8.5rem); }
-.cinematic.is-welcoming .coroner-reveal__portrait { height:190px; }
-.cinematic.is-welcoming .cinematic__progress { opacity:.55; }
-.cinematic__actions { bottom:clamp(3.5rem,7vh,5rem); }
 @media(max-width:767px) {
   .scene-stage { height:calc(100dvh - 5.5rem); }
   .app-scene { overflow-y:auto; }
   .cinematic.app-scene { overflow:hidden; min-height:0; }
   .grounds.app-scene .grounds__content { padding:1.2rem .75rem; }
-  .cinematic.is-welcoming .coroner-reveal { grid-template-columns:95px 1fr; bottom:6.5rem; width:calc(100% - 1rem); padding:.65rem; }
-  .cinematic.is-welcoming .coroner-reveal__portrait { height:125px; }
   .scene-hint { bottom:1.4rem; }
 }
 @media(prefers-reduced-motion:reduce) {
   .app-scene { transition:none; transform:none; }
+}
+
+
+/* Keep global sound/scare toggles in a reserved top-right control dock.
+   They no longer sit over bottom parchment panels or scene actions. */
+.world-sound,
+.apparition-control {
+  position: fixed;
+  top: clamp(4.4rem, 8vh, 5.6rem);
+  bottom: auto;
+  z-index: 70;
+}
+.world-sound { left: auto; right: 1rem; }
+.apparition-control { left: auto; right: 1rem; top: calc(clamp(4.4rem, 8vh, 5.6rem) + 3.15rem); }
+@media (max-width: 640px) {
+  .world-sound { right: .55rem; top: 3.6rem; }
+  .apparition-control { right: .55rem; top: 6.55rem; left: auto; }
+  .world-sound, .apparition-control {
+    min-height: 36px;
+    padding: .35rem .55rem;
+    font-size: .76rem;
+  }
 }

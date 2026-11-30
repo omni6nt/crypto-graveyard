@@ -1,0 +1,21 @@
+CRYPTO GRAVEYARD — FULL-SCREEN MAUSOLEUM + NAVIGATION + TYPOGRAPHY PATCH
+
+Install
+1. Back up your current project folder.
+2. Extract this ZIP into C:\dev\crypto-graveyard and allow the listed files to overwrite.
+3. Start the dev server: node scripts\dev-server.mjs 8080
+4. Open http://127.0.0.1:8080/ and hard-refresh (Ctrl+Shift+R).
+
+Included changes
+- Jolly Lodger is configured as the single project font through Google Fonts. This requires an internet connection when the page loads.
+- A persistent Back / Exit / Sound / Scares control rail is present across scenes. Scares is retained.
+- Back from Mausoleum restores the original Coroner arrival composition and dialogue.
+- Exit plays the closing sequence and then resets the entrance to its initial ENTER state.
+- Mausoleum art now uses the full viewport; the eight grave hit areas remain percentage-positioned over the art.
+- Grave preview parchment appears beside the hovered/focused grave and dismisses on pointer leave; touch retains first-tap preview / second-tap open.
+
+Typography license
+Jolly Lodger is distributed by Google Fonts under the SIL Open Font License (OFL). The font is loaded from Google Fonts rather than bundled in this patch because the font binary could not be retrieved in this build environment. See https://github.com/google/fonts/tree/main/ofl/jollylodger for the upstream font and OFL.txt.
+
+Testing status
+Source changes were inspected and JavaScript syntax checks are included in the build process. This patch has NOT been browser-tested in the user's local Chrome environment. Full-screen cover can crop a small amount of artwork on non-16:9 displays; verify that all grave targets remain aligned on your display and mobile viewport.

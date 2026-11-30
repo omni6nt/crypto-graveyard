@@ -1,0 +1,34 @@
+CRYPTO GRAVEYARD — CASE BOOK UPDATE
+
+This is a focused update for the EXISTING project at C:\dev\crypto-graveyard.
+It changes only:
+- index.html
+- src/js/world/archive.js
+- src/js/world/scenes/theatre.js
+- src/css/rooms.css
+- assets/vendor/grabfold/ (local Grabfold 0.1.0 library and MIT license)
+
+It does not replace the project, case data, cemetery art, entrance/exit scenes, Evidence Room, or Examination implementation.
+
+POWER SHELL (recommended):
+1. Download this ZIP.
+2. Open PowerShell.
+3. Run the commands below (adjust the ZIP path if your browser saved it elsewhere):
+
+$project = 'C:\dev\crypto-graveyard'
+$zip = "$env:USERPROFILE\Downloads\Crypto-Graveyard-Casebook-Update.zip"
+$backup = Join-Path $project ('.casebook-backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $backup | Out-Null
+foreach ($rel in @('index.html','src\js\world\archive.js','src\js\world\scenes\theatre.js','src\css\rooms.css')) {
+  $src = Join-Path $project $rel
+  if (Test-Path $src) { $dst = Join-Path $backup $rel; New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null; Copy-Item $src $dst -Force }
+}
+Expand-Archive -LiteralPath $zip -DestinationPath $project -Force
+
+Then launch your usual project server:
+cd C:\dev\crypto-graveyard
+node scripts\dev-server.mjs 8080
+
+Open http://127.0.0.1:8080/
+
+The backup folder is created inside the project before the four existing files are overwritten.

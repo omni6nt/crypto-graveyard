@@ -1,0 +1,30 @@
+CRYPTO GRAVEYARD — FINAL CONTROLS PATCH
+
+Files to replace:
+- index.html
+- src/js/main.js
+- src/js/world/world.js
+- src/js/world/storage.js
+- src/css/world.css
+
+Changes:
+- Removed Back completely.
+- Removed the separate cinematic Sound button; there is one global Sound control.
+- Sound is represented by a speaker icon: waves when on, slash when off.
+- Sound and Scares controls remain visible from the initial entrance onward.
+- Scares defaults to OFF for new installations.
+- Exit Graveyard appears only after the Coroner reaches the cemetery (back-to-camera arrival), then remains available in normal scenes.
+- Exit hides as soon as departure starts and stays hidden during the closing sequence and exterior gate reset.
+- All controls are kept together in one right-aligned horizontal group.
+
+Preserved:
+- Typography/readability styles and summary box.
+- Mausoleum artwork, grave hotspots, preview pop-ups and glow.
+- Existing scene artwork, cases, evidence and examination flows.
+
+Validation performed:
+- JavaScript syntax checks with Node.
+- Confirmed no Back button element and no cinematic Sound button references.
+- Confirmed unique HTML IDs.
+
+Please test in the browser after installing. Automated syntax checks do not replace a full browser interaction test.

@@ -1,0 +1,41 @@
+/* Site-wide type and paper treatment. */
+body,
+body :not(svg):not(path) {
+  font-family: 'Jolly Lodger', fantasy, serif !important;
+}
+
+/* Add a notebook rule beneath each written row only where the paper surface
+   had no ruled texture. Existing lined book, plaque, and clue-card art stays
+   untouched, so rules never stack on top of one another. */
+:is(
+  .parchment__paper,
+  .evidence-case-heading,
+  .evidence-board__question,
+  .evidence-card-dialog,
+  .case-closed-success-note,
+  .er-card:not(.er-ledger),
+  .er-hub,
+  .er-dialog,
+  .er-paper
+) :is(p, li, .evidence-pin__text, .evidence-dialog-meta, .evidence-dialog-status, .er-label) {
+  --paper-copy-leading: 1.55;
+  line-height: var(--paper-copy-leading);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 1px),
+    rgb(93 63 39 / 17%) calc(100% - 1px)
+  );
+  background-size: 100% 1.55em;
+  background-repeat: repeat-y;
+  background-position: 0 .08em;
+}
+
+/* The evidence clue dialog uses a direct paragraph as its main copy. */
+.evidence-card-dialog > .evidence-dialog-text {
+  --paper-copy-leading: 1.55;
+  line-height: var(--paper-copy-leading);
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgb(93 63 39 / 17%) calc(100% - 1px));
+  background-size: 100% 1.55em;
+  background-repeat: repeat-y;
+  background-position: 0 .08em;
+}

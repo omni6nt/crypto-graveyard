@@ -23,7 +23,7 @@ const CLAIMS = new Set([
 ]);
 const VISIBILITY = new Set(['pre_incident', 'during_incident', 'hindsight']);
 const DIFFICULTY = new Set(['low', 'medium', 'high']);
-const SOURCE_TYPES = new Set(['primary', 'secondary', 'community']);
+const SOURCE_TYPES = new Set(['primary', 'secondary', 'community', 'reported']);
 const root = process.cwd();
 const errors = [];
 const warnings = [];

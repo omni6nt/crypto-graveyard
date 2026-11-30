@@ -5,7 +5,7 @@
   "classification": "Centralized exchange collapse; founder's fraud and conspiracy convictions affirmed on appeal",
   "researchCutoff": "2026-11-19",
   "identity": {
-    "description": "FTX was a centralized cryptocurrency exchange founded in 2019. Customers could trade spot cryptocurrencies and derivatives, borrow funds and trade on margin. Alameda Research, a cryptocurrency hedge fund and trading firm founded in 2017, was closely connected to FTX. The Second Circuit recorded that Sam Bankman-Fried had substantial ownership stakes in and controlled both entities. By 2022, FTX customers traded approximately $10–15 billion per day, and Alameda was FTX's largest customer and primary market maker.",
+    "description": "FTX was a centralized cryptocurrency exchange founded in 2019. Customers could trade spot cryptocurrencies and derivatives, borrow funds and trade on margin. Alameda Research, a cryptocurrency hedge fund and trading firm founded in 2017, was closely connected to FTX. The Second Circuit recorded that Sam Bankman-Fried had substantial ownership stakes in and controlled both entities. By 2022, FTX customers traded approximately $10 to $15 billion per day, and Alameda was FTX's largest customer and primary market maker.",
     "sourceIds": [
       "ftx-src-001"
     ]
@@ -350,7 +350,7 @@
   "examination": [
     {
       "id": "ftx-exam-001",
-      "prompt": "Which description best matches the FTX–Alameda relationship in the Second Circuit's account?",
+      "prompt": "Which description best matches the relationship between FTX and Alameda in the Second Circuit's account?",
       "options": [
         "Alameda was an unrelated customer with no special access.",
         "The entities had substantial common ownership and control, and Alameda was FTX's largest customer and primary market maker.",

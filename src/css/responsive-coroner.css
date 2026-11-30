@@ -1,0 +1,25 @@
+/* Separate responsive artwork refinement. Desktop originals remain unchanged. */
+.er-verdict-art{position:absolute;inset:0;pointer-events:none}
+.er-verdict-art>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+@media (orientation:portrait) and (max-width:1024px){
+ #cemetery .cinematic__scene-art{object-position:center center}
+ #cemetery .coroner-dialogue{position:absolute;inset:auto 12px max(12px,env(safe-area-inset-bottom));width:auto;max-height:30dvh;padding:12px 15px;overflow:auto}
+ #cemetery .coroner-dialogue #opening-dialogue-text{font-size:clamp(17px,4.4vw,23px);line-height:1.3;min-height:0}
+ #cemetery .coroner-dialogue .eyebrow{margin:0 0 4px}
+ #cemetery.is-cemetery-arrival .coroner-dialogue{inset:auto 12px calc(66px + env(safe-area-inset-bottom));max-height:27dvh}
+ #cemetery.is-cemetery-arrival .cinematic-arrival-actions{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));width:auto;justify-content:center}
+ #cemetery .cinematic-arrival-actions .world-button{min-height:44px;width:100%;font-size:20px}
+ #grounds .art-plate picture{display:block;width:100%;height:100%}
+ #grounds .art-plate .lantern-glow,#grounds .art-plate .moon-glow{display:none}
+ #case-closed .er-verdict{align-items:flex-end;justify-content:center;padding:var(--lab-rail) 12px calc(66px + env(safe-area-inset-bottom));overflow:hidden}
+ #case-closed .er-verdict-art>img{object-position:center center}
+ #case-closed .er-paper{width:min(100%,480px);max-height:32dvh;overflow:auto;padding:10px 14px;overscroll-behavior:contain}
+ #case-closed .er-paper h2{font-size:clamp(25px,6vw,36px);margin:4px 0}
+ #case-closed .er-cause{font-size:clamp(18px,4.8vw,24px);line-height:1.25;margin:5px 0}
+ #case-closed .er-skull{font-size:18px}
+ #case-closed .er-complete{font-size:14px;margin:5px 0}
+ #case-closed .er-exit{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:44px}
+}
+
+#grounds .art-plate picture{display:block;width:100%;height:100%}
+@media (orientation:portrait) and (max-width:1024px){#grounds .hotspot--mausoleum{left:77%;top:47%}}

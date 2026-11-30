@@ -1,170 +1,233 @@
 import { initNav } from './nav.js';
-import { DataLoadError, loadCaseIndex } from './data-loader.js';
-
-const sequence = [
-  { label:'01 / THE ARRIVAL', line:'A quiet road ends here. Beyond these gates, forgotten fortunes have found their final resting place.', duration:3600, action:null },
-  { label:'02 / THE SEAL', line:'The iron has not moved in years. Something old is about to wake.', duration:2600, action:'unlock' },
-  { label:'03 / THE GATES OPEN', line:'The chains fall. The gates begin to part.', duration:4700, action:'open' },
-  { label:'04 / BEYOND THE THRESHOLD', line:'Come closer. The grounds have stories to tell.', duration:3600, action:'advance' },
-  { label:'05 / A DISTURBANCE', line:'Wait… did you hear that beneath the earth?', duration:2500, action:'grave' },
-  { label:'06 / THE KEEPER', line:'Someone is climbing out of that grave.', duration:3200, action:'coroner' }
-];
-
-function initSceneNavigation() {
-  const scenes = [...document.querySelectorAll('[data-scene]')];
-  const links = [...document.querySelectorAll('[data-scene-target]')];
-  function show(name) {
-    const target = scenes.find(s => s.dataset.scene === name);
-    if (!target) return;
-    scenes.forEach(s => {
-      const active = s === target;
-      s.classList.toggle('app-scene--active', active);
-      s.setAttribute('aria-hidden', String(!active));
-      if (active) s.removeAttribute('inert'); else s.setAttribute('inert','');
-    });
-    links.forEach(a => {
-      if (a.dataset.sceneTarget === name) a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
-    });
-    document.body.dataset.currentScene = name;
-    history.replaceState(null,'',`#${target.id}`);
-  }
-  links.forEach(a => a.addEventListener('click',e => {
-    e.preventDefault(); show(a.dataset.sceneTarget);
-    document.querySelector('.site-nav')?.classList.remove('is-open');
-    document.querySelector('.nav-toggle')?.setAttribute('aria-expanded','false');
-  }));
-  document.querySelectorAll('.scene-return').forEach(b => b.addEventListener('click',()=>show(b.dataset.sceneTarget)));
-  window.addEventListener('keydown',e => { if(e.key==='Escape' && document.body.dataset.currentScene!=='cemetery') show('cemetery'); });
-  const hashScene = scenes.find(s => s.id === location.hash.slice(1));
-  show(hashScene?.dataset.scene || 'cemetery');
-  return show;
-}
-
-function makeSound() {
-  let ctx;
-  return function play(kind) {
-    try {
-      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
-      const now=ctx.currentTime;
-      const osc=ctx.createOscillator(), gain=ctx.createGain(), filter=ctx.createBiquadFilter();
-      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-      filter.type='lowpass'; filter.frequency.value=kind==='clang'?900:260;
-      osc.type=kind==='clang'?'triangle':'sawtooth';
-      osc.frequency.setValueAtTime(kind==='clang'?420:75,now);
-      osc.frequency.exponentialRampToValueAtTime(kind==='clang'?90:34,now+(kind==='clang'?.65:1.8));
-      gain.gain.setValueAtTime(kind==='clang'?.0001:.0001,now);
-      gain.gain.exponentialRampToValueAtTime(kind==='clang'?.12:.07,now+.04);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+(kind==='clang'?.75:2));
-      osc.start(now); osc.stop(now+(kind==='clang'?.8:2.05));
-    } catch(e) { console.info('Sound is unavailable in this browser.',e); }
-  };
-}
+import { initWorld } from './world/world.js';
+import { loadState } from './world/storage.js';
+import { applyResponsiveVideo, primeResponsiveVideo } from './world/responsive-video.js';
 
 function initGateCinematic(showScene) {
-  const root=document.querySelector('#cemetery');
-  const start=document.querySelector('#begin-cinematic');
-  const skip=document.querySelector('#skip-cinematic');
-  const story=document.querySelector('#cinematic-story');
-  const label=document.querySelector('#story-step');
-  const line=document.querySelector('#story-line');
-  const progress=[...document.querySelectorAll('[data-progress]')];
-  const continueButton=document.querySelector('#coroner-continue');
-  const soundButton=document.querySelector('#cinematic-sound');
-  if(!root||!start||!skip||!story) return;
+  const root = document.querySelector('#cemetery');
+  const enter = document.querySelector('#begin-cinematic');
+  const skip = document.querySelector('#skip-cinematic');
+  const gateFilm = document.querySelector('#gate-film');
+  const gateVideo = document.querySelector('#gate-video');
+  const gateArt = document.querySelector('#gate-art');
+  const dialogue = document.querySelector('#coroner-dialogue');
+  const dialogueLabel = document.querySelector('#opening-dialogue-label');
+  const dialogueText = document.querySelector('#opening-dialogue-text');
+  const arrivalActions = document.querySelector('#cinematic-arrival-actions');
+  const approachButton = document.querySelector('#approach-mausoleum');
+  const images = {
+    crawling: document.querySelector('#crawler-art'),
+    coroner: document.querySelector('#coroner-art'),
+    arrival: document.querySelector('#cemetery-arrival-art'),
+  };
+  if (!root || !enter || !gateVideo) return;
+  // Skip is offered only while the gate video is actually playing.
+  if (skip) skip.hidden = true;
 
-  let index=-1, timer=null, soundOn=false;
-  const playSound=makeSound();
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  soundButton?.addEventListener('click',()=>{
-    soundOn=!soundOn;
-    soundButton.setAttribute('aria-pressed',String(soundOn));
-    soundButton.textContent=`Sound: ${soundOn?'On':'Off'}`;
-    if(soundOn) playSound('rumble');
-  });
-  function effect(name) {
-    root.classList.remove('is-gate-unlocking','is-gate-opening','is-camera-advance','is-coroner-rising','is-coroner-speaking');
-    if(name) root.classList.add(`is-${name}`);
-    if(soundOn && name) playSound(name==='gate-unlocking'?'clang':'rumble');
+  let stage = 'idle';
+  // Publishes the intro stage so the ghost engine only runs once the arrival scene is showing.
+  function publishStage() {
+    document.body.dataset.introStage = stage;
+    rememberIntroStage(stage);
+    window.dispatchEvent(new CustomEvent('crypto-graveyard:introstage', { detail: { stage } }));
   }
-  function setCopy(i) {
-    story.classList.add('is-changing');
-    window.setTimeout(()=>{
-      label.textContent=sequence[i].label;
-      line.textContent=sequence[i].line;
-      progress.forEach((p,n)=>{
-        p.classList.toggle('is-current',n===i);
-        p.classList.toggle('is-done',n<i);
-      });
-      story.classList.remove('is-changing');
-    },reduced?0:360);
-  }
-  function run(i) {
-    index=i;
-    if(i>=sequence.length) {
-      effect('coroner-speaking');
-      label.textContent='07 / THE CORONER';
-      line.textContent='The keeper of these grounds has a word for you.';
-      progress.forEach((p,n)=>{p.classList.toggle('is-current',n===4);p.classList.toggle('is-done',n<4);});
-      return;
-    }
-    setCopy(i);
-    const action=sequence[i].action;
-    if(action==='unlock') effect('gate-unlocking');
-    if(action==='open') effect('gate-opening');
-    if(action==='advance') effect('camera-advance');
-    if(action==='grave') {
-      effect(null);
-      root.classList.add('is-grave-disturbed');
-    }
-    if(action==='coroner') {
-      effect('coroner-rising');
-      window.setTimeout(()=>effect('coroner-speaking'),reduced?80:2900);
-    }
-    timer=window.setTimeout(()=>run(i+1),reduced?100:sequence[i].duration);
-  }
-  start.addEventListener('click',()=>{
-    if(index!==-1) return;
-    start.disabled=true; start.hidden=true; skip.hidden=false;
-    root.classList.add('is-playing');
-    run(0);
-  });
-  skip.addEventListener('click',()=>{
-    if(timer) clearTimeout(timer);
-    root.classList.add('is-playing','is-gate-opening','is-camera-advance','is-coroner-rising','is-coroner-speaking');
-    root.classList.remove('is-gate-unlocking');
-    index=sequence.length;
-    story.hidden=true; skip.hidden=true;
-    progress.forEach((p,n)=>{p.classList.toggle('is-current',n===4);p.classList.toggle('is-done',n<4);});
-  });
-  continueButton?.addEventListener('click',()=>showScene('grounds'));
-}
+  publishStage();
+  let typingTimer = 0;
+  let advanceTimer = 0;
+  let revealTimer = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gateVideo.muted = true;
+  const syncSkip = () => { if (skip) skip.hidden = !(stage === 'gates' && !gateVideo.paused && !gateVideo.ended); };
+  ['playing', 'pause', 'ended', 'error'].forEach((type) => gateVideo.addEventListener(type, syncSkip));
+  skip?.addEventListener('click', () => showArrival());
 
-function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
-async function renderCases(region){
-  try{
-    const cases=await loadCaseIndex();
-    const list=node('ul','grave-list');
-    cases.forEach((entry,i)=>{
-      const li=node('li','grave'),a=node('a','grave__link');
-      a.href=`#case-${entry.id}`;a.addEventListener('click',e=>e.preventDefault());
-      const num=node('span','grave__number',String(i+1).padStart(2,'0'));
-      const stone=node('span','grave__stone');
-      stone.append(node('span','grave__sigil',['₿','M','◉','⌘','1','△','C','T'][i]||'✦'),node('span','grave__name',entry.name),node('span','grave__status','Case file'));
-      a.append(num,stone);li.append(a);list.append(li);
+  function typeLine(copy, done) {
+    clearInterval(typingTimer);
+    dialogueText.textContent = '';
+    if (reducedMotion || window.matchMedia('(orientation: portrait) and (max-width: 1024px)').matches) { dialogueText.textContent = copy; done?.(); return; }
+    let i = 0;
+    typingTimer = window.setInterval(() => {
+      dialogueText.textContent += copy[i++];
+      if (i >= copy.length) { clearInterval(typingTimer); done?.(); }
+    }, 25);
+  }
+  function showDialogue(label, copy, done) {
+    dialogue.hidden = false;
+    dialogueLabel.textContent = label;
+    dialogueLabel.hidden = !label;
+    typeLine(copy, done);
+  }
+  function transitionTo(name) {
+    root.classList.remove('is-crawling', 'is-coroner', 'is-cemetery-arrival');
+    root.classList.add(name === 'arrival' ? 'is-cemetery-arrival' : `is-${name}`);
+    Object.entries(images).forEach(([key, image]) => {
+      image.hidden = key !== name;
+      image.setAttribute('aria-hidden', String(key !== name));
     });
-    region.replaceChildren(list);
-  }catch(error){
-    console.error(error);
-    region.replaceChildren(node('p','error-state',error instanceof DataLoadError?'The case archive could not be opened. Refresh to try again.':'The archive encountered an error.'));
   }
+  function fromDark(reveal) {
+    clearTimeout(revealTimer);
+    root.classList.remove('is-revealing');
+    root.classList.add('is-blackout');
+    revealTimer = window.setTimeout(() => {
+      reveal();
+      root.classList.add('is-revealing');
+      revealTimer = window.setTimeout(() => {
+        root.classList.remove('is-blackout', 'is-revealing');
+      }, 130);
+    }, reducedMotion ? 0 : 420);
+  }
+  function showArrival() {
+    if (['arrival', 'coroner', 'cemetery-arrival', 'mausoleum'].includes(stage)) return;
+    stage = 'arrival';
+    publishStage();
+    clearInterval(typingTimer); clearTimeout(advanceTimer);
+    gateVideo.pause();
+    skip.hidden = true;
+    arrivalActions.hidden = true;
+    fromDark(() => {
+      root.classList.remove('is-playing', 'is-entering');
+      gateFilm.hidden = true;
+      transitionTo('crawling');
+      showDialogue('', 'What is that sound?');
+      advanceTimer = window.setTimeout(showCoroner, reducedMotion ? 700 : 2600);
+    });
+  }
+  function showCoroner() {
+    if (stage !== 'arrival') return;
+    stage = 'coroner';
+    publishStage();
+    fromDark(() => {
+      transitionTo('coroner');
+      // Two passages in the same dialogue box. Reading pauses start after typing finishes
+      // (instantly in reduced motion), so reading time is the same in every mode.
+      showDialogue('', 'Ah, another curious soul. I am the Coroner. Welcome to Crypto Graveyard.', () => {
+        advanceTimer = window.setTimeout(() => {
+          if (stage !== 'coroner') return;
+          typeLine('The fallen leave more than names behind. Their records whisper of choices, warnings, and the moment everything changed. Come closer… shall we hear what the evidence has to say?', () => {
+            advanceTimer = window.setTimeout(showCemeteryArrival, 6500);
+          });
+        }, 3500);
+      });
+    });
+  }
+  function showCemeteryArrival() {
+    if (stage !== 'coroner') return;
+    stage = 'cemetery-arrival';
+    publishStage();
+    fromDark(() => {
+      transitionTo('arrival');
+      showDialogue('The Coroner · Keeper of the Records', 'The fallen are kept in the Mausoleum, past the chapel lamps. Each grave holds a record. Read it the way a coroner would, evidence first.');
+      arrivalActions.hidden = false;
+    });
+  }
+  approachButton.addEventListener('click', () => {
+    if (stage !== 'cemetery-arrival') return;
+    stage = 'mausoleum';
+    publishStage();
+    clearInterval(typingTimer);
+    showScene('mausoleum');
+  });
+  function resetGate() {
+    clearInterval(typingTimer); clearTimeout(advanceTimer); clearTimeout(revealTimer);
+    gateVideo.pause(); gateVideo.currentTime = 0;
+    stage = 'idle';
+    publishStage();
+    root.classList.remove('is-playing', 'is-entering', 'is-crawling', 'is-coroner', 'is-cemetery-arrival', 'is-blackout', 'is-revealing');
+    gateFilm.hidden = true; enter.hidden = false; enter.disabled = false;
+    skip.hidden = true; dialogue.hidden = true; arrivalActions.hidden = true;
+    Object.values(images).forEach((image) => { image.hidden = true; image.setAttribute('aria-hidden', 'true'); });
+  }
+  window.addEventListener('crypto-graveyard:reset-gate', resetGate);
+  window.addEventListener('crypto-graveyard:restore-arrival', (event) => {
+    // Returning from another room (for example the Mausoleum) shows the arrival scene even if the gate intro never ran in this session.
+    if (stage === 'idle' && !event.detail?.force) return;
+    clearInterval(typingTimer); clearTimeout(advanceTimer); clearTimeout(revealTimer);
+    stage = 'cemetery-arrival';
+    publishStage();
+    root.classList.remove('is-playing', 'is-entering', 'is-crawling', 'is-coroner', 'is-blackout', 'is-revealing');
+    root.classList.add('is-cemetery-arrival');
+    gateFilm.hidden = true;
+    enter.hidden = true;
+    skip.hidden = true;
+    images.crawling.hidden = true; images.coroner.hidden = true;
+    images.arrival.hidden = false; images.arrival.setAttribute('aria-hidden', 'false');
+    dialogue.hidden = false;
+    dialogueLabel.textContent = 'The Coroner · Keeper of the Records'; dialogueLabel.hidden = false;
+    dialogueText.textContent = 'The fallen are kept in the Mausoleum, past the chapel lamps. Each grave holds a record. Read it the way a coroner would, evidence first.';
+    arrivalActions.hidden = false;
+  });
+  function beginVideos() {
+    stage = 'gates';
+    gateFilm.hidden = false;
+    root.classList.add('is-playing');
+    // Landscape or portrait clip and matching gate poster, chosen at ENTER.
+    applyResponsiveVideo(gateVideo);
+    gateVideo.muted = true;
+    gateVideo.onended = showArrival;
+    gateVideo.onerror = showArrival;
+    // The first ENTER happens while preload="none" may still leave the
+    // media element without a seekable timeline. Starting playback itself
+    // loads the source from the beginning, so do not seek before metadata.
+    try {
+      const playback = gateVideo.play();
+      playback?.catch(showArrival);
+    } catch {
+      showArrival();
+    }
+  }
+  enter.addEventListener('click', () => {
+    if (stage !== 'idle') return;
+    stage = 'gates';
+    enter.disabled = true;
+    root.classList.add('is-entering');
+    // Start media in the same user gesture. Some browsers block video with
+    // audio if playback waits until the button fade timer has elapsed.
+    beginVideos();
+    window.setTimeout(() => { enter.hidden = true; }, reducedMotion ? 0 : 340);
+  });
+  // While the visitor is on the closed gate, load only the entrance clip's index
+  // for the current orientation (after the page and gate still have loaded).
+  // ENTER re-checks the orientation and switches clip if the device rotated.
+  const primeEntrance = () => {
+    const onEntrance = !location.hash || location.hash === '#cemetery';
+    if (stage === 'idle' && onEntrance) primeResponsiveVideo(gateVideo);
+  };
+  if (document.readyState === 'complete') primeEntrance();
+  else window.addEventListener('load', primeEntrance, { once: true });
 }
-function init(){
+
+// Refresh keeps the cemetery arrival scene. The flag lives in sessionStorage, so it
+// survives a reload of this tab but a new tab starts at the closed gate. It is set
+// once the intro reaches the arrival scene (kept while in the Mausoleum) and cleared
+// when the gate resets or the film starts. Storage failures fall back to the gate.
+const ARRIVAL_KEY = 'cg.entrance.arrived';
+function rememberIntroStage(stage) {
+  try {
+    if (stage === 'cemetery-arrival') sessionStorage.setItem(ARRIVAL_KEY, '1');
+    else if (stage === 'idle' || stage === 'gates' || stage === 'arrival' || stage === 'coroner') sessionStorage.removeItem(ARRIVAL_KEY);
+  } catch { /* storage unavailable: refresh returns to the gate */ }
+}
+function arrivedThisTab() {
+  try { return sessionStorage.getItem(ARRIVAL_KEY) === '1'; } catch { return false; }
+}
+
+function init() {
   initNav();
-  const show=initSceneNavigation();
-  initGateCinematic(show);
-  const region=document.querySelector('#case-list-region');
-  if(region)renderCases(region);
+  loadState();
+  // Read before the cinematic publishes its initial 'idle' stage, which clears the flag.
+  const restoreArrival = arrivedThisTab() && (!location.hash || location.hash === '#cemetery');
+  // Wire the entrance before constructing the archive rooms. This keeps the
+  // supplied gate and video usable even if a later room fails to initialize.
+  let showScene = () => {};
+  initGateCinematic((name) => showScene(name));
+  try {
+    showScene = initWorld();
+  } catch (error) {
+    console.error('The graveyard rooms could not initialize.', error);
+  }
+  // Show the arrival scene directly, without replaying the opening film.
+  if (restoreArrival) window.dispatchEvent(new CustomEvent('crypto-graveyard:restore-arrival', { detail: { force: true } }));
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+else init();

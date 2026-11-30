@@ -1,0 +1,54 @@
+/* V2 book-to-Evidence-Room page curl (src/js/world/page-curl-transition.js).
+   The overlay is decorative: it ignores pointer input and is hidden from
+   assistive technology. Reduced motion never creates it. */
+.curl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Same box as the scene stage, so the roll lines up with the book scene. */
+.curl-overlay__stage {
+  position: absolute;
+  overflow: hidden;
+}
+.curl-overlay__back {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(16,13,22,.5), rgba(16,13,22,.18) 40%, rgba(16,13,22,.3)), #D7C3A0;
+  box-shadow: 0 0 1.5rem rgba(16,13,22,.55);
+}
+.curl-overlay__roll {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, rgba(16,13,22,.55), rgba(16,13,22,.08) 45%, rgba(16,13,22,.6)), #D7C3A0;
+  box-shadow: -.6rem 0 1.5rem rgba(16,13,22,.5), .8rem 0 1.5rem rgba(16,13,22,.45);
+  will-change: transform;
+}
+.curl-overlay__thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The room underneath must be fully present, and the outgoing book scene is
+   lifted back on top of it while it is clipped away. */
+body.is-curl-handoff .app-scene {
+  transition: none;
+  transform: none;
+}
+body.is-curl-handoff .app-scene.curl-leaving {
+  visibility: visible;
+  opacity: 1;
+  z-index: 5;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curl-overlay { display: none; }
+}
