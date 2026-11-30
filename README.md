@@ -24,7 +24,6 @@ Each case record in `data/cases/` includes linked sources and labels that distin
 
 ## Current limitations
 
-- Sound is switched off for now, and all videos play muted.
 - The Nominate a Corpse form sends submissions to the project owner's inbox through FormSubmit, an external form service. It has been tested, and test nominations reached the inbox. Whether a message lands in the inbox or a spam folder depends on the receiving mail provider. Setup notes are in `docs/FORM-SUBMISSION-SETUP.md`.
 - Progress is saved only in your browser's local storage. There are no accounts and no server.
 
@@ -62,3 +61,4 @@ The two media tools need Node.js 22 or later and a local Chrome or Edge:
 ## Licence
 
 The project code is released under the MIT licence (see `LICENSE`). Notices for included fonts, the page-turn library and case logos are in `assets/CREDITS.md` and `assets/logos/logo-provenance.md`.
+
