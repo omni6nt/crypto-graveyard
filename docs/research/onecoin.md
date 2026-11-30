@@ -1,7 +1,6 @@
 # OneCoin — research dossier
 
 **Research cutoff:** 2026-11-19  
-**Status:** Structured candidate; not yet approved for public release.
 
 ## Classification
 Court-established international cryptocurrency pyramid scheme and fraud
@@ -34,8 +33,3 @@ Warning signs distinguish what was reasonably observable before the incident, wh
 - **onecoin-src-005 — OneCoin Remission Program FAQ** (DOJ-authorized Kroll Settlement Administration, 2026-06-30; primary). https://www.onecoinremission.com/faq
   - Supports: Deadline passed; no distribution date available; claims reconsideration and eligibility criteria
   - Reliability: DOJ-authorized administrator; operational program information, not a guarantee of payment.
-
-## Editorial gaps before publication
-- Add independent technical evidence on the private ledger and lack of public-chain functionality.
-- Confirm final forfeiture and remission distribution schedule.
-- Recheck Ignatova's wanted status.

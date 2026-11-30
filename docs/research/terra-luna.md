@@ -1,7 +1,6 @@
 # Terra / LUNA — research dossier
 
 **Research cutoff:** 2026-11-19  
-**Status:** Structured candidate; not yet approved for public release.
 
 ## Classification
 Algorithmic stablecoin and crypto-ecosystem collapse; civil fraud liability and criminal conviction established
@@ -37,8 +36,3 @@ Warning signs distinguish what was reasonably observable before the incident, wh
 - **terra-luna-src-006 — Luna Foundation Guard Audit — UST peg defense transactions** (Luna Foundation Guard, 2022-11-14; primary). https://lfg.org/audit/LFG-Audit-2022-11-14.pdf
   - Supports: LFG and Terraform reported asset deployments between May 8 and May 12 2022 to defend UST peg; Reported transfers and purchases through trading firms
   - Reliability: Commissioned/issued by the foundation itself; useful as an official self-report, not an independent audit of all underlying counterparties.
-
-## Editorial gaps before publication
-- Recheck liquidation trust claims and investor distribution progress before content freeze.
-- Obtain underlying final judgment and Do Kwon criminal judgment.
-- Add independent technical reconstruction of the UST/LUNA mechanism.

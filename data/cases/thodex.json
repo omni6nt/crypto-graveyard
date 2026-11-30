@@ -2,8 +2,8 @@
   "id": "thodex",
   "name": "Thodex",
   "shortDescription": "Turkish crypto exchange Thodex became inaccessible in April 2021 amid withdrawal complaints and a fraud investigation.",
-  "classification": "Centralized exchange collapse and criminal proceedings; latest retrial outcome not independently verified",
-  "researchCutoff": "2026-11-19",
+  "classification": "Centralized exchange collapse followed by criminal proceedings and a partial appellate reversal",
+  "researchCutoff": "2026-11-30",
   "identity": {
     "description": "Thodex was a cryptocurrency exchange operating in Turkey. In April 2021, its website became inaccessible and users reported that withdrawals were unavailable. Turkish authorities opened an investigation and the financial-crimes watchdog blocked company bank accounts. Founder Faruk Fatih Özer later returned to Turkey after being arrested in Albania and extradited in April 2023.",
     "sourceIds": [
@@ -20,13 +20,14 @@
     ]
   },
   "incident": {
-    "description": "In April 2021, Thodex's website became inaccessible and users reported that withdrawals were unavailable. Turkish prosecutors opened an investigation and MASAK blocked the company's bank accounts. Founder Faruk Fatih Özer was arrested in Albania in 2022 and extradited to Turkey in April 2023. In January 2025, Anadolu Agency reported that an Istanbul regional appellate court reversed parts of the trial judgment: the organized-crime count was set aside and the case returned to the trial court, while detention relating to fraud and money-laundering allegations continued. This research has not independently verified a later final retrial judgment as of November 19, 2026.",
+    "description": "In April 2021, Thodex's website became inaccessible and users reported that withdrawals were unavailable. Turkish prosecutors opened an investigation and MASAK blocked the company's bank accounts. Founder Faruk Fatih Özer was arrested in Albania in 2022 and extradited to Turkey in April 2023. In January 2025, Anadolu Agency reported that an Istanbul regional appellate court reversed parts of the trial judgment and returned the case to the trial court, while detention relating to fraud and money-laundering allegations continued. Türkiye's Justice Ministry later confirmed that Özer died in custody on November 1, 2025, and said judicial and administrative investigations had begun.",
     "claimType": "reported_claim",
     "sourceIds": [
       "thodex-src-001",
       "thodex-src-002",
       "thodex-src-003",
-      "thodex-src-004"
+      "thodex-src-004",
+      "thodex-src-005"
     ]
   },
   "causeAnalysis": {
@@ -87,6 +88,14 @@
         "thodex-src-002",
         "thodex-src-003"
       ]
+    },
+    {
+      "date": "2025-11-01",
+      "event": "Türkiye's Justice Ministry reported that Faruk Fatih Özer died in custody; judicial and administrative investigations were opened.",
+      "claimType": "official_statement",
+      "sourceIds": [
+        "thodex-src-005"
+      ]
     }
   ],
   "warningSigns": [
@@ -143,12 +152,13 @@
     }
   ],
   "aftermath": {
-    "description": "Özer was arrested in Albania in August 2022 and extradited to Turkey in April 2023. A Turkish trial court later imposed a very long sentence, but in January 2025 the Istanbul regional appellate court reversed parts of that judgment and returned the case to the trial court. Anadolu Agency reported that Özer's release on the organized-crime count did not end his detention on fraud and money-laundering allegations. The current final outcome of the remanded proceedings has not been independently established in this research batch. No definitive verified total of customer losses or completed repayment is stated.",
+    "description": "Özer was arrested in Albania in August 2022 and extradited to Turkey in April 2023. A Turkish trial court later imposed a very long sentence, but in January 2025 the Istanbul regional appellate court reversed parts of that judgment and returned the case to the trial court. Türkiye's Justice Ministry reported that Özer died in custody on November 1, 2025, and that judicial and administrative investigations were opened. The appellate remand and death-in-custody statement are separate procedural developments; neither establishes a verified total of customer losses or completed repayment.",
     "sourceIds": [
       "thodex-src-001",
       "thodex-src-002",
       "thodex-src-003",
-      "thodex-src-004"
+      "thodex-src-004",
+      "thodex-src-005"
     ]
   },
   "lessons": [
@@ -240,6 +250,21 @@
       ],
       "accessDate": "2026-11-19",
       "reliabilityNotes": "Secondary reporting; verify against Turkish and Albanian extradition records."
+    },
+    {
+      "id": "thodex-src-005",
+      "title": "Statement on the death of Faruk Fatih Özer in custody",
+      "displayTitle": "Justice Ministry statement on Faruk Fatih Özer's death in custody (Turkish source)",
+      "publisher": "General Directorate of Prisons and Detention Houses, Republic of Türkiye Ministry of Justice",
+      "author": null,
+      "date": "2025-11-02",
+      "url": "https://cte.adalet.gov.tr/Home/SayfaDetay/hukumozlu-faruk-fatih-ozerin-intihari-ile-ilgili-iddialara-iliskin-basin-aciklamasi02112025081301",
+      "sourceType": "official_statement",
+      "claimsSupported": [
+        "The Justice Ministry reported that Özer died in custody on November 1, 2025, and that judicial and administrative investigations were opened."
+      ],
+      "accessDate": "2026-11-30",
+      "reliabilityNotes": "Official statement confirms the death and opening of inquiries; it does not state the findings of those inquiries."
     }
   ],
   "intuitionReferences": [],
@@ -327,22 +352,22 @@
     },
     {
       "id": "thodex-exam-005",
-      "prompt": "Which conclusion is supported by the research currently assembled?",
+      "prompt": "What did Türkiye's Justice Ministry report about Faruk Fatih Özer in November 2025?",
       "options": [
-        "A final retrial judgment in 2026 is confirmed.",
-        "The January 2025 appellate decision returned the case to the trial court; the latest final retrial outcome has not been independently verified in this research batch.",
+        "He was found dead in custody on November 1, and judicial and administrative investigations were opened.",
+        "The appellate court affirmed every part of the original judgment.",
         "All customer claims have been repaid.",
-        "The founder has been acquitted of all allegations."
+        "The Justice Ministry announced a final repayment to all customers."
       ],
       "defensibleAnswers": [
-        "The January 2025 appellate decision returned the case to the trial court; the latest final retrial outcome has not been independently verified in this research batch."
+        "He was found dead in custody on November 1, and judicial and administrative investigations were opened."
       ],
-      "explanation": "The available source documents the January 2025 remand, not a later final retrial judgment. The case must remain procedurally open until a primary Turkish court record or reliable updated report is obtained.",
+      "explanation": "The Turkish Justice Ministry's correctional authority reported that Özer died in custody on November 1, 2025, and that judicial and administrative investigations began. The statement does not report the findings of those investigations.",
       "visibility": "hindsight",
       "difficulty": "high",
-      "learningObjective": "Recognize and report research gaps rather than inventing a final outcome.",
+      "learningObjective": "Read an official procedural update carefully.",
       "sourceIds": [
-        "thodex-src-002"
+        "thodex-src-005"
       ]
     },
     {

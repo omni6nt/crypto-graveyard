@@ -1,25 +1,31 @@
-# Asset Credits
+# Asset Origins and Notices
 
-All assets used in Crypto Graveyard must be recorded here.
+This page records where the project's visual and media assets came from. The project owner identifies the generated scene and interface artwork below as AI-created with ChatGPT or Gemini; the exact tool used for each individual image was not retained.
 
-| Filename | Description | Source | Tool used | Date created | License |
-|---|---|---|---|---|---|
-| mausoleum-art.png | Mausoleum environment reference art | User-provided attachment | Not applicable | Not applicable | User-provided for this project |
-| professor-crawling-still.png | Coroner crawling from the ground | User-provided attachment | Not applicable | Not applicable | User-provided for this project |
-| professor-lantern-closeup.png | Coroner close up with lantern | User-provided attachment | Not applicable | Not applicable | User-provided for this project |
-| cemetery-coroner-back-to-camera.png | Coroner facing the Mausoleum | User-provided attachment | Not applicable | Not applicable | User-provided for this project |
-| professor-crawling-mobile.jpg, professor-lantern-mobile.jpg, cemetery-coroner-mobile.jpg, case-closed-coroner-mobile.jpg | Approved portrait crops for the Coroner cinematic, cemetery scene, and Cause of Death verdict on mobile | User-provided Responsive Coroner Demo V1 | Not applicable | Not applicable | User-provided for this project |
-| fonts/harry-p.ttf | Harry P display and interface typeface | GemFonts / Typotheticals via DaFont | Not applicable | Not applicable | DaFont lists as 100% free; see [font page](https://www.dafont.com/harry_p.font) |
-| fonts/JollyLodger-Regular.ttf | Project display and reading typeface | Google Fonts / Font Diner | Google Fonts repository | Not applicable | SIL Open Font License; see `fonts/JollyLodger-OFL.txt` |
-| logos/terra-luna.svg | Terra / LUNA logo, muted with CSS for book display | CryptoLogos.cc | CryptoLogos.cc | Not applicable | Brand mark remains property of its owner; see [CryptoLogos usage guidance](https://cryptologos.cc/faq/) |
-| logos/celsius.svg | Celsius logo, muted with CSS for book display | CryptoLogos.cc | CryptoLogos.cc | Not applicable | Brand mark remains property of its owner; see [CryptoLogos usage guidance](https://cryptologos.cc/faq/) |
-| logos/ftx.svg | FTX wordmark, recolored in CSS to match the antique paper | FTX Media Kit, via Wikimedia Commons | Wikimedia Commons | Not applicable | Public domain text and geometric mark; trademark caveat on the [Commons file page](https://commons.wikimedia.org/wiki/File:FTX_logo.svg) |
-| logos/*.svg (excluding terra-luna.svg, celsius.svg, and ftx.svg) | Muted case emblems based on the marks shown in the user-provided mausoleum and logo references | Redrawn from user-provided visual references | Hand-authored SVG | 2026-11-23 | Project artwork; underlying brand marks remain the property of their respective owners |
-| transition/page-pull.wav | About 1.55 second page-pull cue for the book-to-Evidence-Room transition | Supplied with the user-provided V2 transition prototype ZIP; its README says it is synthesized, not a field recording | Unknown | Unknown | Unknown; owner to confirm |
-| ghosts/ghost-spirit-0.webp, ghosts/ghost-spirit-1.webp, ghosts/ghost-spirit-2.webp | Three transparent ghost sprites used by the grounds and mausoleum ghost encounters (copied unchanged from `art/spirit-0.webp` to `art/spirit-2.webp`) | User-provided `Ghost-Animation-Chat-V2.1.zip`, approved by the owner | Unknown | Unknown | Unknown; owner to confirm |
-| opening-scene-landscape.mp4 | Landscape entrance film: closed gate, lightning, gate opens, logo reveal, ghosts rush the camera, ends on black (1920x1080, 17.0 s, audio track present but always muted) | User-provided `Crypto-Graveyard-Desktop-Fluid.mp4` (Downloads, copied unchanged 2026-11-28) | Not applicable | Not applicable | User-provided for this project |
-| opening-scene-portrait.mp4 | Portrait entrance film, same sequence framed for phones and portrait tablets (1080x1920, 17.0 s, audio track present but always muted) | User-provided `Crypto-Graveyard-Mobile.mp4` (Downloads, copied unchanged 2026-11-28) | Not applicable | Not applicable | User-provided for this project |
-| closing-scene-landscape.mp4 | Landscape exit film: camera pulls back from the mausoleum through the gate as it closes (1920x1080, 7.93 s, audio track present but always muted). Losslessly remuxed for fast start (index moved before the media; decoded frames and audio verified identical). The embedded C2PA Content Credentials (ChatGPT gpt-image) no longer validate because the signed byte order changed | User-provided `Camera_moving_through_graveyard_…_ba5f01cb_1080p.mp4` (Downloads); signed original retained outside the repo in `work/crypto-graveyard-media-originals/` | `scripts/faststart-mp4.mjs` (no re-encode), 2026-11-28 | Not applicable | User-provided for this project |
-| closing-scene-portrait.mp4 | Portrait exit film, same gate-closing sequence framed for phones (1080x1920, 7.93 s, audio track present but always muted). Losslessly remuxed for fast start (index moved before the media; decoded frames and audio verified identical). The embedded C2PA Content Credentials (ChatGPT gpt-image) no longer validate because the signed byte order changed | User-provided `Closing_gate_outro_animation_0f9bd251_1080p.mp4` (Downloads); signed original retained outside the repo in `work/crypto-graveyard-media-originals/` | `scripts/faststart-mp4.mjs` (no re-encode), 2026-11-28 | Not applicable | User-provided for this project |
-| gate-closed-landscape.jpg | Closed cemetery gate still and entrance-film poster, landscape (2752x1536) | User-provided `1795747757915.jpg` (Downloads, copied unchanged 2026-11-28) | Not applicable | Not applicable | User-provided for this project |
-| gate-closed-portrait.jpg | Closed cemetery gate still and entrance-film poster, portrait (1536x2752) | User-provided `1795749063735.jpg` (Downloads, copied unchanged 2026-11-28) | Not applicable | Not applicable | User-provided for this project |
+## AI-created project artwork
+
+| Files | Origin |
+|---|---|
+| `casebook-back-cover.png`, `casebook-front-cover.png`, `casebook-reference.png`, `casebook-cover-reference.png`, `casebook-scene-background.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+| `cemetery-environment.webp`, `coroner-case-closed.png`, `enter-gate-stone.png`, `case-closed-reference.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+| `mausoleum/room.png`, `mausoleum/grave.png`, `mausoleum/nominate.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+| `evidence-room/verdict.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+
+## Owner-provided assets
+
+| Files | Origin |
+|---|---|
+| `mausoleum-art.png`, `professor-crawling-still.png`, `professor-lantern-closeup.png`, `cemetery-coroner-back-to-camera.png` | Images supplied by the project owner |
+| `evidence-board-reference.png`, `evidence-room/board.png` | Evidence-board artwork/reference supplied by the project owner |
+| `professor-crawling-mobile.jpg`, `professor-lantern-mobile.jpg`, `cemetery-coroner-mobile.jpg`, `case-closed-coroner-mobile.jpg` | Approved mobile artwork supplied with Responsive Coroner Demo V1 |
+| `ghosts/ghost-spirit-0.webp`, `ghosts/ghost-spirit-1.webp`, `ghosts/ghost-spirit-2.webp` | Supplied in the project owner's Ghost Animation V2.1 ZIP |
+| `gate-closed-landscape.jpg`, `gate-closed-portrait.jpg`, `opening-scene-landscape.mp4`, `opening-scene-portrait.mp4`, `closing-scene-landscape.mp4`, `closing-scene-portrait.mp4` | Images and videos supplied by the project owner |
+| `transition/page-pull.wav` | Supplied with the project owner's book-transition prototype ZIP |
+
+## Logos, fonts and software notices
+
+- Case logos and their source notes are in `assets/logos/` and `assets/logos/logo-provenance.md`. The Evidence Room copies came from the project owner's logo package. Company marks remain identified with their respective companies in the provenance notes.
+- `fonts/JollyLodger-Regular.ttf` and `evidence-room/JollyLodger-Regular.ttf` use the SIL Open Font License; the license text is included beside the fonts.
+- `fonts/harry-p.ttf` is the Harry P typeface from DaFont; its listing describes it as free. See [the font listing](https://www.dafont.com/harry_p.font).
+- The vendored page-turn library under `assets/vendor/grabfold/` retains its MIT license file.
+- `favicon.svg` is a small project interface icon.

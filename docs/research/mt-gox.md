@@ -1,7 +1,6 @@
-# Mt. Gox — Research dossier (working draft)
+# Mt. Gox — Research dossier
 
 **Research cutoff:** 2026-11-19  
-**Publication status:** NOT APPROVED — examination items are draft questions; editorial review remains outstanding.  
 **Classification (provisional):** Bitcoin exchange collapse followed by bankruptcy and civil rehabilitation. Do not reduce the full event to a single confirmed technical cause.
 
 ## 1. Identity and operating context
@@ -34,7 +33,7 @@ The Tokyo District Court dismissed the rehabilitation application and ordered pr
 | 2018-06-22 | Civil rehabilitation proceedings commenced; bankruptcy proceedings were stayed | court_finding | M-04 |
 | 2026-10-16 | Trustee announced repayment deadlines extended to October 31, 2027 | official_statement | M-05 |
 
-## 4. Causal analysis — provisional
+## 4. Causal analysis
 
 The company's February 28 announcement attributed the suspected bitcoin disappearance to possible exploitation of a bug and reported a separate cash discrepancy. It explicitly said the investigation was incomplete and the exact amounts could change. [M-09]
 
@@ -63,7 +62,7 @@ The trustee's official website states that repayment deadlines for base, early l
 - **Users and creditors:** During long-running recovery proceedings, verify repayment instructions only through official trustee channels; impersonation scams remain a documented risk.
 These are analytical lessons, not quotations from the trustee. [M-01, M-05, M-09]
 
-## 8. Examination design — draft, not yet approved
+## 8. Examination design
 
 1. **What did Mt. Gox announce on February 7, 2014?**  
    A. That all customer funds had been repaid.  

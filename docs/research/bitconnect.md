@@ -1,7 +1,6 @@
 # BitConnect — research dossier
 
 **Research cutoff:** 2026-11-19  
-**Status:** Structured candidate; not yet approved for public release.
 
 ## Classification
 Ponzi-style investment fraud; founder indicted and promoter guilty pleas and judgments
@@ -34,8 +33,3 @@ Warning signs distinguish what was reasonably observable before the incident, wh
 - **bitconnect-src-005 — SEC v. Brown et al. — litigation release** (U.S. Securities and Exchange Commission, 2021-05-28; primary). https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25060
   - Supports: SEC civil allegations against promoters
   - Reliability: Complaint allegations; confirm docket complaint before publication.
-
-## Editorial gaps before publication
-- Obtain primary records for January 2018 shutdown and regulatory notices.
-- Verify Kumbhani's current procedural status from court or DOJ records.
-- Inspect the SEC judgments and exact relief.

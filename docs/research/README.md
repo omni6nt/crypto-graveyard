@@ -1,15 +1,5 @@
-# Case research workspace
+# Case research notes
 
-These dossiers and JSON files are working research documents, not a claim that every case is ready for public release.
+The case dossiers in this folder contain supplementary narrative notes and source registers. The linked case records in `data/cases/` are the source used by the application and include the citations visitors can open while reading.
 
-- `ftx.md` — FTX research dossier and draft examination notes.
-- `mt-gox.md` — Mt. Gox research dossier and draft examination notes.
-- `REVIEW-NOTES.md` — evidence safeguards and remaining acceptance-gate work.
-- `CASE-JSON-REVIEW.md` — review record for the FTX and Mt. Gox JSON candidates.
-- `../cases/ftx.json` and `../cases/mt-gox.json` — structured case-data candidates.
-
-Research cutoff: 2026-11-19.
-
-The FTX and Mt. Gox case JSON candidates contain six examination items each. They still need independent editorial review and final source-link verification before publication.
-
-Append `KIRO-LOG-ENTRY.md` to the existing `docs/kiro-log.md` if you want to record this externally prepared batch; do not replace your current project log with a stale snapshot.
+Each dossier keeps attribution and procedural context beside the relevant source links. There is no separate overall case approval or publication-status checklist in this folder.

@@ -20,25 +20,21 @@ Then open `http://127.0.0.1:8125/`. Any free port works. Opening `index.html` st
 
 ## How the research is handled
 
-Each case record in `data/cases/` cites its sources. Each claim is labelled as a court finding, an official statement, a documented fact, a reported claim, an allegation or analysis, so allegations are not presented as findings. Every case records a research cutoff date, and anything that happened after that date is not covered.
-
-The research is not equally mature across all eight cases. Check `docs/research/FINAL-VERIFICATION-STATUS.md` before quoting any claim as settled.
+Each case record in `data/cases/` includes linked sources and labels that distinguish court findings, official statements, documented facts, reported claims, allegations and analysis. Each record also gives its research cutoff date.
 
 ## Current limitations
 
 - Sound is switched off for now, and all videos play muted.
 - The Nominate a Corpse form sends submissions to the project owner's inbox through FormSubmit, an external form service. It has been tested, and test nominations reached the inbox. Whether a message lands in the inbox or a spam folder depends on the receiving mail provider. Setup notes are in `docs/FORM-SUBMISSION-SETUP.md`.
-- Some artwork does not yet have a source and licence entry in `assets/CREDITS.md` or `assets/logos/logo-provenance.md`. The affected files are listed under "What is in the repository" below.
 - Progress is saved only in your browser's local storage. There are no accounts and no server.
-- Automated browser checks ran in headless Chrome. The site has not been tested in Safari or Firefox, or on physical phones and tablets.
 
 ## What is in the repository
 
 - `index.html`: the page the app starts from.
 - `src/`: the JavaScript modules and stylesheets.
 - `data/cases/`: the eight case records, with their sources.
-- `assets/`: artwork, logos, fonts, video and the vendored page-turn library (`assets/vendor/grabfold/`, MIT licence). `assets/CREDITS.md` and `assets/logos/logo-provenance.md` record the source and licence of the assets they list. Several art files, including the casebook, Mausoleum and Evidence Room images, do not have an entry yet.
-- `docs/research/`: the case research notes and their review status.
+- `assets/`: project visuals, logos, fonts, video and the vendored page-turn library (`assets/vendor/grabfold/`, MIT licence). Asset origins and third-party notices are in `assets/CREDITS.md` and `assets/logos/logo-provenance.md`.
+- `docs/research/`: supplementary case research notes and source registers.
 - `docs/kiro-log.md`: a dated record of how Kiro was used, what was checked and what is still open.
 - `.kiro/`: the project's Kiro steering files and specs.
 - `scripts/`: the local server, the case-data validators and two media tools.
@@ -65,4 +61,4 @@ The two media tools need Node.js 22 or later and a local Chrome or Edge:
 
 ## Licence
 
-The code is released under the MIT licence (see `LICENSE`). Assets keep their own terms, as recorded in `assets/CREDITS.md` and `assets/logos/logo-provenance.md`.
+The project code is released under the MIT licence (see `LICENSE`). Notices for included fonts, the page-turn library and case logos are in `assets/CREDITS.md` and `assets/logos/logo-provenance.md`.

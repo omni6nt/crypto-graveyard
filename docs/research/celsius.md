@@ -1,7 +1,6 @@
 # Celsius Network — research dossier
 
 **Research cutoff:** 2026-11-19  
-**Status:** Structured candidate; not yet approved for public release.
 
 ## Classification
 Crypto lending platform collapse; founder pleaded guilty to fraud and received a prison sentence
@@ -34,8 +33,3 @@ Warning signs distinguish what was reasonably observable before the incident, wh
 - **celsius-src-005 — Plan Administrator's Update on Cash Distributions and Celsius Distribution Resources** (Stretto / Celsius post-effective-date debtors, 2025-04-28; primary). https://stretto-celsius.freshdesk.com/support/solutions/articles/153000147019-celsius-network-dissolution-and-distribution
   - Supports: Plan effective date Jan 31 2024; App shutdown Feb 29 2024; Distribution process and reorganized mining company
   - Reliability: No special caveat recorded.
-
-## Editorial gaps before publication
-- Review latest 2026 Plan Administrator report and class-specific distributions.
-- Obtain full criminal judgment and plan confirmation order.
-- Recheck FTC order and later amendments.

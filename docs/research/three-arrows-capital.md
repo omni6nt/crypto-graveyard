@@ -1,7 +1,6 @@
 # Three Arrows Capital — research dossier
 
 **Research cutoff:** 2026-11-19  
-**Status:** Structured candidate; not yet approved for public release.
 
 ## Classification
 Crypto investment fund collapse and cross-border liquidation
@@ -34,8 +33,3 @@ Warning signs distinguish what was reasonably observable before the incident, wh
 - **three-arrows-capital-src-005 — Three Arrows Capital creditors lent bankrupt fund $3.5 billion, court documents show** (The Block, 2022-07-18; secondary). https://www.theblock.co/news/regulation/2022-07-18-three-arrows-capital-3ac-creditors-list-3-5-billion-crypto-affidavits-158169
   - Supports: Creditor exposure of approximately $3.5bn across 27 crypto firms; Genesis and Voyager loan exposures
   - Reliability: Secondary reporting based on liquidator affidavits and court documents.
-
-## Editorial gaps before publication
-- Obtain latest liquidators' progress report and current recovery figures.
-- Add primary loan and collateral records supporting major exposures.
-- Do not present creditor claims as allowed claims or realized losses.

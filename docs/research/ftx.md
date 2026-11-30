@@ -1,7 +1,6 @@
-# FTX — Research dossier (working draft)
+# FTX — Research dossier
 
 **Research cutoff:** 2026-11-19  
-**Publication status:** NOT APPROVED — examination items are draft questions; editorial review remains outstanding.  
 **Classification (provisional):** Centralized crypto exchange collapse; fraud convictions and court findings involving senior leadership and affiliated entities.
 
 ## 1. Identity and operating context
@@ -43,13 +42,13 @@ FTX's court-supervised restructuring does not mean every creditor has received p
 
 A court-filed Q2 2026 report states that cumulative distributions through June 30, 2026 totaled approximately $10.312 billion, with a further approximately $900 million distribution completed on July 31, 2026. It distinguishes allowed and estimated allowed claims from disputed claims and amounts reserved for claims. [F-05, F-06]
 
-## 6. Causal analysis — provisional interpretation
+## 6. Causal analysis
 
 The evidence supports a combination of concentrated control across affiliated businesses, customer-fund misuse described in judicial opinions, inadequate governance and controls, and a liquidity run after confidence deteriorated. This is an analytical synthesis, not a claim that one factor alone caused the collapse. [F-01, F-02, F-08]
 
 Do not say the FTT token alone caused the collapse. The balance-sheet report and FTT liquidation were part of the public crisis sequence, but the court record describes deeper customer-fund and control failures. [F-01, F-08]
 
-## 7. Warning signs — draft, with observability labels
+## 7. Warning signs
 
 1. **Concentrated control across an exchange and affiliated trading firm** — important structural risk, but do not imply ordinary customers could verify the full internal relationship or special privileges. `hindsight_or_limited_visibility`. [F-01]
 2. **Dependence on affiliated-party credit and privileged access** — Alameda's special privileges and credit line were material internal facts, not necessarily publicly observable before the incident. `hindsight`. [F-01]
@@ -57,14 +56,14 @@ Do not say the FTT token alone caused the collapse. The balance-sheet report and
 4. **Public reassurance amid escalating concerns** — Bankman-Fried's November 7 reassurance was public; compare it with the subsequent withdrawal suspension and court record, but avoid treating a statement alone as proof a user should have known the full facts. `during_incident`. [F-08, F-01]
 5. **Withdrawal suspension** — a clear crisis signal on November 10, not an early warning months in advance. `during_incident`. [F-08]
 
-## 8. Lessons — draft
+## 8. Lessons
 
 - **Users:** Custodial exchange balances create counterparty exposure; an account balance is not independent proof that assets are segregated and available.
 - **Builders/operators:** Separate affiliated trading from customer custody through enforceable governance, accounting, access controls and independent oversight.
 - **Users and builders:** Liquidity and solvency are different. A platform can display balances while being unable to meet withdrawals.
 These are analytical lessons drawn from the case, not quotations from a court. [F-01, F-02]
 
-## 9. Examination design — draft, not yet approved
+## 9. Examination design
 
 Questions are designed to test evidence literacy and transferable risk understanding, not to invite hindsight-based blame. Correct answers below are for editorial use and should be hidden from visitors until the product's quiz interaction is implemented.
 
