@@ -8,6 +8,8 @@
 
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Fetch the room scripts in parallel with the gate; they are imported after the gate is wired. -->
+  <link rel="modulepreload" href="src/js/world/world.js">
 
   <!-- Stylesheets — load order: tokens first, then built on top -->
   <link rel="stylesheet" href="src/css/tokens.css">
@@ -68,16 +70,16 @@
   <main id="main-content" tabindex="-1" class="scene-stage">
     <section class="app-scene app-scene--active cinematic" id="cemetery" data-scene="cemetery" aria-labelledby="hero-title" aria-hidden="false">
       <h1 class="visually-hidden" id="hero-title">Crypto Graveyard entrance</h1>
-      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/gate-closed-portrait.jpg"><img class="cinematic__gate-art" id="gate-art" src="assets/gate-closed-landscape.jpg" alt="A closed iron cemetery gate between lantern-lit stone pillars, with fog, a full moon and a gothic mausoleum beyond."></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/gate-closed-portrait.jpg"><img class="cinematic__gate-art" id="gate-art" fetchpriority="high" decoding="async" src="assets/gate-closed-landscape.jpg" alt="A closed iron cemetery gate between lantern-lit stone pillars, with fog, a full moon and a gothic mausoleum beyond."></picture>
       <div class="cinematic__vignette" aria-hidden="true"></div>
       <div class="opening-fog" aria-hidden="true"></div>
       <div class="cinematic-blackout" id="cinematic-blackout" aria-hidden="true"></div>
       <div class="gate-film" id="gate-film" aria-hidden="true" hidden>
       <video class="gate-film__video" id="gate-video" playsinline muted preload="none" data-landscape-src="assets/opening-scene-landscape.mp4" data-portrait-src="assets/opening-scene-portrait.mp4" data-landscape-poster="assets/gate-closed-landscape.jpg" data-portrait-poster="assets/gate-closed-portrait.jpg"><source src="assets/opening-scene-landscape.mp4" type="video/mp4"></video>
       </div>
-      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-crawling-mobile.jpg"><img class="cinematic__scene-art cinematic__crawler-art" id="crawler-art" src="assets/professor-crawling-still.png" alt="The Coroner crawling from the earth in the moonlit cemetery." aria-hidden="true" hidden></picture>
-      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-lantern-mobile.jpg"><img class="cinematic__scene-art cinematic__coroner-art" id="coroner-art" src="assets/professor-lantern-closeup.png" alt="The Coroner smiles while holding a lantern among the graves." aria-hidden="true" hidden></picture>
-      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/cemetery-coroner-mobile.jpg"><img class="cinematic__scene-art cinematic__cemetery-art" id="cemetery-arrival-art" src="assets/cemetery-coroner-back-to-camera.png" alt="The Coroner faces the Mausoleum through a foggy cemetery." aria-hidden="true" hidden></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-crawling-mobile.jpg"><img class="cinematic__scene-art cinematic__crawler-art" id="crawler-art" loading="lazy" decoding="async" src="assets/professor-crawling-still.png" alt="The Coroner crawling from the earth in the moonlit cemetery." aria-hidden="true" hidden></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/professor-lantern-mobile.jpg"><img class="cinematic__scene-art cinematic__coroner-art" id="coroner-art" loading="lazy" decoding="async" src="assets/professor-lantern-closeup.png" alt="The Coroner smiles while holding a lantern among the graves." aria-hidden="true" hidden></picture>
+      <picture><source media="(orientation: portrait) and (max-width: 1024px)" srcset="assets/cemetery-coroner-mobile.jpg"><img class="cinematic__scene-art cinematic__cemetery-art" id="cemetery-arrival-art" loading="lazy" decoding="async" src="assets/cemetery-coroner-back-to-camera.png" alt="The Coroner faces the Mausoleum through a foggy cemetery." aria-hidden="true" hidden></picture>
       <button class="cinematic__skip" id="skip-cinematic" type="button" hidden>Skip</button>
       <button class="button button--primary cinematic-enter" id="begin-cinematic" type="button" aria-label="Enter if you dare">ENTER IF YOU DARE</button>
       <div class="coroner-dialogue" id="coroner-dialogue" aria-live="polite" hidden>
@@ -145,7 +147,7 @@
           <ol id="crypt-graves" class="mv-graves" aria-label="Eight interactive graves"></ol>
           <div class="mv-controls"><button id="mv-prev" type="button" aria-label="Previous grave">‹</button><span id="mv-counter" aria-live="polite">Lighting the candles…</span><button id="mv-next" type="button" aria-label="Next grave">›</button></div>
         </div>
-        <aside class="mv-side"><div class="crypt-plaque" id="crypt-plaque" aria-live="polite" hidden></div><button id="mv-nominate" class="mv-nominate" type="button"><img src="assets/mausoleum/nominate.png" alt=""><span><strong>Nominate a Corpse</strong><small>Who deserves a grave?</small></span></button></aside>
+        <aside class="mv-side"><div class="crypt-plaque" id="crypt-plaque" aria-live="polite" hidden></div><button id="mv-nominate" class="mv-nominate" type="button"><img data-deferred-src="assets/mausoleum/nominate.webp" alt=""><span><strong>Nominate a Corpse</strong><small>Who deserves a grave?</small></span></button></aside>
       </div>
       <dialog id="mv-dialog" class="mv-dialog"><button class="mv-close" type="button" aria-label="Close">×</button><h2>Nominate a Corpse</h2><p>Not every collapse has been laid to rest.</p><form><label>Project name<input name="project" required maxlength="100"></label><label>Why does it deserve a grave?<textarea name="reason" required maxlength="3000" rows="4"></textarea></label><label>Supporting evidence<input type="url" name="source"></label><label>Your email<input type="email" name="email" required></label><small>Your email is requested only for communication about this nomination.</small><button class="mv-investigate" type="submit">Submit to the Coroner</button><p role="status"></p></form></dialog>
     </section>
@@ -186,7 +188,7 @@
       <video class="departure-film" id="closing-video" playsinline muted preload="none" aria-hidden="true" data-landscape-src="assets/closing-scene-landscape.mp4" data-portrait-src="assets/closing-scene-portrait.mp4"><source src="assets/closing-scene-landscape.mp4" type="video/mp4"></video>
       <div class="scene-camera departure" aria-hidden="true">
         <div class="art-plate" data-plate data-aspect="1.7768" data-fx="0.6" data-fy="0.4">
-          <img class="art-plate__img" src="assets/cemetery-environment.webp" alt="" width="1672" height="941">
+          <img class="art-plate__img" data-deferred-src="assets/cemetery-environment.webp" alt="" width="1672" height="941">
         </div>
         <div class="fog fog--far"></div>
         <div class="departure__night"></div>

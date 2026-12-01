@@ -18,13 +18,13 @@ export const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 1024px)';
  * the index. The other orientation's file is never requested. Safe to call
  * repeatedly; it does nothing once the chosen clip is primed.
  */
-export function primeResponsiveVideo(video) {
+export function primeResponsiveVideo(video, { preload = 'metadata' } = {}) {
   if (!video) return false;
   // Point the element at the right clip first, then allow the metadata fetch.
   // Raising preload before the src swap would resume the suspended fetch of
   // the landscape fallback <source> chosen at page load, so portrait devices
   // would download both files.
-  return applyResponsiveVideo(video, { preload: 'metadata' });
+  return applyResponsiveVideo(video, { preload });
 }
 
 export function applyResponsiveVideo(video, { preload } = {}) {
@@ -33,7 +33,8 @@ export function applyResponsiveVideo(video, { preload } = {}) {
   const src = video.dataset[portrait ? 'portraitSrc' : 'landscapeSrc'];
   const poster = video.dataset[portrait ? 'portraitPoster' : 'landscapePoster'];
   if (poster && video.getAttribute('poster') !== poster) video.setAttribute('poster', poster);
-  const raise = () => { if (preload && video.preload === 'none') video.preload = preload; };
+  const rank = { none: 0, metadata: 1, auto: 2 };
+  const raise = () => { if (preload && (rank[video.preload] ?? 0) < (rank[preload] ?? 0)) video.preload = preload; };
   if (!src || video.getAttribute('src') === src) { raise(); return false; }
   video.setAttribute('src', src);
   raise();

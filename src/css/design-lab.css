@@ -96,3 +96,19 @@ body[data-current-scene="cemetery"]:has(#cemetery.is-cemetery-arrival) #world-ex
 .grabfold-kicker{font-size:var(--lab-secondary)}
 .grabfold-cover .cover-case-name{font-size:clamp(14px,1.2vw,1.05rem)}
 .grabfold-cover .book-open{font-size:var(--lab-button)}
+
+/* Startup performance: artwork for rooms that are not on screen yet.
+   Inactive rooms are only visibility:hidden, so the browser would otherwise
+   download all of their backgrounds before the gate intro can start.
+   src/js/world/warm.js adds each .warm-* class once that room's files are cached:
+   the next room ahead of time, the others when needed. The artwork is unchanged. */
+html:not(.warm-mausoleum) .room-mausoleum .scene-camera.crypt.mv-background,
+html:not(.warm-mausoleum) .room-mausoleum .scene-camera.crypt::before,
+html:not(.warm-book) .casebook,
+html:not(.warm-book) .grabfold-cover,
+html:not(.warm-book) .grabfold-back-cover,
+html:not(.warm-book) .archive-book-scene .info-scene__backdrop,
+html:not(.warm-evidence) .archive-scene#evidence .info-scene__backdrop,
+html:not(.warm-case-closed) .archive-scene#case-closed .info-scene__backdrop,
+html:not(.rooms-warm) .grounds__backdrop,
+html:not(.rooms-warm) .info-scene__backdrop { background-image: none !important; }

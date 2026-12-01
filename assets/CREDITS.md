@@ -11,6 +11,12 @@ This page records where the project's visual and media assets came from. The pro
 | `mausoleum/room.png`, `mausoleum/grave.png`, `mausoleum/nominate.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
 | `evidence-room/verdict.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
 
+## Format conversions (not new artwork)
+| Files | Origin |
+|---|---|
+| `mausoleum/room.webp` | Lossless, pixel-identical WebP conversion of `mausoleum/room.png`, made with Sharp/libwebp on 2026-12-01 to load faster. Not new artwork: the original PNG is kept, and its source and license attribution above apply unchanged. |
+| `mausoleum/grave.webp` | Lossless, pixel-identical WebP conversion of `mausoleum/grave.png`, made with Sharp/libwebp on 2026-12-01 to load faster. Not new artwork: the original PNG is kept, and its source and license attribution above apply unchanged. |
+| `mausoleum/nominate.webp` | Lossless, pixel-identical WebP conversion of `mausoleum/nominate.png`, made with Sharp/libwebp on 2026-12-01 to load faster. Not new artwork: the original PNG is kept, and its source and license attribution above apply unchanged. |
 ## Owner-provided assets
 
 | Files | Origin |

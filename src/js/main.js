@@ -1,7 +1,7 @@
 import { initNav } from './nav.js';
-import { initWorld } from './world/world.js';
 import { loadState } from './world/storage.js';
 import { applyResponsiveVideo, primeResponsiveVideo } from './world/responsive-video.js';
+import { prepareTier, prepareAfter, warmIntroStills, pastGate } from './world/warm.js';
 
 function initGateCinematic(showScene) {
   const root = document.querySelector('#cemetery');
@@ -39,6 +39,18 @@ function initGateCinematic(showScene) {
   gateVideo.muted = true;
   const syncSkip = () => { if (skip) skip.hidden = !(stage === 'gates' && !gateVideo.paused && !gateVideo.ended); };
   ['playing', 'pause', 'ended', 'error'].forEach((type) => gateVideo.addEventListener(type, syncSkip));
+  // Once the film is fully buffered, nothing is left competing with it: fetch the Coroner stills.
+  // The Mausoleum's room and grave art start only when the film has ended and the arrival dialogue
+  // begins (see the introstage listener below), at low priority, so the film is never interrupted.
+  const filmBuffered = () => {
+    const ranges = gateVideo.buffered;
+    return gateVideo.duration > 0 && ranges.length > 0 && ranges.end(ranges.length - 1) >= gateVideo.duration - 0.3;
+  };
+  const prepareAfterFilm = () => {
+    if (stage !== 'gates' || !filmBuffered()) return;
+    warmIntroStills();
+  };
+  ['progress', 'playing', 'canplaythrough'].forEach((type) => gateVideo.addEventListener(type, prepareAfterFilm));
   skip?.addEventListener('click', () => showArrival());
 
   function typeLine(copy, done) {
@@ -79,6 +91,7 @@ function initGateCinematic(showScene) {
   }
   function showArrival() {
     if (['arrival', 'coroner', 'cemetery-arrival', 'mausoleum'].includes(stage)) return;
+    warmIntroStills();
     stage = 'arrival';
     publishStage();
     clearInterval(typingTimer); clearTimeout(advanceTimer);
@@ -142,6 +155,7 @@ function initGateCinematic(showScene) {
   window.addEventListener('crypto-graveyard:restore-arrival', (event) => {
     // Returning from another room (for example the Mausoleum) shows the arrival scene even if the gate intro never ran in this session.
     if (stage === 'idle' && !event.detail?.force) return;
+    warmIntroStills();
     clearInterval(typingTimer); clearTimeout(advanceTimer); clearTimeout(revealTimer);
     stage = 'cemetery-arrival';
     publishStage();
@@ -191,7 +205,9 @@ function initGateCinematic(showScene) {
   // ENTER re-checks the orientation and switches clip if the device rotated.
   const primeEntrance = () => {
     const onEntrance = !location.hash || location.hash === '#cemetery';
-    if (stage === 'idle' && onEntrance) primeResponsiveVideo(gateVideo);
+    // The poster and gate are already showing here, so let the film buffer its first seconds
+    // (preload=auto) and the first frame is ready when ENTER is pressed.
+    if (stage === 'idle' && onEntrance) primeResponsiveVideo(gateVideo, { preload: 'auto' });
   };
   if (document.readyState === 'complete') primeEntrance();
   else window.addEventListener('load', primeEntrance, { once: true });
@@ -221,13 +237,25 @@ function init() {
   // supplied gate and video usable even if a later room fails to initialize.
   let showScene = () => {};
   initGateCinematic((name) => showScene(name));
-  try {
-    showScene = initWorld();
-  } catch (error) {
-    console.error('The graveyard rooms could not initialize.', error);
-  }
-  // Show the arrival scene directly, without replaying the opening film.
-  if (restoreArrival) window.dispatchEvent(new CustomEvent('crypto-graveyard:restore-arrival', { detail: { force: true } }));
+  // Room artwork waits until the visitor is past the gate or heads to another room.
+  // Past the gate (or after a refresh on the arrival scene) the Mausoleum is the next stop. Inside a
+  // room, the room after it is prepared. world.js finishes a room's own artwork before showing it.
+  window.addEventListener('crypto-graveyard:introstage', (event) => {
+    if (!pastGate(event.detail?.stage)) return;
+    warmIntroStills();
+    prepareTier('mausoleum');
+  });
+  window.addEventListener('crypto-graveyard:scenechange', (event) => prepareAfter(event.detail?.to));
+  // The rooms load after the gate is wired, so ENTER is live as soon as main.js runs.
+  import('./world/world.js').then(({ initWorld }) => {
+    try {
+      showScene = initWorld();
+    } catch (error) {
+      console.error('The graveyard rooms could not initialize.', error);
+    }
+    // Show the arrival scene directly, without replaying the opening film.
+    if (restoreArrival) window.dispatchEvent(new CustomEvent('crypto-graveyard:restore-arrival', { detail: { force: true } }));
+  }).catch((error) => console.error('The graveyard rooms could not load.', error));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
 else init();

@@ -17,6 +17,7 @@
 import { loadState, getState, updateState, isPersistent } from './storage.js';
 import { setSoundEnabled, playEffect, soundSupported, setSoundScene } from './sound.js';
 import { fitPlates } from './plate.js';
+import { ensureTier } from './warm.js';
 import { initMausoleum } from './scenes/mausoleum.js';
 import { initTheatre } from './scenes/theatre.js';
 import { initDeparture } from './scenes/departure.js';
@@ -144,6 +145,10 @@ export function initWorld() {
         await wait(kind === 'dusk' ? 1100 : kind === 'thread' ? 620 : 560);
       }
       // Prepare while covered: data loads behind the veil, never on a blank screen.
+      // The room's own artwork is finished (usually long since) before the veil lifts, so it never
+      // appears as bare placeholders. Bounded, so a stalled file cannot trap the visitor: 8 s for
+      // every room, and for the Mausoleum a 30 s fail-open guard (its art is the room).
+      await ensureTier(name, name === 'mausoleum' ? 30000 : 8000).catch(() => {});
       if (controller?.prepare) {
         try { await controller.prepare(params); }
         catch (error) { console.error(error); }

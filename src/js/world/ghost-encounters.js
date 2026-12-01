@@ -245,18 +245,19 @@ export function createGhostEncounters({ layer, isEnabled, isNavigating = () => f
   document.addEventListener('visibilitychange', onVisibility);
   reduced.addEventListener('change', onMotion);
   // The intro publishes its stage; start or stop cemetery encounters when it changes.
-  const onIntroStage = () => {
+  const onIntroStage = (event) => {
     if (scene !== 'cemetery') return;
+    // Artwork loads once the intro leaves the gate film, not while it competes with it.
+    const introStage = event?.detail?.stage;
+    if (introStage && introStage !== 'idle' && introStage !== 'gates') loadImages();
     interrupt();
     urgentStart = allowed();
     refresh();
   };
   window.addEventListener('crypto-graveyard:introstage', onIntroStage);
 
-  // Load the artwork during the intro and other early setup so the first
-  // Grounds encounter can begin on its first animation frame after navigation.
-  // Loading is invisible; the scene allowlist still prevents intro encounters.
-  loadImages();
+  // The artwork loads when the intro leaves the gate film (see onIntroStage) or when a
+  // haunted scene first becomes active (refresh), not at page startup.
 
   return {
     /** Called on every scene activation. A different scene ends the current encounter. */

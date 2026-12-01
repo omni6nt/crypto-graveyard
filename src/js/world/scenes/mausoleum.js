@@ -1,7 +1,10 @@
 import { h, caseNumber } from '../dom.js';
 import { getIndex, getAllCases } from '../cases.js';
 import { nominationFormSubmitToken } from './nomination-config.js';
+import { tierFailed } from '../warm.js';
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Resolves once the grave stones just rendered are decoded, so the room is not revealed with bare placeholders. The 30 s limit is only a fail-open guard against a stalled file (1.5 s if the room's art already failed). Logos are tiny and are not waited for.
+const imagesReady = (root, ms = tierFailed('mausoleum') ? 1500 : 30000) => Promise.race([Promise.all([...root.querySelectorAll('.mv-stone')].map(img => (img.decode ? img.decode().catch(() => {}) : null))), wait(ms)]);
 const logos = {ftx:'ftx.svg','mt-gox':'mt-gox.png','terra-luna':'terra-luna-pre-collapse.svg',bitconnect:'bitconnect.png',onecoin:'onecoin.png','three-arrows-capital':'three-arrows-capital.png','celsius-network':'celsius-network.png',thodex:'thodex.png'};
 const notes = [
   'The books were louder than the promises.',
@@ -25,7 +28,7 @@ export function initMausoleum(ctx, el) {
     const entry=index[active], record=records.get(entry.id); counter.textContent=`${active+1} / ${index.length}`;
     plaque.replaceChildren(h('p',{class:'plaque__eyebrow'},`The Coroner · ${caseNumber(active)}`),h('h2',{class:'plaque__title'},entry.name),h('p',{class:'plaque__comment'},notes[active]||'A curious case, indeed.'),h('p',{class:'plaque__line'},record?.record?.shortDescription||''),h('button',{type:'button',class:'mv-investigate',onclick:openCase},'Open Autopsy Report')); plaque.hidden=false;
   }
-  function render(){list.replaceChildren(...index.map((entry,i)=>h('li',{class:'mv-plot'},h('button',{type:'button',class:'mv-grave','aria-label':entry.name,onclick:()=>{if(!suppress)select(i);}},h('img',{class:'mv-stone',src:'assets/mausoleum/grave.png',alt:'',draggable:'false'}),h('span',{class:'mv-inscription'},logos[entry.id]?h('img',{src:`assets/logos/${logos[entry.id]}`,alt:'',draggable:'false'}):null,h('span',{},entry.name))))));select(active);}
+  function render(){list.replaceChildren(...index.map((entry,i)=>h('li',{class:'mv-plot'},h('button',{type:'button',class:'mv-grave','aria-label':entry.name,onclick:()=>{if(!suppress)select(i);}},h('img',{class:'mv-stone',src:'assets/mausoleum/grave.webp',alt:'',draggable:'false'}),h('span',{class:'mv-inscription'},logos[entry.id]?h('img',{src:`assets/logos/${logos[entry.id]}`,alt:'',draggable:'false'}):null,h('span',{},entry.name))))));select(active);}
   el.querySelector('#mv-prev').onclick=()=>select(active-1); el.querySelector('#mv-next').onclick=()=>select(active+1);
   list.addEventListener('pointerdown',e=>{if(e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};suppress=false;});
   list.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){suppress=true;select(active+(dx<0?1:-1));setTimeout(()=>suppress=false,250);}});
@@ -78,5 +81,5 @@ export function initMausoleum(ctx, el) {
       submit.disabled=false;
     }
   });
-  return {async prepare(){if(!index.length){try{index=await getIndex();render();getAllCases().then(all=>{records=new Map(all.map(e=>[e.id,e]));select(active);}).catch(()=>{});}catch{counter.textContent='Unable to load graves. Return and try again.';}}},enter(){select(active);},async beforeLeave(params){if(!params?.id)return;el.classList.add('is-descending');await wait(720);},leave(){el.classList.remove('is-descending');if(dialog.open)dialog.close();}};
+  return {async prepare(){if(!index.length){try{index=await getIndex();render();await imagesReady(list);getAllCases().then(all=>{records=new Map(all.map(e=>[e.id,e]));select(active);}).catch(()=>{});}catch{counter.textContent='Unable to load graves. Return and try again.';}}},enter(){select(active);},async beforeLeave(params){if(!params?.id)return;el.classList.add('is-descending');await wait(720);},leave(){el.classList.remove('is-descending');if(dialog.open)dialog.close();}};
 }
