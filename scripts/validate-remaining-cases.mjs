@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-const ids=["terra-luna","bitconnect","onecoin","three-arrows-capital","celsius","thodex"];
+const ids=["terra-luna","bitconnect","onecoin","three-arrows-capital","celsius-network","thodex"];
 const claims=new Set(["documented_fact","court_finding","official_statement","reported_claim","allegation","analysis","community_reference"]);
 const visibility=new Set(["pre_incident","during_incident","hindsight"]);
 const difficulty=new Set(["low","medium","high"]);

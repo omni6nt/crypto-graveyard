@@ -15,7 +15,7 @@
 - [x] Show the lantern Professor/parchment completion scene, with Back to Mausoleum as the primary next action.
 - [x] Stop outgoing video during room transitions and retain the persistent sound, scare, and exit controls.
 - [x] Keep corner-wraith entrances optional, irregular, and reduced-motion aware without full-screen flashes.
-- [x] Keep all case research, citations, backup assets, `data/cases/celsius.json`, and gate media untouched in this implementation pass.
+- [x] Keep all case research, citations, backup assets, and gate media untouched in this implementation pass. Historical note: the inactive `data/cases/celsius.json` copy was later removed in the owner-approved 2026-12-02 repository cleanup; `celsius-network.json` remains active.
 
 ## Verification and delivery
 - [x] Run the case-data and all-case structural validators; correct issues introduced by this revision.

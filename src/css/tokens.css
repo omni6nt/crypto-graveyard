@@ -16,14 +16,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Harry P';
-  src: url('../../assets/fonts/harry-p.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 html { font-size: clamp(17px, calc(16px + .32vw), 19px); }
 
 :root {

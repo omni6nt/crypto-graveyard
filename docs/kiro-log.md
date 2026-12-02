@@ -1243,3 +1243,13 @@ No application code, assets or behaviour changed. No tests were run. No commit o
 **Unverified:** how the cues sound and their levels. The headless browser runs muted, so nobody has listened to them yet.
 **Not done:** nothing was committed, pushed or deployed.
 **Human review or corrections:** None recorded.
+
+## Repository cleanup pass · 2026-12-02
+
+- Removed 33 tracked files confirmed unused or superseded, freeing 19,039,522 bytes (18.16 MiB). This includes 22 image, font, and case-data files (19,024,590 bytes) and 11 obsolete archive documents (14,932 bytes). The working assets folder is now 71 files (114.37 MiB).
+- Consolidated the Evidence Room's byte-identical logos, board artwork, and Jolly Lodger font onto the existing canonical assets. Updated runtime paths, warm-up references, and the Evidence Room validator.
+- Removed the stale inactive `celsius.json` record; `celsius-network.json` remains active. Updated the validator and Kiro spec to reflect the later owner instruction.
+- Removed the historical `docs/archive/` setup guides after confirming the app and current instructions do not reference them. Updated the README.
+- Preserved all active assets, original intro/outro videos, their current delivery copies, Kiro specs/logs, and ignored local test artifacts. No application tests were run, and no commit, push, or deploy occurred.
+- The owner directed and approved this cleanup. The implementation was made in the shared repository workspace; Kiro was used for a read-only review and did not author the cleanup edits.
+- Kiro identified the root `vlc-help.txt` dump and its own temporary ignored scan script as cleanup debris. The scan script was removed; Windows still reports the VLC dump as locked, so it remains untracked and is excluded from this commit. Candidate files still referenced by runtime code, specs or development checks were retained.

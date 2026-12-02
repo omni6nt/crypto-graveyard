@@ -1,6 +1,7 @@
 import { evidenceCases } from './evidence-data.js';
 import { h } from './dom.js';
 const assets=new URL('../../../assets/evidence-room/',import.meta.url);
+const logos=new URL('../../../assets/logos/',import.meta.url);
 const asset=n=>new URL(n,assets).href;
 const button=(text,fn,attrs={})=>h('button',{type:'button',onclick:fn,...attrs},text);
 export function verdictView(root,record,onExit){
@@ -17,7 +18,7 @@ export function mountEvidence(root,id,{saved=[],save=()=>{},complete=()=>{},soun
  function showHint(){sound('clue');resetIdle();clearTimeout(hintTimer);const e=record.edges.find(e=>!links.has(key(e)));hintText.textContent=e?'Start with “'+record.cards.find(c=>c.id===e.a).title+'”. '+e.explanation:'All threads secured.';hintTimer=setTimeout(()=>{if(!disposed)hintText.textContent='';},12000);}
  const field=h('div',{class:'er-field'}),viewport=h('div',{class:'er-viewport',tabindex:'0','aria-label':'Scrollable evidence board'},field);
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('er-threads');svg.setAttribute('aria-hidden','true');field.append(svg);
- const hub=h('div',{class:'er-hub'},h('img',{src:asset(record.logo),alt:record.name+' logo'}),h('strong',{},record.name));field.append(hub);
+ const hub=h('div',{class:'er-hub'},h('img',{src:new URL(record.logo,logos).href,alt:record.name+' logo'}),h('strong',{},record.name));field.append(hub);
  const dialog=h('dialog',{class:'er-dialog'});const nodes=new Map();
  function inspect(c){dialog.replaceChildren(h('h2',{},c.title),h('p',{class:'er-label'},c.claimType.replaceAll('_',' ')),h('p',{},c.text),h('h3',{},'Supporting records'),...c.sources.map(s=>h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.publisher+' — '+s.title))),button('Close',()=>dialog.close()));dialog.showModal();}
  const spots=[[4,7],[69,7],[2,38],[71,38],[5,70],[68,70]];

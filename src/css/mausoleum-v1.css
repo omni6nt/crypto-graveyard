@@ -1,4 +1,4 @@
-.room-mausoleum .scene-camera.crypt.mv-background {background:linear-gradient(#0003,#0005),url('../../assets/mausoleum/room.webp') center/cover no-repeat;overflow:hidden;}
+.room-mausoleum .scene-camera.crypt.mv-background {background:linear-gradient(#0003,#0005),url('../../assets/mausoleum/room-q92.webp') center/cover no-repeat;overflow:hidden;}
 .room-mausoleum .scene-camera.crypt.mv-background::before{display:none}
 .room-mausoleum .mv-layout{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);grid-template-rows:auto minmax(0,1fr);gap:1rem;padding:clamp(.75rem,2vw,2rem);overflow:auto;}
 .mv-header{grid-column:1/-1;display:flex;align-items:center;gap:1rem;position:relative;min-height:48px}.mv-header h1{flex:1;text-align:center;margin:0 4rem 0 0;color:#e1d5c0;font:clamp(2rem,4vw,4rem)/1 var(--font-title,serif);text-shadow:0 3px 8px #000}.mv-header button{min-height:44px}

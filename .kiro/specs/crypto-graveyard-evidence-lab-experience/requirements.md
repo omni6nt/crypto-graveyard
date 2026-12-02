@@ -2,6 +2,8 @@
 
 > **Status note (2026-11-30):** `.kiro/specs/final-design-v2/` is now the visual authority for this project. Jolly Lodger is approved for all interface and book text. Where this document asks for a different typeface (for example Harry P headings or a separate serif body font) or a conflicting visual rule, final-design-v2 takes precedence. The requirements below are kept unchanged as a historical record.
 
+> **Cleanup note (2026-12-02):** The later owner-approved repository cleanup supersedes this document's earlier instruction to retain `data/cases/celsius.json`. That inactive alternate copy has been removed; `data/cases/celsius-network.json` remains the canonical active Celsius record. Other historical requirements below are retained as implementation history.
+
 ## Current user-approved Evidence Room design (2026-11-24)
 
 This section supersedes older source-matching and two-column criteria below wherever they conflict. The book remains the home for research citations and source hyperlinks. The Evidence Room shows one shuffled batch of cause-and-effect clue cards, with no source cards or source list. On desktop and tablet the clue scraps are scattered across a single no-scroll board. A click opens the whole clue in an accessible full-screen parchment dialog; selecting two clues checks their direction and relationship. Correct links remain as animated red thread. Incorrect links give a short useful retry hint and keep secured links. On mobile the clues form one scrollable list; widths that comfortably fit cards may use two columns. Cards keep Jolly Lodger, use larger responsive type, and return to Jolly Lodger for narrative text. The book-to-lab red thread must cross the visible screen edge. The clues continue to come verbatim from the case record; citations remain in the book.
@@ -19,7 +21,7 @@ No code is implemented by this document. It states what the finished experience 
 | Status | Item |
 |---|---|
 | CONFIRMED | Evidence Lab replaces the exam; storage v2 with migration; 10-page casebook with case logo page; book-to-same-case lab; supplied Mausoleum art with percentage-positioned hotspots; Professor lantern/parchment success scene with Back to Mausoleum; persistent scare, sound and exit controls; cinematic transitions with clean media stop; larger responsive readable text; case-addressed routes; validation script updates; steering and documentation amendments |
-| PRESERVED | Halloween theme; eight locked cases and all factual content and citations; `data/cases/celsius.json` retained unmodified on disk (inactive, not in `index.json`, never loaded by the Site; owner decision); vanilla ES modules, no build step, localStorage only; current opening gate, closing scene and exit loop (`opening-scene.mp4`, `prof-crawling.mp4`, `closing-scene.mp4`); `examination[]` data retained unused; supplied art and videos in `assets/` |
+| PRESERVED | Halloween theme; eight locked cases and all active factual content and citations; vanilla ES modules, no build step, localStorage only; current opening gate, closing scene and exit loop (`opening-scene.mp4`, `prof-crawling.mp4`, `closing-scene.mp4`); `examination[]` data retained unused; supplied art and videos in `assets/` |
 | DEFERRED | Opening/closing gate redesign (final pre-launch polish); Journal and About navigation (conflict 17); Thodex secondary-only sourcing resolution (conflict 18) |
 
 ## Glossary
@@ -65,7 +67,7 @@ Owner approval column: "Yes" means the owner has approved the resolution in the 
 | 4 | Router keeps `exam` and `case-closed` scenes and an Examination nav item (`world.js` `NAV_SECTION`, `index.html`). | Replace them with the Evidence Lab and Success_Scene. | Yes |
 | 5 | An existing `evidence` flowchart scene (`#evidence-flow`) overlaps the Evidence Lab. | The Evidence Lab absorbs and replaces it. | Yes |
 | 6 | `mausoleum.js` uses hover preview and a first-tap preview on touch. | Pointer devices: hover/focus-only details, cleared on leave or Escape, click opens the Casebook. Touch: one tap opens the Casebook. Keyboard focus shows details. | Yes |
-| 7 | `data/cases/celsius.json` duplicates `celsius-network.json`. | Retained by owner decision: `celsius.json` stays on disk unmodified, is not listed in `index.json`, and is never loaded by the Site. It is excluded from active-case validation. No case data is deleted or renamed. | Yes |
+| 7 | `data/cases/celsius.json` was an inactive alternate record, not listed in `index.json` or loaded by the Site. | Removed during the 2026-12-02 owner-approved cleanup. `celsius-network.json` remains the sole active Celsius record and is included in the remaining-case validator. | Yes |
 | 8 | `casebook-backup/` and `Crypto-Graveyard-Casebook-Update/` are stale copies. | Not a source of truth. Left untouched. | Yes |
 | 9 | The `application-foundation` spec forbids localStorage, extra modules and case links, and names Cinzel/Merriweather. | Superseded on these points by this spec. | Yes |
 | 10 | Evidence Lab content could drift from sourced data. | Content comes only from sourced Case_Data. Wrong-link explanations come from case fields and fixed neutral templates, with no hindsight bias. | Yes |
@@ -438,8 +440,8 @@ Owner approval column: "Yes" means the owner has approved the resolution in the 
 2. THE Site SHALL run from static files with no build step, no bundler and no package installed at runtime.
 3. THE Site SHALL store user data only in localStorage.
 4. THE Site SHALL ship exactly eight active Case_Data files, which are the files referenced by `data/cases/index.json`, excluding `index.json` itself.
-5. THE Site SHALL NOT delete or rename any file in `data/cases/`, and SHALL leave `data/cases/celsius.json` unmodified on disk.
-6. THE Site SHALL NOT list `celsius.json` in `data/cases/index.json` and SHALL NOT load it, and THE Validation_Scripts SHALL exclude `celsius.json` from active-case validation and SHALL NOT report it as an error or as pending removal.
+5. THE Site SHALL preserve the case records listed in `data/cases/index.json` and SHALL NOT delete or rename an active case record.
+6. THE Site SHALL load and validate the active records listed in `data/cases/index.json`. Inactive unindexed duplicate records are not required for runtime or validation.
 7. THE Site SHALL preserve the text of all Case_Data factual content and citations and add no new factual claims, new sources or new Cases.
 8. THE Site SHALL leave every file in `casebook-backup/` and `Crypto-Graveyard-Casebook-Update/` unmodified.
 
@@ -492,6 +494,6 @@ The redesign of the opening gate and closing scene is deferred to final pre-laun
 - When a Case has more than 8 eligible entries, the Evidence_Lab selects 8 by a deterministic alternating rule (Requirement 2), starting with the first `timeline[]` entry.
 - The v1 storage key `cg.world` is migrated in place to a versioned v2 structure.
 - No Case logo has a recorded licence today, so Text_Crests are the expected shipping state.
-- `data/cases/celsius.json` is retained on disk by owner decision; it is inactive and excluded from validation.
+- The former `data/cases/celsius.json` alternate record was removed by owner approval on 2026-12-02; `celsius-network.json` is the canonical active record.
 - Scare states are on, reduced and off, cycling in that order; the final labels are decided in design but must be one set.
 - Touch width breakpoints used for testing are 360px, 768px and 1280px.

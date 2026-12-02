@@ -25,9 +25,9 @@ const LOGOS = ['ftx.svg', 'mt-gox.png', 'terra-luna-pre-collapse.svg', 'bitconne
 // (loaded together, and the only thing a reveal waits for). `small` files load alongside without ever
 // blocking. `late` files load after the visitor has arrived (see prepareAfter).
 const TIERS = {
-  mausoleum: { cls: 'warm-mausoleum', urls: () => [`${A}mausoleum/room.webp`, `${A}mausoleum/grave.webp`], small: () => LOGOS, late: () => [`${A}mausoleum/nominate.webp`] },
+  mausoleum: { cls: 'warm-mausoleum', urls: () => [`${A}mausoleum/room-q92.webp`, `${A}mausoleum/grave-q92.webp`], small: () => LOGOS, late: () => [`${A}mausoleum/nominate.webp`] },
   book: { cls: 'warm-book', urls: () => [`${A}casebook-scene-background.png`, `${A}casebook-front-cover.png`, `${A}casebook-back-cover.png`] },
-  evidence: { cls: 'warm-evidence', urls: () => [`${A}evidence-board-reference.png`, `${A}evidence-room/board.png`] },
+  evidence: { cls: 'warm-evidence', urls: () => [`${A}evidence-board-reference.png`] },
   'case-closed': { cls: 'warm-case-closed', urls: () => [`${A}case-closed-reference.png`, window.matchMedia(PORTRAIT_QUERY).matches ? `${A}case-closed-coroner-mobile.jpg` : `${A}evidence-room/verdict.png`] },
   // Shared small backdrop (368 KB) used behind the information rooms, plus the Exit plate.
   rooms: { cls: 'rooms-warm', urls: () => [`${A}cemetery-environment.webp`] },

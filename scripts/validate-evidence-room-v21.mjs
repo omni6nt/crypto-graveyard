@@ -20,7 +20,7 @@ for (const { id, name } of index) {
   if (!record || record.id !== id || record.name !== name) fail(`${id}: case identity mismatch.`);
   if (!record.cards?.length || !record.edges?.length) fail(`${id}: missing cards or required relationships.`);
   if (!record.verdict?.trim() || !record.logo?.trim()) fail(`${id}: missing verdict or logo.`);
-  if (!fs.existsSync(path.join(root, 'assets/evidence-room', record.logo))) fail(`${id}: missing logo asset ${record.logo}.`);
+  if (!fs.existsSync(path.join(root, 'assets/logos', record.logo))) fail(`${id}: missing logo asset ${record.logo}.`);
 
   const cardIds = new Set(record.cards.map(({ id: cardId }) => cardId));
   if (cardIds.size !== record.cards.length) fail(`${id}: duplicate evidence card IDs.`);
@@ -39,8 +39,11 @@ for (const { id, name } of index) {
   }
 }
 
-for (const asset of ['board.png', 'verdict.png', 'JollyLodger-Regular.ttf']) {
+for (const asset of ['verdict.png']) {
   if (!fs.existsSync(path.join(root, 'assets/evidence-room', asset))) fail(`Missing shared Evidence Room asset ${asset}.`);
+}
+for (const [folder, asset] of [['assets', 'evidence-board-reference.png'], ['assets/fonts', 'JollyLodger-Regular.ttf']]) {
+  if (!fs.existsSync(path.join(root, folder, asset))) fail(`Missing shared Evidence Room asset ${asset}.`);
 }
 
 console.log(`PASS — V2.1 evidence identity, sources, assets, and relationship references are structurally valid for ${expected.size} cases.`);

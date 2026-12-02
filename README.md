@@ -37,7 +37,6 @@ Each case record in `data/cases/` includes linked sources and labels that distin
 - `docs/kiro-log.md`: a dated record of how Kiro was used, what was checked and what is still open.
 - `.kiro/`: the project's Kiro steering files and specs.
 - `scripts/`: the local server, the case-data validators and two media tools.
-- `docs/archive/`: old setup guides, kept for reference only.
 
 ## Checks
 
