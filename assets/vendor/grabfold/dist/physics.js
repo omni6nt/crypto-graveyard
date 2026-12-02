@@ -45,13 +45,19 @@ export function releaseSpeed(samples, window = FLICK_WINDOW) {
  * distance, past `commitAt` or not.
  */
 export function releaseTarget(progress, speed, commitAt) {
+    // Once the user's drag has crossed the commit point, finish the turn even
+    // if their finger slows or nudges backwards as they lift it. Letting a tiny
+    // release-direction sample override the distance is what makes a page curl
+    // halfway, then spring back on touch screens.
+    if (progress > commitAt)
+        return 1;
     if (Math.abs(speed) >= FLICK_SPEED) {
         if (speed > 0 && progress >= FLICK_MIN_PROGRESS)
             return 1;
         if (speed < 0)
             return 0;
     }
-    return progress > commitAt ? 1 : 0;
+    return 0;
 }
 /**
  * How long the rest of a turn takes, in milliseconds.
