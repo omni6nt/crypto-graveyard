@@ -23,12 +23,12 @@ export function initEvidenceController(ctx, scenes) {
       state.completed ||= [];
       if (!state.completed.includes(id)) state.completed.push(id);
     });
-    verdictView(verdictScene, record, () => ctx.go('mausoleum', {}, { transition: 'fog' }));
     ctx.go('case-closed', { id }, { transition: 'dusk' });
   }
 
   return {
-    async prepare(params = {}) {
+    evidence: {
+      async prepare(params = {}) {
       dispose?.();
       dispose = null;
       completing = false;
@@ -53,9 +53,25 @@ export function initEvidenceController(ctx, scenes) {
         back: () => ctx.go('book', { id }, { transition: 'fog' })
       });
     },
-    leave() {
-      dispose?.();
-      dispose = null;
+      leave() {
+        dispose?.();
+        dispose = null;
+      }
+    },
+    caseClosed: {
+      prepare(params = {}) {
+        const id = params.id || ctx.getState().selectedCase;
+        const record = evidenceCases[id];
+        if (!record) {
+          verdictScene?.replaceChildren(Object.assign(document.createElement('div'), {
+            className: 'er-paper',
+            textContent: 'Choose a case from the Mausoleum before viewing its verdict.'
+          }));
+          return;
+        }
+        ctx.updateState((state) => { state.selectedCase = id; });
+        verdictView(verdictScene, record, () => ctx.go('mausoleum', {}, { transition: 'fog' }));
+      }
     }
   };
 }

@@ -35,7 +35,6 @@ export function initArchive(ctx, scenes) {
   const SINGLE_PAGE_BOOK = '(max-width:639px), (orientation:portrait) and (max-width:1024px)';
   const activeBook = () => books.find((book) => book.classList.contains('grabfold-book--mobile') === window.matchMedia(SINGLE_PAGE_BOOK).matches) || books[0];
   const flow = scenes.get('evidence').querySelector('#lab-board');
-  const successCard = scenes.get('case-closed').querySelector('.case-closed-card');
   let bookFitFrame = 0;
   function fitBookContent() {
     const book = activeBook();
@@ -413,17 +412,7 @@ export function initArchive(ctx, scenes) {
   function completeEvidence() {
     if (ctx.isBusy()) { window.setTimeout(completeEvidence,120); return; }
     ctx.updateState(state=>{ if(!state.completed.includes(activeId)) state.completed.push(activeId); });
-    successCard?.classList.add('case-closed-card--success');
-    successCard?.replaceChildren(
-      h('img',{class:'case-closed-professor',src:'assets/coroner-case-closed.png',alt:'The Coroner leans toward the viewer with a lantern and case evidence behind him.'}),
-      h('div',{class:'case-closed-success-note'},
-        h('p',{class:'eyebrow'},'The Coroner · Keeper of the Records'),
-        h('h2',{id:'case-closed-heading','data-scene-heading':''},'Well done.'),
-      h('p',{class:'case-closed-success-copy'},`You followed the evidence and connected the causes to their consequences in the ${record.name} case.`),
-        h('button',{class:'world-button world-button--primary',type:'button','data-go':'mausoleum'},'Back to Mausoleum')
-      )
-    );
-    ctx.go('case-closed',{}, {transition:'dusk'});
+    ctx.go('case-closed',{id:activeId}, {transition:'dusk'});
   }
 
   // V2 hand-off: curl the real book scene away to reveal the same case's

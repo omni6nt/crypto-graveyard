@@ -62,7 +62,9 @@ export function initWorld() {
     departure: initDeparture(ctx, scenes.get('departure')),
   };
   Object.assign(controllers, initArchive(ctx, scenes));
-  controllers.evidence = initEvidenceController(ctx, scenes);
+  const evidenceControllers = initEvidenceController(ctx, scenes);
+  controllers.evidence = evidenceControllers.evidence;
+  controllers['case-closed'] = evidenceControllers.caseClosed;
   fitPlates();
 
   function hashFor(name, params) {

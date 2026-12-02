@@ -12,7 +12,6 @@ body :not(svg):not(path) {
   .evidence-case-heading,
   .evidence-board__question,
   .evidence-card-dialog,
-  .case-closed-success-note,
   .er-card:not(.er-ledger),
   .er-hub,
   .er-dialog,

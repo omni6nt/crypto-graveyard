@@ -9,7 +9,7 @@
  *     -> (in Mausoleum) Case Book -> (in Case Book) Evidence Room -> (in Evidence Room) Case Closed
  *   The Coroner stills load on their own (see warmIntroStills); nothing here waits for them.
  *
- * Files inside a step load sequentially and at low priority, so they never compete
+ * Files inside a step load together at low priority, so they don't compete
  * with the film or the scene on screen. When a room is actually entered, world.js
  * calls ensureTier(), which finishes (or starts) that room's step first, so its
  * artwork is ready when the veil lifts. Nothing is removed or resized: the same

@@ -151,11 +151,10 @@ body[data-current-scene="mausoleum"] #world-exit { min-height:38px; min-width:64
 .archive-scene .info-scene__backdrop { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 20%,#49324f 0,#1a1420 45%,#0a080d 100%); }
 .archive-scene#book .info-scene__backdrop { background:radial-gradient(ellipse at 50% 35%,#342338,#100d16 75%); }
 .archive-scene#evidence .info-scene__backdrop { background:linear-gradient(180deg,#100d16c7,#100d16e6),url("../../assets/evidence-board-reference.png") center/cover; }
-.archive-scene#case-closed .info-scene__backdrop { background:linear-gradient(180deg,#100d16a6,#100d16d9),url("../../assets/case-closed-reference.png") center/cover; }
 .archive-wrap { position:absolute; inset:clamp(.5rem,2vh,1.5rem) clamp(.5rem,3vw,2.5rem); z-index:2; display:flex; flex-direction:column; min-height:0; color:#241b18; }
 .archive-wrap>header { text-align:center; color:#ead8b5; flex:0 0 auto; }
-.archive-wrap h2,.case-closed-card h2 { margin:.1rem 0 .4rem; font:clamp(1.7rem,4vw,3rem)/1.1 var(--font-title); }
-.archive-wrap .eyebrow,.case-closed-card .eyebrow { margin:.25rem 0; color:#c9a66d; font: .7rem/1.4 var(--font-ui); letter-spacing:.16em; text-transform:uppercase; }
+.archive-wrap h2 { margin:.1rem 0 .4rem; font:clamp(1.7rem,4vw,3rem)/1.1 var(--font-title); }
+.archive-wrap .eyebrow { margin:.25rem 0; color:#c9a66d; font: .7rem/1.4 var(--font-ui); letter-spacing:.16em; text-transform:uppercase; }
 .case-path { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:.35rem; width:min(82rem,100%); margin:.25rem auto .4rem; }
 .case-path button,.case-path span,.case-path strong { min-height:2.4rem; display:inline-flex; align-items:center; padding:.35rem .65rem; border:1px solid #9e7845; background:#1b1420e8; color:#ead8b5; font:clamp(.9rem,.86rem + .15vw,1rem)/1.25 var(--font-ui); text-decoration:none; }
 .case-path button { cursor:pointer; }
@@ -199,20 +198,6 @@ body[data-current-scene="mausoleum"] #world-exit { min-height:38px; min-width:64
 .exam-options label { display:flex; align-items:flex-start; gap:.6rem; padding:.6rem; border:1px solid #92764e; background:#f1e5c9; cursor:pointer; font:.8rem/1.5 var(--font-narrative); }
 .exam-options input { flex:0 0 auto; margin:.24rem 0 0; accent-color:#673e6d; }
 .exam-feedback { padding:.7rem; border-left:3px solid #68466d; background:#fff5dc; font:.78rem/1.55 var(--font-narrative); }
-.case-closed-card { position:absolute; z-index:2; inset:5% 3%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:clamp(1rem,5vw,4rem); text-align:center; color:#eedcb7; border:2px solid #b18a53; background:linear-gradient(135deg,#1b1018eb,#141018ed); box-shadow:0 0 0 8px #1c111c99,0 2rem 5rem #000a; }
-.case-closed-card header { width:min(65rem,100%); }
-.case-closed-card h2 { display:inline-block; margin:.35rem 0; padding:.05em .22em; border:2px solid #9c553f; color:#6d211e; background:repeating-linear-gradient(0deg,#ebd5ab,#ebd5ab 28px,#dfc393 29px); font-size:clamp(2.5rem,8vw,6rem); text-shadow:0 0 1rem #d79e55; transform:rotate(-1deg); }
-.case-closed-case { margin:.3rem 0 .5rem; color:#f1ddb2; font:1rem var(--font-display); letter-spacing:.12em; text-transform:uppercase; }
-.case-closed-content { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(10rem,.55fr); align-items:center; gap:1rem; width:min(70rem,100%); min-height:0; }
-.case-closed-crest { display:grid; place-items:center; width:clamp(4rem,9vw,8rem); aspect-ratio:1; border:3px double #d5a44f; border-radius:50%; color:#f6cf6d; background:radial-gradient(circle,#3b3353,#17111d 70%); box-shadow:0 0 1.5rem #9a742c99; font:700 clamp(.85rem,1.5vw,1.4rem) var(--font-display); }
-.case-closed-verdict { max-height:100%; overflow:auto; padding:clamp(.8rem,2vw,1.5rem); border:1px solid #a77d42; background:repeating-linear-gradient(0deg,#ead9b4,#ead9b4 27px,#dfc99d 28px); color:#30231b; text-align:left; box-shadow:0 .8rem 2rem #0007; }
-.case-closed-verdict h3 { margin:.25rem 0; color:#6b2822; font:1.2rem var(--font-display); }
-.case-closed-verdict p,.case-closed-verdict li { font:.78rem/1.5 var(--font-narrative); }
-.case-closed-verdict ul { margin:.25rem 0; padding-left:1.2rem; }
-.case-closed-next { display:grid; gap:.55rem; }
-.case-closed-next h3 { margin:0; color:#e9c581; font:1.25rem var(--font-display); }
-.case-closed-next .world-button { width:100%; justify-content:flex-start; text-align:left; }
-.case-closed-score { margin:.6rem 0 0; color:#e5cd9f; font:.7rem var(--font-ui); text-align:center; }
 .departure-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
 /* Exit film start-up: an opaque void-black stage until the clip's first real frame
    is presented, so the old cemetery art plate (and a previous run's last frame) never shows. */
@@ -238,7 +223,6 @@ body[data-current-scene="mausoleum"] #world-exit { min-height:38px; min-width:64
  .evidence-sources a { font-size:.74rem; }
  .evidence-caveat { font-size:.78rem; }
 }
-@media(max-width:640px) { .case-closed-card { inset:1% 2%; padding:.6rem; overflow:auto; justify-content:flex-start; } .case-closed-content { grid-template-columns:auto 1fr; gap:.55rem; } .case-closed-crest { width:3.2rem; } .case-closed-verdict { padding:.55rem; } .case-closed-verdict p,.case-closed-verdict li { font-size:.82rem; } .case-closed-next { grid-column:1/-1; grid-template-columns:1fr 1fr; } .case-closed-next h3 { grid-column:1/-1; } .case-closed-next .world-button { min-height:2.6rem; font-size:.8rem; } }
 @media(prefers-reduced-motion:reduce) { .casebook.turn-forward .casebook-page--right,.casebook.turn-back .casebook-page--left { animation:none; } }
 
 /* Keep case copy comfortably readable across phone, tablet and desktop widths. */
@@ -248,7 +232,6 @@ body[data-current-scene="mausoleum"] #world-exit { min-height:38px; min-width:64
 .evidence-sources a,.evidence-caveat { font-size:clamp(.9rem,.87rem + .18vw,1.02rem); }
 .exam-card h3 { font-size:clamp(1.18rem,1.08rem + .5vw,1.55rem); }
 .exam-options label,.exam-feedback { font-size:clamp(1rem,.96rem + .22vw,1.18rem); }
-.case-closed-verdict p,.case-closed-verdict li { font-size:clamp(.98rem,.95rem + .2vw,1.12rem); }
 .crypt-plaque .plaque__comment,.crypt-plaque .plaque__line,.crypt-plaque .plaque__meta { font-size:clamp(1rem,.96rem + .2vw,1.16rem); }
 
 

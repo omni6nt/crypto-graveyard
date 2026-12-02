@@ -7,7 +7,7 @@ This page records where the project's visual and media assets came from. The pro
 | Files | Origin |
 |---|---|
 | `casebook-back-cover.png`, `casebook-front-cover.png`, `casebook-reference.png`, `casebook-scene-background.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
-| `cemetery-environment.webp`, `coroner-case-closed.png`, `enter-gate-stone.png`, `case-closed-reference.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+| `cemetery-environment.webp`, `coroner-case-closed.png`, `enter-gate-stone.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
 | `mausoleum/room-q92.webp`, `mausoleum/grave-q92.webp`, `mausoleum/nominate.webp` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner; current delivery files are optimized WebP versions |
 | `evidence-room/verdict.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
 

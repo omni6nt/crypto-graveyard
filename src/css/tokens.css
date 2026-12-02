@@ -79,7 +79,7 @@ html { font-size: clamp(17px, calc(16px + .32vw), 19px); }
 
 /* Signature horror display face: titles/headings only; prose stays readable. */
 :where(h1,h2,h3,.site-name,.room-title h2,.theatre-title,.archive-wrap h2,
-.case-closed-card h2,.casebook__title,.casebook-page h3,.plaque__title,
+.casebook__title,.casebook-page h3,.plaque__title,
 .titlecard__name,.departure-card h2) {
   font-family:var(--font-title);
 }

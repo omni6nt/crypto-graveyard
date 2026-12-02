@@ -109,6 +109,5 @@ html:not(.warm-book) .grabfold-cover,
 html:not(.warm-book) .grabfold-back-cover,
 html:not(.warm-book) .archive-book-scene .info-scene__backdrop,
 html:not(.warm-evidence) .archive-scene#evidence .info-scene__backdrop,
-html:not(.warm-case-closed) .archive-scene#case-closed .info-scene__backdrop,
 html:not(.rooms-warm) .grounds__backdrop,
 html:not(.rooms-warm) .info-scene__backdrop { background-image: none !important; }
