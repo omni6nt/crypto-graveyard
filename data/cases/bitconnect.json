@@ -394,5 +394,167 @@
         "bitconnect-src-003"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "A crypto exchange that also ran a Lending Program for deposits.",
+        "Marketing credited returns to a Trading Bot and Volatility Software.",
+        "U.S. prosecutors later alleged earlier investors were paid with later investors' funds."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "The Lending Program was promoted as generating substantial profits and guaranteed returns.",
+        "Marketing credited returns to a Trading Bot; the records reviewed show no independent performance evidence.",
+        "Promoters marketed the lending product through a network that expanded investor recruitment.",
+        "Not every affiliate or customer has been found responsible for wrongdoing."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "In January 2018, BitConnect shut down its Lending Program after regulatory pressure and cease-and-desist actions.",
+        "BCC's market value fell sharply after the lending program closed.",
+        "A 2022 DOJ indictment alleged a Ponzi scheme and BCC price manipulation after the closure.",
+        "Glenn Arcaro pleaded guilty and received a 38-month sentence in September 2022.",
+        "Founder Satish Kumbhani's indictment is an accusation, not a conviction; DOJ's update called him a fugitive."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002"
+      ],
+      "covers": [
+        "w4",
+        "w5"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Claimed automated trading was the stated reason for the guaranteed, unusually high returns.",
+        "Investors could not independently verify the trading-bot performance or where returns came from.",
+        "High returns were a selling point of the Lending Program.",
+        "Referrals: the promoter network spread the lending product to more investors.",
+        "Regulatory action targeted the Lending Program, and it then closed.",
+        "Closing removed the advertised product; BCC's price then fell sharply."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "t2"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "Jun 2017",
+          "text": "The SEC later alleged U.S. promoters marketed and sold Lending Program contracts."
+        },
+        {
+          "date": "Jan 2018",
+          "text": "Reportedly, BitConnect announced closing its Lending Program after regulatory warnings."
+        },
+        {
+          "date": "Feb 25, 2022",
+          "text": "Grand jury indicted founder Satish Kumbhani; DOJ called the charges allegations."
+        },
+        {
+          "date": "Sep 16, 2022",
+          "text": "Promoter Glenn Arcaro was sentenced to 38 months in prison."
+        },
+        {
+          "date": "Jan 2023",
+          "text": "DOJ announced over $17 million in forfeited assets for victims."
+        },
+        {
+          "date": "Sep 30, 2026",
+          "text": "SEC announced final judgments against three promoters in its civil case."
+        }
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-003",
+        "bitconnect-src-004",
+        "bitconnect-src-005"
+      ],
+      "covers": [
+        "t2",
+        "w4"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Before the crisis: the Lending Program was promoted with substantial profits and guaranteed returns.",
+        "Before the crisis: returns were credited to a Trading Bot; no independent performance evidence was reviewed.",
+        "Before the crisis: promoters marketed the lending product through a network that expanded recruitment.",
+        "During the crisis: the Lending Program shut down after regulatory actions and warnings.",
+        "During the crisis: BCC's market value fell sharply after the lending program closed."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Glenn Arcaro pleaded guilty and was sentenced to 38 months in September 2022.",
+        "Founder Satish Kumbhani was indicted in February 2022; DOJ later called him a fugitive.",
+        "An indictment is an accusation, not a conviction.",
+        "In January 2023, DOJ announced over $17 million in forfeited assets for victim compensation.",
+        "In September 2026, the SEC reported final judgments against three promoters in a civil case.",
+        "These outcomes do not establish identical liability for every promoter or affiliate."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-003",
+        "bitconnect-src-004"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: be skeptical of guaranteed high returns from proprietary trading when performance cannot be verified.",
+        "Users: ask whether returns come from trading profits or continued new participant inflows.",
+        "Users: recruitment incentives are not proof of a sustainable investment strategy.",
+        "Builders: disclose how yield is generated, who controls deposited assets and what happens if revenue fails.",
+        "Builders: give promoters and affiliates compliance controls, especially where products may be securities."
+      ],
+      "sourceIds": [
+        "bitconnect-src-001",
+        "bitconnect-src-002",
+        "bitconnect-src-004",
+        "bitconnect-src-005"
+      ]
+    }
+  }
 }

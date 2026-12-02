@@ -438,5 +438,176 @@
         "mtgox-src-006"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "Mt. Gox Co., Ltd. operated an online bitcoin exchange.",
+        "Its parent, TIBANNE, ran operations; Mt. Gox had no employees of its own.",
+        "It applied for civil rehabilitation on February 28, 2014."
+      ],
+      "sourceIds": [
+        "mtgox-src-001"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "Users relied on Mt. Gox to hold their bitcoin and process trades and withdrawals.",
+        "Reporting and a later civil litigation record describe withdrawal delays before the full suspension.",
+        "That does not prove every customer knew the exchange's full financial condition."
+      ],
+      "sourceIds": [
+        "mtgox-src-004",
+        "mtgox-src-005",
+        "mtgox-src-007"
+      ],
+      "covers": [
+        "w1"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "On February 7, 2014, Mt. Gox paused all bitcoin withdrawals to investigate a technical issue.",
+        "On February 10, CoinDesk reported withdrawals suspended indefinitely and removed Mt. Gox from its index.",
+        "By late February 2014, trading had stopped and the website was unavailable.",
+        "On February 28, Mt. Gox applied for civil rehabilitation, a court process.",
+        "Its preliminary estimate: about 750,000 customer and 100,000 company bitcoin missing.",
+        "It also reported a JPY 2.8 billion cash discrepancy; these figures are not audited totals."
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-003",
+        "mtgox-src-004",
+        "mtgox-src-005"
+      ],
+      "covers": [
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "No single cause is proven; the records do not show one bug explains every missing bitcoin.",
+        "Its rehabilitation filing blamed possible illicit transfers using a bug in the bitcoin system.",
+        "It also cited a fall in cash deposits whose reason was not yet identified.",
+        "The trustee said the investigation into remaining bitcoin was still ongoing in July 2014.",
+        "Order of events: delays, pause, indefinite suspension, shutdown, missing-bitcoin disclosure, bankruptcy.",
+        "The disclosed shortfall formed part of the insolvency context; bankruptcy followed."
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-003",
+        "mtgox-src-004",
+        "mtgox-src-005",
+        "mtgox-src-007"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "t6"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "Feb 7, 2014",
+          "text": "Mt. Gox paused all bitcoin withdrawals to investigate a technical issue."
+        },
+        {
+          "date": "Feb 10, 2014",
+          "text": "CoinDesk reported indefinite suspension and removed Mt. Gox from its index."
+        },
+        {
+          "date": "Feb 28, 2014",
+          "text": "Mt. Gox applied for civil rehabilitation and disclosed missing bitcoin estimates."
+        },
+        {
+          "date": "Apr 24, 2014",
+          "text": "Tokyo District Court ordered bankruptcy proceedings; Nobuaki Kobayashi became trustee."
+        },
+        {
+          "date": "Jun 22, 2018",
+          "text": "Tokyo District Court began civil rehabilitation; bankruptcy proceedings were stayed."
+        },
+        {
+          "date": "Oct 16, 2026",
+          "text": "Trustee extended repayment deadlines to October 31, 2027 (Japan Time)."
+        }
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-002",
+        "mtgox-src-003",
+        "mtgox-src-004",
+        "mtgox-src-005",
+        "mtgox-src-006"
+      ],
+      "covers": [
+        "w2",
+        "w3",
+        "w5",
+        "t6"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Before the crisis: withdrawal delays were reported; this does not prove customers could infer insolvency.",
+        "During the crisis: Mt. Gox paused all bitcoin withdrawals on February 7, 2014; not proof of theft.",
+        "During the crisis: on February 10, CoinDesk reported an indefinite withdrawal suspension.",
+        "During the crisis: by late February 2014, trading stopped and the website was unavailable.",
+        "During the crisis: on February 28, Mt. Gox disclosed preliminary, unaudited missing-bitcoin estimates."
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-003",
+        "mtgox-src-004",
+        "mtgox-src-005",
+        "mtgox-src-007"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Tokyo District Court ordered bankruptcy proceedings on April 24, 2014.",
+        "In July 2014, the trustee reported securing keys to addresses holding 202,106.00072 BTC.",
+        "That is not a recovery percentage or proof all other bitcoin is lost.",
+        "Civil rehabilitation began on June 22, 2018, staying the earlier bankruptcy proceedings.",
+        "On October 16, 2026, the trustee extended three repayment deadlines to October 31, 2027 (Japan Time).",
+        "Deadlines do not prove every creditor was paid; beware fake sites impersonating the trustee."
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-002",
+        "mtgox-src-006"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: withdrawal delays or a halt are counterparty and operational-risk signals, not inconvenience.",
+        "Users: an exchange balance depends on the operator's custody, accounting and withdrawal systems.",
+        "Users: verify repayment notices on the official trustee website; impersonators have targeted creditors.",
+        "Builders: govern vendors, systems, data and access with clear accountability and independent controls.",
+        "Builders: do not call a suspected cause proven; publish what is known and unknown."
+      ],
+      "sourceIds": [
+        "mtgox-src-001",
+        "mtgox-src-003",
+        "mtgox-src-004",
+        "mtgox-src-005",
+        "mtgox-src-006",
+        "mtgox-src-007"
+      ]
+    }
+  }
 }

@@ -471,5 +471,166 @@
         "ftx-src-006"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "A centralized crypto exchange founded in 2019: spot, derivatives and margin trading.",
+        "Its sister firm, Alameda Research, was also controlled by Sam Bankman-Fried.",
+        "By 2022, customers traded about $10 to $15 billion a day."
+      ],
+      "sourceIds": [
+        "ftx-src-001"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "Alameda was FTX's largest customer and its main market maker.",
+        "FTX gave Alameda a large credit line and let it hold negative balances.",
+        "That put customer assets beside a sister firm with special credit: a conflict.",
+        "FTX publicly assured users their funds were safe; trial evidence separated promise from practice."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "Alameda's net assets fell from over $40 billion (late 2021) to about $10 billion (June 2022).",
+        "On November 2, 2022, a crypto news site published a version of Alameda's balance sheet.",
+        "The Second Circuit says this triggered widespread withdrawals; Reuters could not verify the document.",
+        "Withdrawals escalated rapidly over the following days.",
+        "On November 11, 2022, FTX filed for bankruptcy, unable to meet withdrawal requests.",
+        "Bankman-Fried's conviction applies to him alone, not to every FTX employee or customer."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-002",
+        "ftx-src-007"
+      ],
+      "covers": [
+        "t4",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Not just falling prices: several failures stacked up, according to the court record.",
+        "Control: one owner ran the exchange and Alameda, its biggest customer.",
+        "Credit: Alameda could run negative balances on FTX, a custody failure at the core.",
+        "Misuse: the trial established customer-fund misuse while asset values were falling.",
+        "Run: the November 2 report sparked withdrawals FTX could not meet, so it went bankrupt.",
+        "Customers saw the run, not the internal ledger access or fund use behind it."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-002",
+        "ftx-src-007"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "t4"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "2017-2019",
+          "text": "Alameda was founded in 2017; FTX followed in 2019."
+        },
+        {
+          "date": "Late 2021",
+          "text": "Alameda's net assets exceeded $40 billion."
+        },
+        {
+          "date": "June 2022",
+          "text": "Alameda's net assets fell to about $10 billion."
+        },
+        {
+          "date": "Nov 2, 2022",
+          "text": "Alameda's balance sheet was published; widespread withdrawals followed."
+        },
+        {
+          "date": "Nov 11, 2022",
+          "text": "FTX filed for bankruptcy, unable to meet withdrawals."
+        },
+        {
+          "date": "Jun 12, 2026",
+          "text": "Second Circuit affirmed Bankman-Fried's conviction on seven counts."
+        }
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-007"
+      ],
+      "covers": [
+        "t4",
+        "w3",
+        "w5"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Hindsight: FTX and Alameda shared ownership and control; Alameda was the top customer.",
+        "Hindsight: Alameda had a large FTX credit line and could hold negative balances.",
+        "During the crisis: Alameda's balance sheet was published on November 2, 2022.",
+        "During the crisis: customer withdrawals escalated rapidly after that publication.",
+        "During the crisis: on November 11, 2022, FTX could not pay and filed for bankruptcy."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-002",
+        "ftx-src-007"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "FTX entered Chapter 11 bankruptcy proceedings in November 2022.",
+        "CFTC order (August 2024): $8.7 billion restitution plus $4 billion disgorgement, not customer payouts.",
+        "The Trust distributed $10.3 billion by June 30, 2026, plus about $900 million July 31.",
+        "The Trust says allowed interest-bearing claims reached at least 100% recovery under plan calculations.",
+        "That does not mean every claim was allowed or paid, or paid in original crypto.",
+        "Disputed claims are still under review; claimants must complete KYC and tax steps."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-003",
+        "ftx-src-004",
+        "ftx-src-005",
+        "ftx-src-006"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: an exchange balance is a claim on the operator, not proof assets are held separately.",
+        "Users: check custody and counterparty exposure before leaving large sums on an exchange.",
+        "Users: liquidity is not solvency; shown balances can exceed what is available to withdraw.",
+        "Users: a sudden withdrawal freeze is an immediate crisis signal, not a full solvency check.",
+        "Builders: separate the exchange from affiliated trading firms with enforceable controls and independent governance.",
+        "Builders: public safety claims must match real controls and actual use of customer assets."
+      ],
+      "sourceIds": [
+        "ftx-src-001",
+        "ftx-src-002"
+      ]
+    }
+  }
 }

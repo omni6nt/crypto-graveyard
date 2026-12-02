@@ -123,9 +123,17 @@ export function initArchive(ctx, scenes) {
     }
     return value.slice(0,3);
   }
-  function pageContent(el, kicker, title, value, kind='copy') {
+  // Short, page-sized text written for the book (see data/cases/*.json "book").
+  // Every bullet is budgeted to fit the page with no scrolling and no clipping.
+  const BOOK_KEYS = { background:'background', incident:'incident', causeAnalysis:'causes', timeline:'timeline', warningSigns:'warnings', aftermath:'aftermath', lessons:'lessons' };
+  function bookBlock(key) { return record?.book?.[BOOK_KEYS[key]] || null; }
+  function pageContent(el, kicker, title, value, kind='copy', book=null) {
     const nodes = [h('p',{class:'grabfold-kicker'},kicker),h('h2',{class:'grabfold-page-title'},title)];
-    if (kind === 'timeline' && Array.isArray(value)) {
+    if (book && kind === 'timeline' && Array.isArray(book.items) && book.items.length) {
+      nodes.push(h('ol',{class:'grabfold-timeline'},...book.items.map(item=>h('li',{},h('strong',{},item.date),h('span',{},item.text)))));
+    } else if (book && Array.isArray(book.bullets) && book.bullets.length) {
+      nodes.push(h('ul',{class:'grabfold-list grabfold-summary-list'},...book.bullets.map(point=>h('li',{},point))));
+    } else if (kind === 'timeline' && Array.isArray(value)) {
       nodes.push(h('ol',{class:'grabfold-timeline'},...shortList(value,'timeline').map(item=>h('li',{},h('strong',{},item.date || item.when || ''),h('span',{},description(item.event || item.description))))));
     } else if (kind === 'warnings' && Array.isArray(value)) {
       nodes.push(h('ul',{class:'grabfold-list'},...shortList(value,'warnings').map(item=>h('li',{},typeof item==='string'?item:(item.description || item.sign || item.warning || '')))));
@@ -182,13 +190,13 @@ export function initArchive(ctx, scenes) {
         const i=Number(el.dataset.pageNumber)-1, page=pages[i];
         el.classList.toggle('is-left-page', (i+1)%2===0);
         if(page.crest) {
-          el.replaceChildren(h('div',{class:'grabfold-page-content grabfold-page-content--identity'},h('p',{class:'grabfold-kicker'},`AUTOPSY REPORT · ${String(record.id || activeId).toUpperCase()}`),h('div',{class:'grabfold-crest grabfold-case-logo'},bookLogo(activeId,record.name)),h('h2',{class:'grabfold-page-title'},record.name),h('ul',{class:'grabfold-list grabfold-identity-list'},...[record.shortDescription,record.classification].filter(Boolean).map(point=>h('li',{},point)))));
+          el.replaceChildren(h('div',{class:'grabfold-page-content grabfold-page-content--identity'},h('p',{class:'grabfold-kicker'},`AUTOPSY REPORT · ${String(record.id || activeId).toUpperCase()}`),h('div',{class:'grabfold-crest grabfold-case-logo'},bookLogo(activeId,record.name)),h('h2',{class:'grabfold-page-title'},record.name),h('ul',{class:'grabfold-list grabfold-identity-list'},...(record.book?.identity?.bullets || [record.shortDescription,record.classification]).filter(Boolean).map(point=>h('li',{},point)))));
         } else if(page.end) {
           el.replaceChildren(endOfRecordPage(page.title));
         } else if(page.kind==='sources') {
           el.replaceChildren(h('div',{class:'grabfold-page-content'},h('p',{class:'grabfold-kicker'},`AUTOPSY REPORT · PAGE ${i+1} OF 10`),h('h2',{class:'grabfold-page-title'},page.title),h('ol',{class:'grabfold-list grabfold-source-list'},...(record.sources||[]).map(src=>h('li',{},h('a',{href:src.url,target:'_blank',rel:'noopener noreferrer',title:`${src.publisher||'Source'}: ${src.title}`,'aria-label':`${src.publisher||'Source'}: ${src.title}${src.displayTitle ? `; original page title: ${src.title}` : ''}`},src.displayTitle||src.title))))));
         } else {
-          pageContent(el,`AUTOPSY REPORT · PAGE ${i+1} OF 10`,page.title,record[page.key],page.kind||'copy');
+          pageContent(el,`AUTOPSY REPORT · PAGE ${i+1} OF 10`,page.title,record[page.key],page.kind||'copy',bookBlock(page.key));
         }
         el.append(h('span',{class:'grabfold-folio','aria-hidden':'true'},String(i+1)));
       });

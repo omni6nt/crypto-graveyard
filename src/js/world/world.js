@@ -24,6 +24,7 @@ import { initDeparture } from './scenes/departure.js';
 import { initArchive } from './archive.js';
 import { initEvidenceController } from './evidence-controller.js';
 import { createGhostEncounters } from './ghost-encounters.js';
+import { applyResponsiveVideo } from './responsive-video.js';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -226,6 +227,16 @@ export function initWorld() {
   exitButton?.addEventListener('click', () => {
     if (busy || current === 'departure') return;
     document.body.classList.add('is-departing');
+    // The dusk transition awaits before the departure controller is entered,
+    // which can outlast Chrome's user-activation window. Start the muted film
+    // in the Exit click itself so the later controller play() remains allowed.
+    const closingVideo = scenes.get('departure')?.querySelector('#closing-video');
+    if (closingVideo) {
+      applyResponsiveVideo(closingVideo);
+      closingVideo.muted = true;
+      closingVideo.volume = 0;
+      closingVideo.play().catch(() => {});
+    }
     go('departure', {}, { transition: 'dusk' }).then((started) => {
       if (!started && current !== 'departure') document.body.classList.remove('is-departing');
     });

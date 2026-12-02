@@ -259,7 +259,7 @@
       "author": null,
       "date": "2025-11-02",
       "url": "https://cte.adalet.gov.tr/Home/SayfaDetay/hukumozlu-faruk-fatih-ozerin-intihari-ile-ilgili-iddialara-iliskin-basin-aciklamasi02112025081301",
-      "sourceType": "official_statement",
+      "sourceType": "primary",
       "claimsSupported": [
         "The Justice Ministry reported that Özer died in custody on November 1, 2025, and that judicial and administrative investigations were opened."
       ],
@@ -390,5 +390,168 @@
         "thodex-src-001"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "A cryptocurrency exchange in Turkey, founded by Faruk Fatih Özer.",
+        "In April 2021 its website went down; withdrawals were reported unavailable.",
+        "Prosecutors opened a probe; the financial-crimes watchdog blocked bank accounts."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-004"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "Thodex was a centralized exchange where customers could trade and hold crypto.",
+        "The exchange issued maintenance notices before its website became inaccessible.",
+        "Notices described maintenance and a proposed partnership while withdrawal access was failing.",
+        "The reported 400,000 members figure came from a complainant's lawyer, not an audit."
+      ],
+      "sourceIds": [
+        "thodex-src-001"
+      ],
+      "covers": [
+        "w1",
+        "w3"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "Customers reported that the exchange would not process withdrawals.",
+        "Anadolu Agency reported prosecutors opened an investigation; watchdog MASAK blocked Thodex bank accounts.",
+        "Özer was arrested in Albania on August 30, 2022, according to later reporting.",
+        "He was extradited from Albania to Turkey on April 20, 2023.",
+        "In January 2025, an appeals court reversed parts of the trial judgment and remanded the case.",
+        "Türkiye's Justice Ministry said Özer died in custody on November 1, 2025."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-002",
+        "thodex-src-004",
+        "thodex-src-005"
+      ],
+      "covers": [
+        "w2",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Sources do not show exactly how customer assets were handled or the total loss.",
+        "Custody: customers' assets sat with one centralized exchange, so access depended on it.",
+        "Notices: maintenance notices came first, then the site went down and withdrawals failed.",
+        "The notices did not resolve the reported withdrawal problems.",
+        "Investigation: the access failure was followed by a criminal probe; how assets were handled is uncertain.",
+        "Legal path: the investigation came before the Albania arrest, which came before extradition."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-004"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "Apr 2021",
+          "text": "Maintenance and partnership notices appeared before the website became inaccessible."
+        },
+        {
+          "date": "Apr 22, 2021",
+          "text": "Reportedly, prosecutors opened an investigation; MASAK blocked bank accounts."
+        },
+        {
+          "date": "Aug 30, 2022",
+          "text": "Özer was reportedly arrested in Albania."
+        },
+        {
+          "date": "Apr 20, 2023",
+          "text": "Özer was extradited from Albania to Turkey."
+        },
+        {
+          "date": "Jan 30, 2025",
+          "text": "Appeals court reversed parts of the judgment and remanded the case."
+        },
+        {
+          "date": "Nov 1, 2025",
+          "text": "Justice Ministry said Özer died in custody."
+        }
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-002",
+        "thodex-src-003",
+        "thodex-src-004",
+        "thodex-src-005"
+      ],
+      "covers": [
+        "w1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "During the crisis: maintenance notices came before the website became inaccessible.",
+        "During the crisis: customers reported that the exchange would not process withdrawals.",
+        "During the crisis: notices cited maintenance and a partnership while withdrawals were failing.",
+        "Hindsight: the 400,000-member figure came from a complainant's lawyer, not an audit.",
+        "Hindsight: the 2025 appeals ruling is a later legal development, not a warning."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-002",
+        "thodex-src-003"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Özer was arrested in Albania in August 2022 and extradited in April 2023.",
+        "A trial court later imposed a very long sentence; exact counts need court records.",
+        "In January 2025, an appeals court reversed parts of that judgment and remanded the case.",
+        "Custody on fraud and money-laundering allegations continued after that ruling.",
+        "Türkiye's Justice Ministry said Özer died in custody on November 1, 2025; investigations opened.",
+        "Neither development verifies total customer losses or completed repayment."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-002",
+        "thodex-src-003",
+        "thodex-src-004",
+        "thodex-src-005"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: treat long withdrawal failures and inaccessible exchange sites as serious custody warnings.",
+        "Users: public statements do not prove customer assets remain available.",
+        "Users: do not repeat victim counts or loss totals without a clear source.",
+        "Builders: explain outages clearly, keep customer access and records, and share custody information.",
+        "Builders: state legal status precisely; do not present an earlier trial judgment as final."
+      ],
+      "sourceIds": [
+        "thodex-src-001",
+        "thodex-src-002",
+        "thodex-src-003"
+      ]
+    }
+  }
 }

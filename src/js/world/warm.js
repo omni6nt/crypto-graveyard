@@ -1,5 +1,5 @@
 /**
- * warm.js — prepares the NEXT room's artwork, one file at a time.
+ * warm.js — prepares the NEXT room's artwork in route order.
  *
  * Startup only needs the gate. Every other room's artwork is held back (see the
  * html:not(.warm-*) rules in design-lab.css) and released in a chain that follows

@@ -412,5 +412,170 @@
         "three-arrows-capital-src-005"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "3AC, a crypto investment fund, was incorporated in the British Virgin Islands.",
+        "It operated from Singapore and elsewhere, borrowing from many lenders.",
+        "Its liquidation later involved courts in the BVI, U.S. and Singapore."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-002",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-004"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "3AC was a large crypto fund during a period of rising digital-asset prices.",
+        "3AC had significant lending relationships across crypto firms and counterparties.",
+        "Court-document reporting identified about $3.5 billion owed to 27 crypto firms.",
+        "Those are reported creditor claims, not final allowed claims or cash recoveries.",
+        "Genesis and Voyager were reported to have large exposures."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-005"
+      ],
+      "covers": [
+        "w1"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "In May 2022, the Terra collapse and a crypto market decline contributed to financial stress at 3AC.",
+        "Lenders issued default notices and creditors sought liquidation as 3AC's distress became apparent.",
+        "On June 27, 2022, the BVI High Court ordered liquidation and appointed joint liquidators.",
+        "On July 1, 2022, the liquidators filed a Chapter 15 petition in a U.S. bankruptcy court.",
+        "The U.S. Financial Stability Oversight Council (FSOC) described spillovers to Voyager and other lenders."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-002",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-004",
+        "three-arrows-capital-src-005"
+      ],
+      "covers": [
+        "w2",
+        "t1",
+        "t2",
+        "t3",
+        "w5"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Analysis: leverage and concentrated exposure can turn a market downturn into a network-wide credit event.",
+        "Concentrated exposure left 3AC vulnerable to the Terra losses and the broader market decline.",
+        "Borrowing created obligations that the distressed fund could not meet.",
+        "Market losses contributed to financial stress and then to lender defaults.",
+        "After defaults, creditors sought liquidation, and distress spread to exposed counterparties like Voyager.",
+        "No source here attributes every loss; do not blame one trade or token alone."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "t1",
+        "t2",
+        "t3",
+        "w5"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "May 2022",
+          "text": "Terra collapse and market decline contributed to financial stress at 3AC."
+        },
+        {
+          "date": "Jun 2022",
+          "text": "Lenders issued default notices; creditors sought liquidation."
+        },
+        {
+          "date": "Jun 27, 2022",
+          "text": "BVI High Court ordered liquidation and appointed joint liquidators."
+        },
+        {
+          "date": "Jul 1, 2022",
+          "text": "Liquidators filed a Chapter 15 petition in a New York U.S. court."
+        },
+        {
+          "date": "Aug 22, 2022",
+          "text": "Singapore recognized the BVI liquidation as a foreign main proceeding."
+        },
+        {
+          "date": "Jun 24, 2025",
+          "text": "Singapore Court of Appeal ruled on directors' disclosure and examination orders."
+        }
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-002",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-004",
+        "three-arrows-capital-src-005"
+      ],
+      "covers": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Hindsight: reports identify billions in creditor exposures; the network-wide picture emerged after liquidation.",
+        "During the crisis: price falls were public; the fund's exact leverage and concentration were not.",
+        "During the crisis: default notices and liquidation petitions were seen by affected counterparties.",
+        "Hindsight: liquidators later needed court orders to make directors disclose dealings and produce records.",
+        "During the crisis: spillovers appeared as counterparties restricted services or entered bankruptcy."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w5"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "3AC entered BVI liquidation in June 2022, then U.S. Chapter 15 proceedings.",
+        "Singapore court proceedings continued into 2025, including appeals over directors' disclosure.",
+        "In 2025, Singapore's Court of Appeal upheld key disclosure orders, varying one on examining a director.",
+        "The $3.5 billion owed to 27 firms is a reported claim figure, not a recovery amount.",
+        "Total creditor recovery and the final liquidation outcome were not established in the sources reviewed.",
+        "The FSOC described the collapse as a source of crypto-market contagion."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-002",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-004",
+        "three-arrows-capital-src-005"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: a fund's reputation or reported assets do not remove counterparty risk.",
+        "Users: ask how a fund manages leverage, collateral and liquidity when many firms share exposure.",
+        "Users: a failure at one leveraged intermediary can harm lenders and platforms far beyond the fund.",
+        "Builders: monitor concentration in borrowers, collateral and counterparties; stress-test correlated declines.",
+        "Builders: keep accurate records and governance that liquidators and courts can access in insolvency."
+      ],
+      "sourceIds": [
+        "three-arrows-capital-src-001",
+        "three-arrows-capital-src-003",
+        "three-arrows-capital-src-005"
+      ]
+    }
+  }
 }

@@ -208,9 +208,10 @@ function initGateCinematic(showScene) {
   // ENTER re-checks the orientation and switches clip if the device rotated.
   const primeEntrance = () => {
     const onEntrance = !location.hash || location.hash === '#cemetery';
-    // The poster and gate are already showing here, so let the film buffer its first seconds
-    // (preload=auto) and the first frame is ready when ENTER is pressed.
-    if (stage === 'idle' && onEntrance) primeResponsiveVideo(gateVideo, { preload: 'auto' });
+    // Keep the closed gate responsive while the visitor decides to enter. Fetch only
+    // clip metadata here; play() on the ENTER gesture starts the selected film without
+    // making the page's load event wait on megabytes of video data.
+    if (stage === 'idle' && onEntrance) primeResponsiveVideo(gateVideo, { preload: 'metadata' });
   };
   if (document.readyState === 'complete') primeEntrance();
   else window.addEventListener('load', primeEntrance, { once: true });

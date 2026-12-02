@@ -24,6 +24,7 @@ const CLAIMS = new Set([
 const VISIBILITY = new Set(['pre_incident', 'during_incident', 'hindsight']);
 const DIFFICULTY = new Set(['low', 'medium', 'high']);
 const SOURCE_TYPES = new Set(['primary', 'secondary', 'community', 'reported']);
+const RESEARCH_FRESHNESS_DAYS = 90;
 const root = process.cwd();
 const errors = [];
 const warnings = [];
@@ -76,7 +77,14 @@ for (const [id, name] of EXPECTED) {
     'lessons','sources','intuitionReferences','examination'
   ];
   for (const key of required) if (!(key in data)) fail(file, `missing top-level field "${key}"`);
-  if (data.researchCutoff !== '2026-11-19') warnings.push(`${id}: research cutoff should be refreshed before publication`);
+  const cutoffTime = Date.parse(`${data.researchCutoff}T00:00:00Z`);
+  if (!Number.isFinite(cutoffTime)) {
+    fail(file, 'researchCutoff must be a valid YYYY-MM-DD date');
+  } else {
+    const ageDays = Math.floor((Date.now() - cutoffTime) / 86_400_000);
+    if (ageDays < 0) fail(file, 'researchCutoff cannot be in the future');
+    else if (ageDays > RESEARCH_FRESHNESS_DAYS) warnings.push(`${id}: research cutoff is ${ageDays} days old; refresh before publication`);
+  }
 
   for (const section of ['identity','background','incident','causeAnalysis','aftermath']) {
     if (!data[section] || typeof data[section].description !== 'string') {

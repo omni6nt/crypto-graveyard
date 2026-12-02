@@ -444,5 +444,162 @@
         "celsius-src-004"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "A centralized crypto lending platform; customers deposited assets and earned rewards.",
+        "Founder and CEO Alexander Mashinsky marketed it as a safe alternative to banking.",
+        "It also issued its own token, CEL."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "Mashinsky marketed Celsius as a safe alternative to a bank while customers deposited crypto assets.",
+        "Celsius offered attractive rewards while deploying customer assets into risky strategies.",
+        "The DOJ later described a risky investment fund, not a safe, bank-like service.",
+        "CEL's price was supported by company purchases; DOJ said customer deposits sometimes funded them."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "On June 12, 2022, Celsius halted withdrawals, leaving about $4.7 billion of customer assets inaccessible, per DOJ.",
+        "Celsius filed for Chapter 11 bankruptcy on July 13, 2022.",
+        "Mashinsky pleaded guilty on December 3, 2024 to commodities fraud and securities fraud.",
+        "DOJ said he misled customers and manipulated CEL's price while secretly selling his own.",
+        "On May 8, 2025, he was sentenced to 12 years in prison."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002"
+      ],
+      "covers": [
+        "t4",
+        "t5"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Analysis: Celsius combined custody, high yields, risky strategies and its own token.",
+        "Safety: bank-like marketing was part of the misleading statements in the criminal case.",
+        "Token: the criminal case established Mashinsky's CEL manipulation and material misrepresentations.",
+        "Disclosure: misleading statements obscured risks that a rapid liquidity shock then exposed.",
+        "Liquidity: risky strategies left a gap between expected access and Celsius's ability to pay withdrawals.",
+        "The June 12, 2022 withdrawal halt came first; the Chapter 11 filing followed July 13."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "t2",
+        "t4",
+        "t5"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "2018",
+          "text": "Mashinsky and Celsius began conduct later called a scheme to mislead customers."
+        },
+        {
+          "date": "Jun 12, 2022",
+          "text": "Celsius halted customer withdrawals; about $4.7 billion was inaccessible."
+        },
+        {
+          "date": "Jul 13, 2022",
+          "text": "Celsius filed for Chapter 11 bankruptcy."
+        },
+        {
+          "date": "Jan 31, 2024",
+          "text": "Celsius emerged from Chapter 11 and began plan distributions."
+        },
+        {
+          "date": "Dec 3, 2024",
+          "text": "Mashinsky pleaded guilty to commodities fraud and securities fraud."
+        },
+        {
+          "date": "May 8, 2025",
+          "text": "Mashinsky was sentenced to 12 years and ordered to forfeit $48,393,446."
+        }
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002",
+        "celsius-src-005"
+      ],
+      "covers": [
+        "t2",
+        "t4",
+        "t5"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Before the crisis: Mashinsky marketed Celsius as a safe alternative to a bank.",
+        "Before the crisis: Celsius advertised high yields, but its portfolio and risks were not fully visible.",
+        "Hindsight: criminal proceedings later showed company purchases supported CEL's price.",
+        "Hindsight: DOJ said Mashinsky withdrew about $8 million of his own non-CEL assets before the halt.",
+        "During the crisis: on June 12, 2022, Celsius halted all customer withdrawals."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "t4"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Celsius's Chapter 11 plan took effect January 31, 2024, and it emerged from bankruptcy.",
+        "It began distributing cryptocurrency, cash and, for some creditors, equity in a mining business.",
+        "Stretto's materials describe several creditor classes and reasons some payments may be held.",
+        "Mashinsky was sentenced to 12 years in May 2025 and ordered to forfeit $48,393,446.",
+        "An April 2026 FTC stipulated order resolved the remaining FTC matter with Mashinsky.",
+        "Sources show ongoing distributions, not that every creditor was paid in full."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-003",
+        "celsius-src-004",
+        "celsius-src-005"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: bank-like language does not make a platform a bank; check insurance, custody and withdrawal rights.",
+        "Users: high yields can reflect high risk; ask how returns are generated.",
+        "Users: ask whether the platform can meet withdrawals during market stress.",
+        "Builders: disclose use of customer assets and conflicts involving your own token.",
+        "Builders: do not use customer deposits to support a token price without clear authorization.",
+        "Builders: design liquidity and asset-liability controls for stressed withdrawals."
+      ],
+      "sourceIds": [
+        "celsius-src-001",
+        "celsius-src-002",
+        "celsius-src-005"
+      ]
+    }
+  }
 }

@@ -59,3 +59,53 @@ The Kiro spec and the running project are in this same folder. Kiro planning art
 - The updated Kiro requirement/design/task files describe this revised scope. This work was edited in the shared Kiro project folder; the log does not claim Kiro's agent authored the changes.
 - Live preview verification for this revision completed in the shared workspace at 360, 390, 768, and 1280 CSS-pixel widths. The document retained the selected width and height at each size, all 8 FTX clue cards and 9 source cards rendered, and the official FTX logo loaded.
 - Verified clue selection switches to the source list on phone layout, incorrect matches explain the mismatch and allow retry, correct matches persist and draw a red thread, and dragging a card to its cited source also secures the match. The preview was tested in a simulated browser viewport; no physical phone/tablet or audio hardware pass is claimed.
+
+## Loading speed stabilization · 2026-12-02
+
+### Baseline measured with the Kiro browser harness
+
+| Profile | Page load | LCP | Enter to video playing | Mausoleum artwork after approach |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop, 10 Mbps | 3.19 s | 3.24 s | 130 ms | 656 ms |
+| Mobile, 4 Mbps | 7.78 s | 7.83 s | 131 ms | 5.50 s |
+| Mobile, 1.6 Mbps | 18.47 s | 18.54 s | 306 ms; one waiting event | About 9.00 s after the Mausoleum scene became active |
+
+- The entry video used `preload="auto"` before the visitor entered. Baseline recording showed 1.3 seconds buffered at the 4 Mbps mobile profile and 3.2 seconds at desktop 10 Mbps; the video files are about 18.5–19.5 MB each.
+- The active Mausoleum background and grave art were 1,528,658 and 1,585,674 bytes. At 1.6 Mbps, the measured 30-second artwork guard fired and the original dark fallback was shown while the art continued loading.
+
+### Changes and follow-up checks
+
+- Changed the closed-gate video priming to metadata only. Enter still selects the current-orientation film and begins `play()` from the user click; the original videos are unchanged.
+- Added q92 WebP delivery copies for the existing Mausoleum images and wired the Mausoleum, grave cards, and warm-up tier to those copies. The originals remain in place. Room art fell from 1,528,658 to 238,924 bytes (84.4% smaller); grave art fell from 1,585,674 to 560,010 bytes (64.7% smaller). Combined, these two files use 2,315,398 fewer bytes (74.3% smaller). Chromium comparison at the same dimensions measured mean per-channel error below 1.3/255; the copies were also reviewed side by side.
+- A fresh, unthrottled local browser check confirmed the closed-gate video was at `preload="metadata"` and still played after Enter, and the Mausoleum and grave artwork appeared without a blank fallback. The measured room transition was about 1.5 seconds after clicking Approach with the artwork pre-warmed during arrival. This is not a throttled before/after comparison.
+- No Crypto Graveyard-origin console errors appeared in the local browser log. Chrome wallet-extension errors were present and are unrelated to the site.
+- The after-change throttled automation did not complete: the headless Chrome process launched but its remote-debugging port did not become available. Therefore no after-change mobile LCP, bandwidth, or slow-network timing is claimed. The attempt did not modify site behavior beyond the documented changes.
+- The live Vercel response headers were not measured because the workstation could not open the external HTTPS connection. No hosting cache configuration was changed.
+- Kiro supplied the baseline measurement harness and baseline results. The source edits were applied in the shared repository workspace; this log does not claim Kiro's agent authored the code changes.
+- Final repository checks: JavaScript syntax checks passed for `main.js`, `warm.js`, and `mausoleum.js`, and `git diff --check` passed. The all-case validator still reports the existing invalid `sourceType` on `thodex-src-005` plus a Thodex research-cutoff warning; this speed change did not touch case data.
+
+### H.264 720p video compression trial and playback correction · 2026-12-02
+
+- VLC's installed x264 encoder produced four 720p trial copies. The combined size was 10,147,760 bytes (9.68 MiB) versus the originals' 58,926,995 bytes (56.2 MiB), an 82.8% reduction. The copies are H.264/AVC, fast-start, and omit the audio tracks. They are now kept under the ignored `test-results/perf/rejected-h264-copies/` folder, not in the shipped `assets/` folder.
+- The trial copies were rejected after direct Chrome playback: the video clock advanced from 0.86 s to 10.35 s while the displayed picture remained frozen on the Crypto Graveyard logo. `index.html` was restored to the four original MP4 references. On the original desktop intro, Chrome showed the gate open at 1.11 s. The originals remain unmodified.
+- The black Exit screen was separately reproduced with the original outro: the departure scene became active, but the video stayed paused at 0 s and then returned to the entrance. Root cause: the navigation waits through the dusk transition before calling `play()`, outside Chrome's transient click activation.
+- Added a muted `play()` request synchronously to the Exit button's click handler before navigation begins. Chrome then reported the original desktop outro playing at 0.25 s, showed the closed-gate frame, and returned to the entrance. In a 390×844 emulated viewport the original portrait intro played, Skip reached the existing Coroner dialogue and approach flow, and the Exit action selected the portrait outro and started playback. The full portrait outro visual sequence was not confirmed frame-by-frame.
+- No commit, push, or deployment was made. The fixed local exit behavior and restored original video references still need a real-device and throttled-network check.
+
+## Repository cleanup pass · 2026-12-02
+
+- Removed 33 tracked files confirmed unused or superseded, freeing 19,039,522 bytes (18.16 MiB). This includes 22 image, font, and case-data files (19,024,590 bytes) and 11 obsolete archive documents (14,932 bytes). The working assets folder is now 71 files (114.37 MiB).
+- Consolidated the Evidence Room's byte-identical logos, board artwork, and Jolly Lodger font onto the existing canonical assets. Updated runtime paths, warm-up references, and the Evidence Room validator.
+- Removed the stale inactive `celsius.json` record; `celsius-network.json` remains active. Updated the validator and Kiro spec to reflect the later owner instruction.
+- Removed the historical `docs/archive/` setup guides after confirming the app and current instructions do not reference them. Updated the README.
+- Preserved all active assets, original intro/outro videos, their current delivery copies, Kiro specs/logs, and ignored local test artifacts. No application tests were run, and no commit, push, or deploy occurred.
+- The owner directed and approved this cleanup. The implementation was made in the shared repository workspace; Kiro was used for a read-only review and did not author the cleanup edits.
+- Kiro identified the root `vlc-help.txt` dump and its own temporary ignored scan script as cleanup debris. The scan script was removed. Removal of the VLC dump was attempted at the owner's request, but Windows reports that another process is using it; it remains excluded from this commit until that handle is released. Candidate files still referenced by runtime code, specs or development checks were retained.
+
+## Current local follow-up · 2026-12-02
+
+- The earlier frozen-frame compression trial above was rejected. A separate set of four smaller `*-web.mp4` files was later added and the intro/outro references in `index.html` now point to them. Their combined size is 7,909,814 bytes. This new set has not yet had a complete live-site or slow-network playback review; the earlier trial's Chrome result must not be treated as a test of these files.
+- The closed-gate entrance still primes video metadata only, and the Exit click starts the muted outro before the dusk transition. These are local changes; this commit does not deploy them to Vercel.
+- Added page-sized Autopsy Report copy for all eight cases and the book budget/card-coverage validator. Local validation passed for all eight cases. The check confirms declared source IDs, text budgets, and mechanical overlap with clue-card wording; it is not a substitute for a human play-through.
+- Classified `thodex-src-005` as `primary`, matching its Justice Ministry source page. Updated the research-cutoff validator to flag invalid, future, or older-than-90-day dates instead of requiring one fixed date. Both case validators pass with the current Thodex cutoff.
+- Updated the logo provenance register to match the eight marks loaded by the Mausoleum. Thodex's exact PNG origin and reuse terms are not documented and are marked unverified; the stale Theranos row was removed.

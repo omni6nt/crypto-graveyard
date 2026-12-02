@@ -405,5 +405,163 @@
         "onecoin-src-005"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "Founded in 2014 in Sofia, Bulgaria, by Ruja Ignatova and Karl Greenwood.",
+        "It marketed a purported cryptocurrency through global multi-level marketing.",
+        "U.S. prosecutors: over three million invested; sales topped $4 billion."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "OneCoin was promoted as a rival that could replace Bitcoin, a 'Bitcoin killer'.",
+        "Members received commissions for recruiting others to buy OneCoin packages.",
+        "Customers bought packages that generated OneCoin tokens and were encouraged to resell or recruit.",
+        "DOJ called it a fraudulent cryptocurrency and pyramid scheme, citing guilty-plea and sentencing records."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "Between 2014 and 2019, OneCoin marketed packages globally and raised over $4 billion, according to DOJ.",
+        "DOJ court filings say OneCoin generated over €4 billion in sales and reached millions of participants.",
+        "Co-founder Karl Sebastian Greenwood pleaded guilty to wire fraud and money laundering in December 2022.",
+        "He was sentenced to 20 years in September 2023.",
+        "Co-founder Ruja Ignatova was charged in the U.S. in 2017 and remains at large, says the FBI."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002",
+        "onecoin-src-003"
+      ],
+      "covers": [
+        "t2",
+        "t6"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Analysis: growth relied on an incentive structure that rewarded recruiting and package sales.",
+        "Commissions rewarded recruiting buyers of packages, and package sales drove the recorded growth.",
+        "The cryptocurrency positioning, such as 'Bitcoin killer', helped market those packages.",
+        "Investors lacked the independent verification expected of a transparent public blockchain.",
+        "That lack of verification undermined the cryptocurrency claims used to promote the packages.",
+        "DOJ's court records establish fraud and a pyramid scheme; Greenwood pleaded guilty."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "t2",
+        "t6"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "2014",
+          "text": "OneCoin was co-founded and began operating from Sofia, Bulgaria."
+        },
+        {
+          "date": "2014-2016",
+          "text": "DOJ filings say OneCoin generated over €4 billion in sales."
+        },
+        {
+          "date": "Oct 12, 2017",
+          "text": "Ruja Ignatova was charged in New York; a federal warrant was issued."
+        },
+        {
+          "date": "Dec 16, 2022",
+          "text": "Greenwood pleaded guilty to wire fraud and money laundering."
+        },
+        {
+          "date": "Sep 12, 2023",
+          "text": "Greenwood was sentenced to 20 years in prison."
+        },
+        {
+          "date": "Apr 13, 2026",
+          "text": "DOJ announced a remission process using over $40 million in forfeited assets."
+        }
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002",
+        "onecoin-src-003",
+        "onecoin-src-004"
+      ],
+      "covers": [
+        "t2",
+        "t6"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Before the crisis: members earned commissions for recruiting others to buy OneCoin packages.",
+        "Before the crisis: packages generated OneCoin tokens, and buyers were encouraged to resell or recruit.",
+        "Before the crisis: OneCoin was promoted as a rival capable of replacing Bitcoin.",
+        "Hindsight: the legal record describes a fraudulent cryptocurrency; investors lacked independent verification.",
+        "Hindsight: Ignatova was charged in 2017 and remains at large, according to the FBI."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002",
+        "onecoin-src-003"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Greenwood pleaded guilty in December 2022 and was sentenced to 20 years in September 2023.",
+        "Ignatova remains at large per the FBI's June 2026 update; reward up to $5 million.",
+        "In April 2026, DOJ opened a victim remission process using over $40 million in forfeited assets.",
+        "Eligible petitioners bought OneCoin in 2014-2019 and had a net loss after completed withdrawals.",
+        "The June 30, 2026 filing deadline has passed; no distribution date is available.",
+        "Filing does not guarantee payment."
+      ],
+      "sourceIds": [
+        "onecoin-src-002",
+        "onecoin-src-003",
+        "onecoin-src-004",
+        "onecoin-src-005"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: check for verifiable technology, transferability and liquidity, not promotional claims or dashboards.",
+        "Users: be cautious when pay and status depend on recruiting new buyers, not product demand.",
+        "Builders: call a product decentralized only if users can verify its ledger, supply, transfer rules and custody.",
+        "Users: check recovery eligibility, deadlines and payment status with the official administrator."
+      ],
+      "sourceIds": [
+        "onecoin-src-001",
+        "onecoin-src-002",
+        "onecoin-src-004",
+        "onecoin-src-005"
+      ]
+    }
+  }
 }

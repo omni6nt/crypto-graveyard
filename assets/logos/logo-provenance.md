@@ -1,6 +1,6 @@
 # Logo provenance
 
-All eight files retain the source branding and colors. Four are transparent Wikimedia renderings of published SVGs. The OneCoin PNG was prepared from the company-supplied press image by making its near-white background transparent.
+This register follows the eight marks actually used by the Mausoleum at the time of this review. It records the available origin evidence for each file; a visual match or company attribution does not by itself establish a reuse licence.
 
 | File | Provenance |
 | --- | --- |
@@ -10,5 +10,5 @@ All eight files retain the source branding and colors. Four are transparent Wiki
 | mt-gox.png | [Wikimedia source record](https://commons.wikimedia.org/wiki/File:Logo_of_Mt._Gox.svg) traces the mark to an archived Mt. Gox OTP card guide. Transparent rendering, 960 × 446. A standalone company master was unavailable. |
 | bitconnect.png | [Wikimedia source record](https://commons.wikimedia.org/wiki/File:BitConnect.svg) credits BitConnect and identifies Coinranking as the source in 2018. Transparent rendering of the BCC token mark, 960 × 960. A first-party master was unverified. |
 | three-arrows-capital.png | [Wikimedia source record](https://commons.wikimedia.org/wiki/File:Three_Arrows_Capital_logo.png) attributes the file to the firm's website. The archived PNG has transparency and measures 400 × 67. |
-| theranos.png | [Wikimedia source record](https://commons.wikimedia.org/wiki/File:Theranos_Logo.svg) attributes the SVG to Theranos and its website in 2017. Transparent rendering, 960 × 187. The company-hosted master was unavailable. |
+| thodex.png | This is the Thodex mark used by the live case index. The current repository does not preserve a download URL, original author, or licence for this PNG. [Teyit's April 2021 investigation](https://teyit.org/dosya/thodex-olayi-hakkinda-neler-biliyoruz) documents the historical Thodex site and its notices, but does not identify this exact image file; treat the precise file provenance and reuse terms as unverified. |
 | onecoin.png | [OneCoin's press release](https://www.newswire.ca/news-releases/swedish-police-close-onecoin-investigation-616607784.html) cites the distributor's logo asset, ID 444679. The [distributed image](https://mma.prnewswire.com/media/444679/OneCoin_Logo.jpg) is a 400 × 111 JPEG. This PNG preserves the artwork and removes the near-white background. A native SVG or transparent PNG was unverified. |

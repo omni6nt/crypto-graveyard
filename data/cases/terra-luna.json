@@ -455,5 +455,168 @@
         "terra-luna-src-003"
       ]
     }
-  ]
+  ],
+  "book": {
+    "identity": {
+      "bullets": [
+        "Terraform Labs built Terra, including UST, a stablecoin meant to hold a $1 peg.",
+        "UST was linked to the LUNA token through an exchange relationship.",
+        "Anchor Protocol, a major UST use, advertised yields as high as 20%."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001"
+      ]
+    },
+    "background": {
+      "bullets": [
+        "UST's peg depended on people exchanging UST and LUNA under the protocol's rules.",
+        "That linked confidence in the stablecoin to demand and market value for LUNA.",
+        "Anchor's advertised high yield attracted substantial UST deposits.",
+        "The SEC alleged Terraform and Kwon misrepresented UST's stability and Terra's use by a payment app.",
+        "A jury later found the defendants liable for securities fraud."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-002",
+        "terra-luna-src-005"
+      ],
+      "covers": [
+        "w1",
+        "w2"
+      ]
+    },
+    "incident": {
+      "bullets": [
+        "The SEC complaint describes large UST sales beginning around May 7, 2022 as the peg broke.",
+        "LFG (Luna Foundation Guard) reported major transfers and purchases to defend the peg, May 8-12.",
+        "SEC: UST and Terra tokens fell near zero, erasing over $40 billion in combined market value.",
+        "On April 5, 2024, a jury found Terraform and Do Kwon liable; consent judgment followed June 12.",
+        "In December 2025, Do Kwon was sentenced to 15 years in the separate U.S. criminal case."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-002",
+        "terra-luna-src-003",
+        "terra-luna-src-006"
+      ],
+      "covers": [
+        "w4",
+        "w5",
+        "t6"
+      ]
+    },
+    "causes": {
+      "bullets": [
+        "Analysis: as confidence in UST fell, redemptions pressured LUNA, and falling LUNA hurt confidence.",
+        "High advertised Anchor yields made the system more dependent on continued demand and confidence.",
+        "An earlier May 2021 depeg showed the weakness but did not itself cause the later run.",
+        "The final depeg, with large UST sales from about May 7, 2022, prompted LFG's emergency defense.",
+        "LFG reported major reserve transfers and purchases; its own report is not an independent audit.",
+        "Redemption pressure and falling LUNA value reinforced the collapse; the defense did not prevent it."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-005",
+        "terra-luna-src-006"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "t6"
+      ]
+    },
+    "timeline": {
+      "items": [
+        {
+          "date": "May 2021",
+          "text": "UST depegged; the SEC alleged an undisclosed third party helped restore it."
+        },
+        {
+          "date": "May 7, 2022",
+          "text": "UST depegged again amid large sales, per the SEC complaint."
+        },
+        {
+          "date": "May 2022",
+          "text": "LFG reported using reserves and bitcoin transfers to defend the peg."
+        },
+        {
+          "date": "May 2022",
+          "text": "Tokens fell near zero; SEC said $40 billion+ in market value vanished."
+        },
+        {
+          "date": "Apr 5, 2024",
+          "text": "A jury found Terraform Labs and Do Kwon liable for securities fraud."
+        },
+        {
+          "date": "Dec 11, 2025",
+          "text": "Do Kwon was sentenced to 15 years in the U.S. criminal case."
+        }
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-002",
+        "terra-luna-src-003",
+        "terra-luna-src-006"
+      ],
+      "covers": [
+        "w3",
+        "w4",
+        "w5",
+        "t6"
+      ]
+    },
+    "warnings": {
+      "bullets": [
+        "Before the crisis: Anchor advertised yields as high as 20% on UST deposits; not proof of fraud.",
+        "Before the crisis: UST's redemption path was tied to LUNA, so it depended on confidence and liquidity.",
+        "Hindsight: the SEC alleged a third party helped restore UST's May 2021 peg, undisclosed to investors.",
+        "During the crisis: the SEC complaint describes large UST sales beginning around May 7, 2022.",
+        "During the crisis: LFG reported major transfers and purchases to defend the peg, May 8 to 12."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-005",
+        "terra-luna-src-006"
+      ],
+      "covers": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "aftermath": {
+      "bullets": [
+        "Terraform entered Chapter 11 in January 2024; a liquidating plan was approved in September 2024.",
+        "The SEC's June 2024 judgment includes $4.47 billion in disgorgement, prejudgment interest and penalties.",
+        "Payments are credited through the bankruptcy process, with investor and creditor priority, says the SEC.",
+        "On December 11, 2025, Do Kwon got 15 years and must forfeit over $19 million.",
+        "Claims processing remained active per SEC information reviewed September 18, 2025.",
+        "This does not show that all harmed investors have been paid."
+      ],
+      "sourceIds": [
+        "terra-luna-src-002",
+        "terra-luna-src-003",
+        "terra-luna-src-004"
+      ]
+    },
+    "lessons": {
+      "bullets": [
+        "Users: a stablecoin label does not guarantee cash reserves or a robust redemption path.",
+        "Users: ask what supports a peg and how it behaves when many holders sell at once.",
+        "Users: treat very high advertised yields as a prompt to examine liquidity and sustainability risks.",
+        "Builders: stress-test algorithmic mechanisms against mass redemptions and disclose emergency-defense limits.",
+        "Builders: disclose material interventions, reserve movements and peg-mechanism changes accurately and promptly."
+      ],
+      "sourceIds": [
+        "terra-luna-src-001",
+        "terra-luna-src-005",
+        "terra-luna-src-006"
+      ]
+    }
+  }
 }
