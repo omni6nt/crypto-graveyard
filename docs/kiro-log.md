@@ -1221,3 +1221,25 @@ Sizes are in px. All sizes meet the V2 rules: page title `clamp(22px,2vw,28px)`,
 - **`.kiro/specs/crypto-graveyard-evidence-lab-experience/requirements.md`:** added a dated status note at the top. `.kiro/specs/final-design-v2/` is now the visual authority, Jolly Lodger is approved for all interface and book text, and final-design-v2 takes precedence over conflicting typeface or visual rules, such as the older Harry P headings. The existing requirements are unchanged and kept as history.
 
 No application code, assets or behaviour changed. No tests were run. No commit or push.
+
+### Evidence Room sound cues — thread twang, thread snap, Clue tone
+**Date:** 2026-12-01
+**Kiro feature:** Vibe session (chat-driven implementation and browser check).
+**Task:** Add three quiet Evidence Room cues behind the existing Sound toggle: a taut-thread twang after a correct connection, a thread snap after an incorrect connection, and a tone when Clue is pressed. The generic button click must not play on top of them. Ambience, page turn, the Evidence Room handoff cue and the disabled legacy effects stay as they were.
+**Files Kiro changed:**
+- `src/js/world/sound.js`: added `playEvidenceCue('connect' | 'snap' | 'clue')`, synthesised with Web Audio (no new audio files). It is silent when sound is off. A cue makes `playUiClick()` skip the next generic click only; that skip expires after 400 ms.
+- `src/js/world/evidence-room.js`: correct link calls `sound('connect')`, wrong link `sound('snap')`, Clue `sound('clue')`.
+- `src/js/world/evidence-controller.js`: the room's `sound` hook now calls `playEvidenceCue` instead of the silent legacy `playEffect('select')`.
+**Created and deleted:** `test-results/check-evidence-cues.mjs` (temporary headless-Chrome check in the git-ignored folder).
+**Checks actually run:**
+- `node --check` on `sound.js`, `evidence-room.js`, `evidence-controller.js` and `world.js`: all exit 0.
+- `node scripts/validate-evidence-room-v21.mjs`: PASS for all eight cases.
+- Headless Chrome on `#lab/bitconnect`, with Web Audio node creation logged:
+  - Sound off: correct link, wrong link and Clue created no audio nodes and no audio context.
+  - Sound on: correct link played only the twang, by pin click, thread drag and keyboard Enter. Wrong link played only the snap. Clue played only the Clue tone. No generic click on any of these.
+  - First-pin selection, re-linking a secured thread and the zoom button still played the ordinary click. An early version swallowed a zoom click made within 400 ms of a cue; it was corrected to skip exactly one click and re-tested.
+  - Sound off again: all three actions silent, audio context suspended.
+  - No console errors or warnings.
+**Unverified:** how the cues sound and their levels. The headless browser runs muted, so nobody has listened to them yet.
+**Not done:** nothing was committed, pushed or deployed.
+**Human review or corrections:** None recorded.

@@ -27,6 +27,7 @@ This page records where the project's visual and media assets came from. The pro
 | `ghosts/ghost-spirit-0.webp`, `ghosts/ghost-spirit-1.webp`, `ghosts/ghost-spirit-2.webp` | Supplied in the project owner's Ghost Animation V2.1 ZIP |
 | `gate-closed-landscape.jpg`, `gate-closed-portrait.jpg`, `opening-scene-landscape.mp4`, `opening-scene-portrait.mp4`, `closing-scene-landscape.mp4`, `closing-scene-portrait.mp4` | Images and videos supplied by the project owner |
 | `transition/page-pull.wav` | Supplied with the project owner's book-transition prototype ZIP |
+| `audio/haunted-graveyard-ambience.mp3` | User-provided audio supplied by the project owner on 2026-12-01 as `joelfazhari-haunted-graveyard-ambience-sound-for-halloween-loopable-170880.mp3`. Copied unchanged and renamed. Used as the looping ambience bed behind the Sound button. Original creator per the supplied filename: joelfazhari. License terms were not supplied with the file. |
 
 ## Logos, fonts and software notices
 
@@ -35,3 +36,8 @@ This page records where the project's visual and media assets came from. The pro
 - `fonts/harry-p.ttf` is the Harry P typeface from DaFont; its listing describes it as free. See [the font listing](https://www.dafont.com/harry_p.font).
 - The vendored page-turn library under `assets/vendor/grabfold/` retains its MIT license file.
 - `favicon.svg` is a small project interface icon.
+## Ghost encounter sound cues
+| Files | Origin |
+|---|---|
+| `audio/ghostly-breath-alesiadavina.mp3` | "Eerie Ghostly Breath 1 (Vol 001)" by AlesiaDavina, 13 seconds, from [Pixabay](https://pixabay.com/sound-effects/horror-eerie-ghostly-breath-1-vol-001-158346/). Pixabay Content License. Supplied by the project owner on 2026-12-01 and stored as supplied; the file itself is not edited. Used only for the short apparition ghost encounter: `src/js/world/sound.js` plays a 2.2–2.8 second excerpt starting 0.15 seconds into the recording, with fades, at runtime. Played only while the Sound button is on. |
+| `audio/ghostly-passing-alesiadavina.mp3` | "Ghostly Passing" by AlesiaDavina, from [Pixabay](https://pixabay.com/sound-effects/horror-ghostly-passing-466704/). Pixabay Content License. Supplied by the project owner on 2026-12-01 and stored as supplied; the file itself is not edited. Used for the wanderer, watcher and procession ghost encounters (one cue per encounter, one for the whole procession), with fades at runtime. Played only while the Sound button is on. |

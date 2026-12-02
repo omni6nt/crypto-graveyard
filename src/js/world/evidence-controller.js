@@ -1,5 +1,6 @@
 import { evidenceCases } from './evidence-data.js';
 import { mountEvidence, verdictView } from './evidence-room.js';
+import { playEvidenceCue } from './sound.js';
 
 /** Connect the approved Evidence Room to the shared world router and storage. */
 export function initEvidenceController(ctx, scenes) {
@@ -47,7 +48,8 @@ export function initEvidenceController(ctx, scenes) {
         saved: [],
         save: () => {},
         complete: (record, links) => completeCase(record, id, links),
-        sound: () => ctx.playEffect('select'),
+        // 'connect' | 'snap' | 'clue' — silent while sound is off.
+        sound: (kind) => playEvidenceCue(kind),
         back: () => ctx.go('book', { id }, { transition: 'fog' })
       });
     },

@@ -15,7 +15,7 @@
  * Reduced motion swaps rooms instantly.
  */
 import { loadState, getState, updateState, isPersistent } from './storage.js';
-import { setSoundEnabled, playEffect, soundSupported, setSoundScene } from './sound.js';
+import { setSoundEnabled, playEffect, playUiClick, soundSupported, setSoundScene, playGhostCue } from './sound.js';
 import { fitPlates } from './plate.js';
 import { ensureTier } from './warm.js';
 import { initMausoleum } from './scenes/mausoleum.js';
@@ -31,7 +31,8 @@ const NAV_SECTION = { cemetery: 'cemetery', mausoleum: 'mausoleum', theatre: 'ma
 
 export function initWorld() {
   loadState();
-  updateState((state) => { state.sound = false; });
+  // Reset the live audio engine after a page load, but keep the visitor's
+  // saved preference so the Sound control remains on across refreshes.
   setSoundEnabled(false);
   document.querySelectorAll('video').forEach((video) => { video.muted = true; video.volume = 0; });
   const scenes = new Map([...document.querySelectorAll('[data-scene]')].map((el) => [el.dataset.scene, el]));
@@ -44,12 +45,14 @@ export function initWorld() {
   // the cemetery arrival scene and Mausoleum by the encounter engine.
   function apparitionEnabled() { return true; }
 
-  // Ghost encounters: silent, on the cemetery arrival and in the mausoleum only.
+  // Ghost encounters: on the cemetery arrival and in the mausoleum only.
   // Hauntings are always on in their approved scenes; no scare toggle.
+  // Each encounter has one quiet cue that follows the Sound button (playGhostCue returns null while sound is off).
   const ghosts = createGhostEncounters({
     layer: document.querySelector('#wraith-flight-layer'),
     isEnabled: apparitionEnabled,
     isNavigating: () => busy,
+    startCue: playGhostCue,
   });
 
   const ctx = { go, getState, updateState, playEffect, isBusy: () => busy, currentScene: () => current };
@@ -226,12 +229,12 @@ export function initWorld() {
     });
   });
 
-  // ── Sound is temporarily disabled while the final sound palette is planned.
+  // ── Sound button: controls the enabled sound palette (see sound.js).
   const soundButton = document.querySelector('#world-sound');
   const soundLabel = soundButton?.querySelector('.world-sound__label');
   const renderSound = (on) => {
     if (!soundButton) return;
-    // While site audio is paused, the icon stays visible as an inactive control.
+    // Without Web Audio support the icon stays visible as an inactive control.
     const available = soundSupported();
     soundButton.hidden = false;
     if (!available) on = false;
@@ -240,16 +243,27 @@ export function initWorld() {
     soundButton.setAttribute('aria-label', !available ? 'Sound is temporarily unavailable' : on ? 'Sound on. Turn sound off' : 'Sound off. Turn sound on');
     soundButton.title = !available ? 'Sound is temporarily unavailable' : '';
     if (soundLabel) soundLabel.textContent = !available ? 'Sound unavailable' : on ? 'Sound on' : 'Sound off';
-    document.querySelectorAll('video').forEach((video) => { video.muted = !on; video.volume = on ? 1 : 0; });
+    // Video soundtracks are not part of the enabled sound palette; keep them muted.
+    document.querySelectorAll('video').forEach((video) => { video.muted = true; video.volume = 0; });
   };
   if (soundButton) {
     const wantsSound = getState().sound;
-    renderSound(false);
+    renderSound(wantsSound);
     if (wantsSound) {
-      const resume = () => { renderSound(setSoundEnabled(true)); };
-      window.addEventListener('pointerdown', resume, { once: true });
-      window.addEventListener('keydown', resume, { once: true });
-      renderSound(true);
+      // Browsers suspend audio after refresh until a user gesture. Resume on
+      // the visitor's first interaction, except when they are toggling sound
+      // itself, so the button's own click never immediately reverses state.
+      const resume = (event) => {
+        if (soundButton.contains(event.target)) return;
+        const on = setSoundEnabled(true);
+        if (!on) return;
+        updateState((state) => { state.sound = true; });
+        renderSound(true);
+        window.removeEventListener('pointerdown', resume);
+        window.removeEventListener('keydown', resume);
+      };
+      window.addEventListener('pointerdown', resume);
+      window.addEventListener('keydown', resume);
     }
     soundButton.addEventListener('click', () => {
       if (soundButton.getAttribute('aria-disabled') === 'true') return;
@@ -259,6 +273,19 @@ export function initWorld() {
       renderSound(on);
     });
   }
+  window.addEventListener('crypto-graveyard:sound-start', () => {
+    const on = setSoundEnabled(true);
+    updateState((state) => { state.sound = on; });
+    renderSound(on);
+  });
+
+  // A small click gives button presses tactile feedback. Book navigation has
+  // its own page-turn sound, so don't layer a second cue over that movement.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!target || target.disabled || target.hidden || target.id === 'book-prev' || target.id === 'book-next' || target.classList.contains('book-open')) return;
+    playUiClick();
+  });
 
   // Header height drives nothing in the frozen stage; it is exposed for rooms.
   const header = document.querySelector('.site-header');

@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { getIndex, getCase } from './cases.js';
 import { startEvidenceCurl } from './page-curl-transition.js';
+import { playBookTurn } from './sound.js';
 
 const caseMarks = {
   'terra-luna':['◐','LUNA / TERRA'],
@@ -448,6 +449,14 @@ export function initArchive(ctx, scenes) {
     book.querySelector('.book-open').addEventListener('pointerdown',(event)=>event.stopPropagation());
     book.querySelector('.book-open').addEventListener('click',(event)=>{ event.preventDefault(); event.stopPropagation(); book.turnTo(-1).then(syncIndicator); });
     book.addEventListener('change',()=>{ if(book===activeBook()) syncIndicator(); });
+    // Grabfold emits turnstart for both button turns and touch/mouse gestures.
+    // Start the cue with the physical page movement, not after the turn ends.
+    book.addEventListener('turnstart',()=>{
+      if (book === activeBook()) {
+        const turnDuration = Number(book.getAttribute('duration')) || 760;
+        playBookTurn(turnDuration);
+      }
+    });
     book.addEventListener('turn',()=>{ if(book===activeBook()) { syncIndicator(); scheduleBookContentFit(); } });
   });
   window.addEventListener('resize',syncIndicator,{passive:true});

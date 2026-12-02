@@ -14,9 +14,8 @@
  * Whatever happens, the visitor ends up in the Evidence Room: reduced motion,
  * any exception, or a refused router call all use navigateDirect().
  */
-import { playFile } from './sound.js';
+import { playEvidencePull } from './sound.js';
 
-export const AUDIO_URL = 'assets/transition/page-pull.wav';
 export const CURL_MS = 1550;
 
 const PARCHMENT = '#D7C3A0';      // Aged parchment (back of the page)
@@ -223,7 +222,7 @@ export async function startEvidenceCurl({ ctx, bookScene, button, caseId }) {
     if (!went) return 'fallback';
     if (run.cancel) return 'cancelled';
 
-    try { run.audio = playFile(AUDIO_URL); } catch (error) { console.warn('[page-curl] audio unavailable', error); }
+    try { run.audio = playEvidencePull(CURL_MS); } catch (error) { console.warn('[page-curl] audio unavailable', error); }
     await animate(CURL_MS, draw);
     return 'curl';
   } catch (error) {

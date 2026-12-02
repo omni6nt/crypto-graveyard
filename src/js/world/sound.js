@@ -1,11 +1,17 @@
 /**
  * sound.js — the single global sound system for the world environments.
  *
- * Sound is synthesised with the Web Audio API. The one file-based cue is
- * playFile(), used for the book-to-Evidence-Room page pull.
- *   ambience — night wind (filtered noise with slow gusts) and a faint low drone
- *   effects  — fog transition, bell, gate groan, crow/howl, laughter, and a
- *              breathy spectral tone when the Coroner apparition appears
+ * Enabled sound:
+ *   ambience bed — assets/audio/haunted-graveyard-ambience.mp3, looped
+ *                  gaplessly at a low level under the whole experience.
+ *   evidence cues — playEvidenceCue(): thread twang, thread snap, clue tone.
+ *   ghost cues    — playGhostCue(): one quiet cue per ghost encounter, driven by
+ *                   ghost-encounters.js and stopped with the encounter.
+ *
+ * Legacy sound design, kept in code but silenced by LEGACY_SOUNDS_PAUSED:
+ *   synthesised wind/drone, night calls (crow/howl), playEffect() cues
+ *   (fog transition, bell, gate groan, laughter, apparition) and playFile()
+ *   (the old book-to-Evidence-Room page pull).
  *
  * Default is muted. One master gain controls everything, so ambience and
  * effects can never play over each other at uncontrolled volume. The audio
@@ -19,9 +25,40 @@ let ambienceStarted = false;
 let currentScene = 'cemetery';
 let nightCallTimer = 0;
 
-// Temporary project-wide mute while the final sound palette is being planned.
-// Keep this single switch so the existing sound design can be restored later.
-const AUDIO_PAUSED = true;
+// The older synthesised ambience and effects stay silent while the final
+// sound palette is introduced one sound at a time. Only the ambience bed
+// below is enabled. Keep this switch so the old design can be restored later.
+const LEGACY_SOUNDS_PAUSED = true;
+
+export const AMBIENCE_URL = 'assets/audio/haunted-graveyard-ambience.mp3';
+const PAGE_TURN_URL = 'assets/transition/page-pull.wav';
+let pageTurnSource = null;
+// Ghost encounter cues (AlesiaDavina, Pixabay Content License; see assets/CREDITS.md).
+// 'breath' is excerpted for the apparition; 'passing' serves wanderer, watcher and procession.
+export const GHOST_CUE_URLS = {
+  breath: 'assets/audio/ghostly-breath-alesiadavina.mp3',
+  passing: 'assets/audio/ghostly-passing-alesiadavina.mp3',
+};
+// Subtle levels on the shared master gain. The ambience bed plays at about -44 dBFS RMS.
+const GHOST_CUE_LEVEL = { breath: 0.07, passing: 0.09 };
+const GHOST_CUE_FADE = { breath: { in: 0.45, out: 0.7 }, passing: { in: 0.35, out: 0.9 } };
+// The breath recording is silent for its first ~0.1 s; its natural swell starts just after.
+export const BREATH_EXCERPT_START = 0.15;
+const GHOST_CUE_STOP_FADE = 0.06; // seconds, avoids a click when a cue is cancelled
+const ghostBuffers = new Map();
+let ghostCue = null; // at most one ghost cue exists at a time
+// Gentle bed under the experience (master is 1). The file itself is mastered
+// quietly (about -38.5 dBFS RMS), so 0.5 plays at roughly -44.5 dBFS RMS.
+const AMBIENCE_LEVEL = 0.5;
+const AMBIENCE_FADE_IN = 2.5;  // seconds
+const AMBIENCE_FADE_OUT = 0.8; // seconds
+// Samples quieter than this at the very start/end are treated as MP3 encoder
+// padding and skipped by the loop, so the loop point has no silent gap.
+const PADDING_THRESHOLD = 1e-4;
+
+let ambienceBed = null; // { source, gain } once the file has decoded and started
+let ambienceLoading = null;
+const activeEvidencePulls = new Set();
 
 function makeNoiseBuffer(context, seconds = 4) {
   const buffer = context.createBuffer(1, context.sampleRate * seconds, context.sampleRate);
@@ -93,32 +130,93 @@ function startAmbience() {
   trem.start(now);
 }
 
-function rampMaster(target) {
-  if (!ctx || !master) return;
+function rampParam(param, target, seconds) {
   const now = ctx.currentTime;
-  master.gain.cancelScheduledValues(now);
-  master.gain.setValueAtTime(master.gain.value, now);
-  master.gain.linearRampToValueAtTime(target, now + 0.6);
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(param.value, now);
+  param.linearRampToValueAtTime(target, now + seconds);
+}
+
+function rampMaster(target, seconds = 0.6) {
+  if (!ctx || !master) return;
+  rampParam(master.gain, target, seconds);
+}
+
+/**
+ * Find the audible span of a decoded buffer, skipping near-silent encoder
+ * padding at either end. Returns loop points in seconds.
+ */
+function audibleSpan(buffer) {
+  const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
+  const loud = (i) => channels.some((data) => Math.abs(data[i]) > PADDING_THRESHOLD);
+  let first = 0;
+  while (first < buffer.length - 1 && !loud(first)) first++;
+  let last = buffer.length - 1;
+  while (last > first && !loud(last)) last--;
+  if (last <= first) return { start: 0, end: buffer.duration };
+  return { start: first / buffer.sampleRate, end: (last + 1) / buffer.sampleRate };
+}
+
+/** Load the ambience file once and start it looping, then fade it in. */
+function startAmbienceBed() {
+  if (!ctx || !master) return;
+  if (ambienceBed) {
+    rampParam(ambienceBed.gain.gain, AMBIENCE_LEVEL, AMBIENCE_FADE_IN);
+    return;
+  }
+  if (ambienceLoading) return;
+  ambienceLoading = loadSample(AMBIENCE_URL)
+    .then((buffer) => {
+      if (!ctx || ambienceBed) return;
+      const { start, end } = audibleSpan(buffer);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopStart = start;
+      source.loopEnd = end;
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      source.connect(gain).connect(master);
+      source.start(ctx.currentTime, start);
+      ambienceBed = { source, gain };
+      // If the visitor turned sound off while the file was loading, stay silent.
+      if (enabled) rampParam(gain.gain, AMBIENCE_LEVEL, AMBIENCE_FADE_IN);
+    })
+    .catch((error) => console.warn('[sound] could not load ambience', AMBIENCE_URL, error))
+    .finally(() => { ambienceLoading = null; });
+}
+
+let suspendTimer = 0;
+function fadeOutAmbienceBed() {
+  if (!ctx) return;
+  if (ambienceBed) rampParam(ambienceBed.gain.gain, 0, AMBIENCE_FADE_OUT);
+  // Once the fade has finished, pause the audio context so a muted site does
+  // no audio processing. Turning sound back on resumes it.
+  clearTimeout(suspendTimer);
+  suspendTimer = window.setTimeout(() => {
+    if (!enabled && ctx?.state === 'running') ctx.suspend().catch(() => {});
+  }, AMBIENCE_FADE_OUT * 1000 + 100);
 }
 
 export function setSoundEnabled(on) {
-  if (AUDIO_PAUSED) {
-    enabled = false;
-    clearTimeout(nightCallTimer);
-    nightCallTimer = 0;
-    rampMaster(0);
-    if (ctx?.state === 'running') ctx.suspend().catch(() => {});
-    return false;
-  }
   enabled = Boolean(on);
   if (enabled) {
     if (!ensureContext()) { enabled = false; return false; }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    startAmbience();
-    rampMaster(0.55);
-    scheduleNightCall();
+    rampMaster(1, 0.05);
+    startAmbienceBed();
+    // Decode the short page cue ahead of time so it can begin with the next
+    // book gesture instead of waiting for a network fetch during the turn.
+    loadSample(PAGE_TURN_URL).catch((error) => console.warn('[sound] could not preload page turn', PAGE_TURN_URL, error));
+    preloadGhostCues();
+    if (!LEGACY_SOUNDS_PAUSED) {
+      startAmbience();
+      scheduleNightCall();
+    }
   } else {
-    rampMaster(0);
+    fadeOutAmbienceBed();
+    stopGhostCue();
+    for (const cue of [...activeEvidencePulls]) cue.stop();
     clearTimeout(nightCallTimer);
     nightCallTimer = 0;
   }
@@ -130,7 +228,7 @@ export function isSoundEnabled() {
 }
 
 export function soundSupported() {
-  return !AUDIO_PAUSED && Boolean(window.AudioContext || window.webkitAudioContext);
+  return Boolean(window.AudioContext || window.webkitAudioContext);
 }
 
 export function setSoundScene(name) {
@@ -141,7 +239,7 @@ export function setSoundScene(name) {
 }
 
 function scheduleNightCall() {
-  if (!enabled || !ctx || !['grounds', 'mausoleum'].includes(currentScene)) return;
+  if (LEGACY_SOUNDS_PAUSED || !enabled || !ctx || !['grounds', 'mausoleum'].includes(currentScene)) return;
   nightCallTimer = window.setTimeout(() => {
     if (!enabled) return;
     playEffect(Math.random() < 0.72 ? 'crow' : 'howl');
@@ -172,7 +270,7 @@ function loadSample(url) {
  * @returns {{stop():void}|null}
  */
 export function playFile(url) {
-  if (AUDIO_PAUSED || !enabled || !ctx || !master) return null;
+  if (LEGACY_SOUNDS_PAUSED || !enabled || !ctx || !master) return null;
   let source = null;
   let stopped = false;
   loadSample(url).then((buffer) => {
@@ -195,9 +293,317 @@ export function playFile(url) {
   };
 }
 
+/** Decode the ghost cues ahead of time. A cue that is not decoded when an encounter begins is skipped, never started late. */
+function preloadGhostCues() {
+  if (!ctx) return;
+  for (const [kind, url] of Object.entries(GHOST_CUE_URLS)) {
+    if (ghostBuffers.has(kind)) continue;
+    loadSample(url)
+      .then((buffer) => { ghostBuffers.set(kind, buffer); })
+      .catch((error) => console.warn('[sound] could not preload ghost cue', url, error));
+  }
+}
+
+/** Stop the current ghost cue, if any, with a very short fade. */
+export function stopGhostCue() {
+  ghostCue?.stop();
+}
+
+/**
+ * Play one ghost encounter cue ('breath' or 'passing') through the master gain.
+ * Timing is in seconds from now: the cue begins at `appearAt` and its fade-out reaches silence
+ * at `visibleEnd` (when the ghost is no longer visible); the source never outlives `duration`.
+ * Returns a handle whose stop() silences the cue, or null when nothing plays: sound off, tab
+ * hidden, context not running, or the file not decoded yet. Only one ghost cue exists at once.
+ * @returns {{stop():void}|null}
+ */
+export function playGhostCue(kind, { duration, appearAt = 0, visibleEnd = duration } = {}) {
+  if (!GHOST_CUE_URLS[kind] || !enabled || !ctx || !master || ctx.state !== 'running' || document.hidden) return null;
+  const buffer = ghostBuffers.get(kind);
+  if (!buffer) { preloadGhostCues(); return null; }
+  const span = visibleEnd - appearAt;
+  if (!(span > 0.3) || !(duration >= visibleEnd) || !(appearAt >= 0)) return null;
+
+  stopGhostCue(); // never overlap
+  const offset = kind === 'breath' ? BREATH_EXCERPT_START : 0;
+  const length = Math.min(buffer.duration - offset, duration - appearAt);
+  const level = GHOST_CUE_LEVEL[kind];
+  const fadeIn = Math.min(GHOST_CUE_FADE[kind].in, span * 0.3);
+  const fadeOut = Math.min(GHOST_CUE_FADE[kind].out, span * 0.4);
+  const t0 = ctx.currentTime;
+  const start = t0 + appearAt;
+  const end = start + span;
+
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+  source.buffer = buffer;
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(level, start + fadeIn);
+  gain.gain.setValueAtTime(level, end - fadeOut);
+  gain.gain.linearRampToValueAtTime(0, end);
+  source.connect(gain).connect(master);
+
+  let done = false;
+  const release = () => {
+    try { source.disconnect(); gain.disconnect(); } catch { /* already disconnected */ }
+    if (ghostCue === handle) ghostCue = null;
+  };
+  const handle = {
+    stop() {
+      if (done) return;
+      done = true;
+      const now = ctx.currentTime;
+      try {
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(gain.gain.value, now);
+        gain.gain.linearRampToValueAtTime(0, now + GHOST_CUE_STOP_FADE);
+        source.stop(now + GHOST_CUE_STOP_FADE + 0.01);
+      } catch { /* not started or already ended */ }
+      source.onended = null;
+      // Disconnect after the short fade so cancelling never clicks.
+      window.setTimeout(release, (GHOST_CUE_STOP_FADE + 0.05) * 1000);
+      if (ghostCue === handle) ghostCue = null;
+    },
+  };
+  source.onended = () => { done = true; release(); };
+  ghostCue = handle;
+  source.start(start, offset, length);
+  return handle;
+}
+
+/** Play the book page-turn cue; other legacy file cues remain muted. */
+export function playBookTurn(durationMs = 760) {
+  if (!enabled || !ctx || !master) return;
+  loadSample(PAGE_TURN_URL).then((buffer) => {
+    if (!enabled || !ctx || !master) return;
+    const now = ctx.currentTime;
+    const duration = Math.min(buffer.duration, Math.max(0.1, durationMs / 1000));
+
+    // Rapid turns should never stack the tail of an earlier page sound.
+    if (pageTurnSource) {
+      try { pageTurnSource.stop(now); } catch { /* already stopped */ }
+      try { pageTurnSource.disconnect(); } catch { /* already disconnected */ }
+      pageTurnSource = null;
+    }
+
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    const fadeDuration = Math.min(0.12, duration * 0.2);
+    gain.gain.setValueAtTime(0.45, now);
+    gain.gain.setValueAtTime(0.45, now + duration - fadeDuration);
+    gain.gain.linearRampToValueAtTime(0, now + duration);
+    source.connect(gain).connect(master);
+    source.onended = () => {
+      try { source.disconnect(); gain.disconnect(); } catch { /* already disconnected */ }
+      if (pageTurnSource === source) pageTurnSource = null;
+    };
+    pageTurnSource = source;
+    // The clip duration matches Grabfold's page-turn animation. The short
+    // fade prevents an abrupt cutoff at the exact end of the motion.
+    source.start(now, 0, duration);
+  }).catch((error) => console.warn('[sound] could not play page turn', PAGE_TURN_URL, error));
+}
+
+/**
+ * Play the two-part Evidence Room handoff cue: a short rope throw followed by
+ * the existing page-pull recording, timed to the visual curl's full duration.
+ * Returns a stop handle so a cancelled transition or Sound toggle can silence it.
+ */
+export function playEvidencePull(durationMs = 1550) {
+  if (!enabled || !ctx || !master) return null;
+
+  const duration = Math.max(0.3, durationMs / 1000);
+  const throwDuration = Math.min(0.2, duration * 0.16);
+  const paperDelay = throwDuration * 0.8;
+  const paperDuration = Math.max(0.1, duration - paperDelay);
+  const sources = new Set();
+  const gains = new Set();
+  let stopped = false;
+
+  const disconnectSource = (source, gain) => {
+    sources.delete(source);
+    gains.delete(gain);
+    try { source.disconnect(); gain.disconnect(); } catch { /* already disconnected */ }
+    if (!sources.size) activeEvidencePulls.delete(cue);
+  };
+
+  const cue = {
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      const now = ctx?.currentTime ?? 0;
+      for (const gain of gains) {
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(gain.gain.value, now);
+          gain.gain.linearRampToValueAtTime(0, now + 0.055);
+        } catch { /* context may already be closed */ }
+      }
+      for (const source of sources) {
+        try { source.stop(now + 0.06); } catch { /* already stopped */ }
+      }
+      if (!sources.size) activeEvidencePulls.delete(cue);
+    },
+  };
+  activeEvidencePulls.add(cue);
+
+  // A filtered, descending noise flick gives the red thread a quick throw.
+  const now = ctx.currentTime;
+  const throwBuffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * throwDuration), ctx.sampleRate);
+  const noise = throwBuffer.getChannelData(0);
+  for (let i = 0; i < noise.length; i++) noise[i] = (Math.random() * 2 - 1) * (1 - i / noise.length);
+  const throwSource = ctx.createBufferSource();
+  const throwFilter = ctx.createBiquadFilter();
+  const throwGain = ctx.createGain();
+  throwSource.buffer = throwBuffer;
+  throwFilter.type = 'bandpass';
+  throwFilter.Q.value = 0.7;
+  throwFilter.frequency.setValueAtTime(1500, now);
+  throwFilter.frequency.exponentialRampToValueAtTime(620, now + throwDuration);
+  throwGain.gain.setValueAtTime(0.0001, now);
+  throwGain.gain.linearRampToValueAtTime(0.075, now + 0.025);
+  throwGain.gain.exponentialRampToValueAtTime(0.0001, now + throwDuration);
+  throwSource.connect(throwFilter).connect(throwGain).connect(master);
+  sources.add(throwSource);
+  gains.add(throwGain);
+  throwSource.onended = () => disconnectSource(throwSource, throwGain);
+  throwSource.start(now);
+  throwSource.stop(now + throwDuration);
+
+  // The page-pull asset is already preloaded when sound is enabled. A small
+  // lead lets the thread cast read first; playback rate fits the paper sound
+  // to the remaining curl without changing the animation's timing.
+  loadSample(PAGE_TURN_URL).then((buffer) => {
+    if (stopped || !enabled || !ctx || !master) return;
+    const startAt = ctx.currentTime + paperDelay;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    source.playbackRate.setValueAtTime(Math.min(1.2, Math.max(0.8, buffer.duration / paperDuration)), startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(0.28, startAt + 0.045);
+    gain.gain.setValueAtTime(0.28, startAt + Math.max(0.05, paperDuration - 0.11));
+    gain.gain.linearRampToValueAtTime(0.0001, startAt + paperDuration);
+    source.connect(gain).connect(master);
+    sources.add(source);
+    gains.add(gain);
+    source.onended = () => disconnectSource(source, gain);
+    source.start(startAt);
+    source.stop(startAt + paperDuration + 0.02);
+  }).catch((error) => {
+    activeEvidencePulls.delete(cue);
+    console.warn('[sound] could not play Evidence Room pull', PAGE_TURN_URL, error);
+  });
+
+  return cue;
+}
+
+// An Evidence Room cue replaces the generic button click for the same gesture.
+// The button handler (and a drag's pointerup) runs before the document-level
+// click listener, so the cue skips exactly the next click. The short expiry
+// stops it from swallowing a later, unrelated click if no click follows.
+let uiClickSuppressedUntil = 0;
+
+/** One enveloped voice: fast attack, exponential decay, auto-disconnect. */
+function cueVoice(node, gainNode, startAt, stopAt) {
+  node.onended = () => { try { node.disconnect(); gainNode.disconnect(); } catch { /* already disconnected */ } };
+  node.start(startAt);
+  node.stop(stopAt);
+}
+
+function cueTone(now, { type = 'sine', freq, bendFrom, bendTime = 0.03, peak, attack = 0.004, decay, filter }) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(bendFrom ?? freq, now);
+  if (bendFrom) osc.frequency.exponentialRampToValueAtTime(freq, now + bendTime);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peak, now + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay);
+  (filter ? osc.connect(filter) : osc).connect(gain).connect(master);
+  cueVoice(osc, gain, now, now + attack + decay + 0.02);
+}
+
+function cueNoise(now, { seconds, peak, filterType, frequency, frequencyTo, q = 0.8 }) {
+  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  src.buffer = buffer;
+  filter.type = filterType;
+  filter.Q.value = q;
+  filter.frequency.setValueAtTime(frequency, now);
+  if (frequencyTo) filter.frequency.exponentialRampToValueAtTime(frequencyTo, now + seconds);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peak, now + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + seconds);
+  src.connect(filter).connect(gain).connect(master);
+  cueVoice(src, gain, now, now + seconds + 0.01);
+}
+
+/**
+ * Evidence Room feedback cues. Quiet, short and distinct:
+ *   'connect' — taut-thread twang after a correct connection
+ *   'snap'    — quick thread snap after an incorrect connection
+ *   'clue'    — subtle tone when the visitor presses Clue
+ * Silent when sound is off.
+ */
+export function playEvidenceCue(kind) {
+  if (!enabled || !ctx || !master || ctx.state !== 'running') return;
+  const now = ctx.currentTime;
+  if (kind === 'connect') {
+    // A plucked, tightly strung thread: a brief pitch settle from sharp to
+    // G3, a softer octave partial, and a tiny fibrous pluck transient.
+    const body = ctx.createBiquadFilter();
+    body.type = 'lowpass';
+    body.frequency.value = 2200;
+    cueTone(now, { type: 'triangle', freq: 196, bendFrom: 204, bendTime: 0.04, peak: 0.055, decay: 0.42, filter: body });
+    cueTone(now, { freq: 392, bendFrom: 408, bendTime: 0.04, peak: 0.018, decay: 0.26 });
+    cueNoise(now, { seconds: 0.018, peak: 0.02, filterType: 'bandpass', frequency: 3000, q: 1.2 });
+  } else if (kind === 'snap') {
+    // A sharp, bright crack followed by a dull, falling slack of thread.
+    cueNoise(now, { seconds: 0.05, peak: 0.06, filterType: 'highpass', frequency: 2400, q: 0.7 });
+    const slack = ctx.createBiquadFilter();
+    slack.type = 'lowpass';
+    slack.frequency.value = 600;
+    cueTone(now + 0.012, { type: 'sawtooth', freq: 70, bendFrom: 170, bendTime: 0.12, peak: 0.028, decay: 0.14, filter: slack });
+  } else if (kind === 'clue') {
+    // A soft two-partial glint, rounder and longer than the other cues.
+    cueTone(now, { freq: 659.3, peak: 0.026, attack: 0.02, decay: 0.75 });
+    cueTone(now + 0.06, { freq: 987.8, peak: 0.012, attack: 0.02, decay: 0.6 });
+  } else {
+    return;
+  }
+  uiClickSuppressedUntil = performance.now() + 400;
+}
+
+/** Play a very short, quiet UI click when the soundscape is enabled. */
+export function playUiClick() {
+  if (!enabled || !ctx || !master) return;
+  if (performance.now() < uiClickSuppressedUntil) { uiClickSuppressedUntil = 0; return; }
+  const now = ctx.currentTime;
+  const click = ctx.createOscillator();
+  const gain = ctx.createGain();
+  click.type = 'sine';
+  click.frequency.setValueAtTime(1180, now);
+  click.frequency.exponentialRampToValueAtTime(620, now + 0.045);
+  gain.gain.setValueAtTime(0.022, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+  click.connect(gain).connect(master);
+  click.onended = () => {
+    try { click.disconnect(); gain.disconnect(); } catch { /* already disconnected */ }
+  };
+  click.start(now);
+  click.stop(now + 0.06);
+}
+
 /** Play a short effect. Silent when sound is off. */
 export function playEffect(name) {
-  if (AUDIO_PAUSED || !enabled || !ctx) return;
+  if (LEGACY_SOUNDS_PAUSED || !enabled || !ctx) return;
   const now = ctx.currentTime;
   if (name === 'transition') {
     const src = ctx.createBufferSource();
@@ -292,6 +698,6 @@ export function playEffect(name) {
 
 document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
-  if (document.hidden) ctx.suspend().catch(() => {});
+  if (document.hidden) { stopGhostCue(); ctx.suspend().catch(() => {}); }
   else if (enabled) ctx.resume().catch(() => {});
 });

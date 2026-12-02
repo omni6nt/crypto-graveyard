@@ -192,6 +192,9 @@ function initGateCinematic(showScene) {
   }
   enter.addEventListener('click', () => {
     if (stage !== 'idle') return;
+    // ENTER is a deliberate user gesture, so start the ambience here; browsers
+    // that allow playback can begin immediately while the gate film starts.
+    window.dispatchEvent(new Event('crypto-graveyard:sound-start'));
     stage = 'gates';
     enter.disabled = true;
     root.classList.add('is-entering');

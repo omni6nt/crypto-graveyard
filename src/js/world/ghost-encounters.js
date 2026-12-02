@@ -15,7 +15,9 @@
  *   watcher     one ghost lingers at the edge of the frame
  *   procession  1–4 ghosts, each with its own direction, speed, lane and timing
  *
- * Encounters make no sound.
+ * Sound: each encounter starts at most one quiet cue through the optional startCue callback, chosen by CUE_FOR
+ * (apparition: breath excerpt; wanderer, watcher and the whole procession: one passing cue each). The cue handle
+ * is stopped whenever the encounter stops, so no cue outlives its encounter.
  *
  * The router owns the lifecycle: setScene() on every scene change, interrupt()
  * when navigation starts, and refresh() when it ends.
@@ -29,6 +31,10 @@ export const FIRST_ENCOUNTER_DELAY_MS = 0;
 const SOURCES = [0, 1, 2].map((n) => `assets/ghosts/ghost-spirit-${n}.webp`);
 const DURATION_S = { wanderer: [5, 7], apparition: [2.2, 2.8], watcher: [4, 5.5], procession: [6, 8] };
 const BANDS = 48;
+/** Progress at which the apparition's opacity reaches zero (it is invisible from here to the end). */
+export const APPARITION_VISIBLE_END = .94;
+/** Which cue each encounter type uses. */
+export const CUE_FOR = { wanderer: 'passing', apparition: 'breath', watcher: 'passing', procession: 'passing' };
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => { const v = clamp(x); return v * v * (3 - 2 * v); };
@@ -70,7 +76,7 @@ export function pose(name, spirit, t) {
   if (name === 'apparition') {
     const q = Math.pow(clamp(t), 1.85);  // accelerates, never stops advancing
     return { x: .5 + side * .16 * (1 - q), y: .45 + .09 * q, s: .23 + 1.42 * q,
-      a: smooth(t / .2) * smooth((.94 - t) / .29), r: .025 * Math.sin(t * 22) };
+      a: smooth(t / .2) * smooth((APPARITION_VISIBLE_END - t) / .29), r: .025 * Math.sin(t * 22) };
   }
   if (name === 'watcher') {
     return { x: .5 + side * (.42 + .01 * Math.sin(t * 3)), y: .46 + offset, s: .42,
@@ -99,7 +105,19 @@ export function planEncounter(name, images, rand = Math.random) {
   return { name: 'procession', duration, spirits };
 }
 
-export function createGhostEncounters({ layer, isEnabled, isNavigating = () => false }) {
+/**
+ * When the encounter is visible, in seconds from its start: the cue begins at `appearAt` and its fade-out
+ * ends at `visibleEnd`. Procession is one group, so it spans its first appearance to its last disappearance.
+ */
+export function cueTiming(encounter) {
+  const { name, duration, spirits } = encounter;
+  if (name === 'procession') {
+    return { name, duration, appearAt: Math.min(...spirits.map((s) => s.start)) * duration, visibleEnd: Math.max(...spirits.map((s) => s.start + s.span)) * duration };
+  }
+  return { name, duration, appearAt: 0, visibleEnd: duration * (name === 'apparition' ? APPARITION_VISIBLE_END : 1) };
+}
+
+export function createGhostEncounters({ layer, isEnabled, isNavigating = () => false, startCue = null }) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let scene = '';
   let timer = 0;
@@ -110,6 +128,7 @@ export function createGhostEncounters({ layer, isEnabled, isNavigating = () => f
   let images = null;
   let disposed = false;
   let urgentStart = false;
+  let cue = null;
   const takeBehavior = createBehaviorPicker();
 
   // #cemetery also hosts the gate intro. Ghosts are allowed there only once the
@@ -145,6 +164,8 @@ export function createGhostEncounters({ layer, isEnabled, isNavigating = () => f
     cancelAnimationFrame(frame);
     frame = 0;
     active = null;
+    cue?.stop();
+    cue = null;
     canvas?.remove();
     canvas = null;
     context = null;
@@ -186,6 +207,8 @@ export function createGhostEncounters({ layer, isEnabled, isNavigating = () => f
     if (!context) { stop(); schedule(); return; }
     layer.append(canvas);
     active = { ...planEncounter(name, ready), startedAt: performance.now() };
+    // One cue per encounter (procession included), tied to this encounter's handle.
+    try { cue = startCue?.(CUE_FOR[name], cueTiming(active)) ?? null; } catch (error) { console.warn('[ghosts] cue failed', error); cue = null; }
     frame = requestAnimationFrame(draw);
   }
 
