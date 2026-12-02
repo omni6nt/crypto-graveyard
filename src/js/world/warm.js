@@ -28,7 +28,7 @@ const TIERS = {
   mausoleum: { cls: 'warm-mausoleum', urls: () => [`${A}mausoleum/room-q92.webp`, `${A}mausoleum/grave-q92.webp`], small: () => LOGOS, late: () => [`${A}mausoleum/nominate.webp`] },
   book: { cls: 'warm-book', urls: () => [`${A}casebook-scene-background.png`, `${A}casebook-front-cover.png`, `${A}casebook-back-cover.png`] },
   evidence: { cls: 'warm-evidence', urls: () => [`${A}evidence-board-reference.png`] },
-  'case-closed': { cls: 'warm-case-closed', urls: () => [`${A}case-closed-reference.png`, window.matchMedia(PORTRAIT_QUERY).matches ? `${A}case-closed-coroner-mobile.jpg` : `${A}evidence-room/verdict.png`] },
+  'case-closed': { cls: 'warm-case-closed', urls: () => [window.matchMedia(PORTRAIT_QUERY).matches ? `${A}case-closed-coroner-mobile.jpg` : `${A}evidence-room/verdict.png`] },
   // Shared small backdrop (368 KB) used behind the information rooms, plus the Exit plate.
   rooms: { cls: 'rooms-warm', urls: () => [`${A}cemetery-environment.webp`] },
 };
