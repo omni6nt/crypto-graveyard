@@ -8,7 +8,7 @@
  * Stored fields (no personal data):
  *   selectedCase  — id of the last selected grave, or null
  *   opened        — ids of cases whose Autopsy Theatre has been opened
- *   sound         — boolean sound preference (default false = muted)
+ *   sound         — boolean sound preference (default true on first visit)
  *   bookPage      — { [caseId]: pageIndex } (used by the case book, Stage 2)
  *   evidenceViewed— { [caseId]: [evidenceId] } (used by the laboratory, Stage 3)
  */
@@ -16,7 +16,7 @@ const KEY = 'cg.world';
 const VERSION = 2;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const defaults = () => ({ v: VERSION, selectedCase: null, opened: [], completed: [], sound: false, apparition: true, bookPage: {}, evidenceViewed: {}, evidenceLinks: {}, evidenceRoom: {} });
+const defaults = () => ({ v: VERSION, selectedCase: null, opened: [], completed: [], sound: true, apparition: true, bookPage: {}, evidenceViewed: {}, evidenceLinks: {}, evidenceRoom: {} });
 
 let memory = defaults();
 let persistent = false;

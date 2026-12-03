@@ -15,7 +15,7 @@
  * Reduced motion swaps rooms instantly.
  */
 import { loadState, getState, updateState, isPersistent } from './storage.js';
-import { setSoundEnabled, playEffect, playUiClick, soundSupported, setSoundScene, playGhostCue } from './sound.js';
+import { setSoundEnabled, playEffect, playUiClick, soundSupported, setSoundScene, playGhostCue, playGateCue } from './sound.js';
 import { fitPlates } from './plate.js';
 import { ensureTier } from './warm.js';
 import { initMausoleum } from './scenes/mausoleum.js';
@@ -235,6 +235,33 @@ export function initWorld() {
       applyResponsiveVideo(closingVideo);
       closingVideo.muted = true;
       closingVideo.volume = 0;
+      let gateCueFrame = null;
+      let gateCueStarted = false;
+      const stopWaitingForGateFrame = () => {
+        gateCueStarted = true;
+        closingVideo.removeEventListener('timeupdate', playClosingCueAtGateMotion);
+        if (gateCueFrame !== null) closingVideo.cancelVideoFrameCallback?.(gateCueFrame);
+      };
+      const playClosingCueAtGateMotion = (_now, metadata) => {
+        if (gateCueStarted) return;
+        const filmTime = metadata?.mediaTime ?? closingVideo.currentTime;
+        if (filmTime < 3.3) {
+          if (typeof closingVideo.requestVideoFrameCallback === 'function') {
+            gateCueFrame = closingVideo.requestVideoFrameCallback(playClosingCueAtGateMotion);
+          }
+          return;
+        }
+        stopWaitingForGateFrame();
+        playGateCue('close');
+      };
+      if (typeof closingVideo.requestVideoFrameCallback === 'function') {
+        gateCueFrame = closingVideo.requestVideoFrameCallback(playClosingCueAtGateMotion);
+      } else {
+        closingVideo.addEventListener('timeupdate', playClosingCueAtGateMotion);
+      }
+      ['ended', 'error'].forEach((eventName) => closingVideo.addEventListener(eventName, () => {
+        stopWaitingForGateFrame();
+      }, { once: true }));
       closingVideo.play().catch(() => {});
     }
     go('departure', {}, { transition: 'dusk' }).then((started) => {

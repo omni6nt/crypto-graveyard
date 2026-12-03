@@ -2,6 +2,7 @@ import { initNav } from './nav.js';
 import { loadState } from './world/storage.js';
 import { applyResponsiveVideo, primeResponsiveVideo } from './world/responsive-video.js';
 import { prepareTier, prepareAfter, warmIntroStills, pastGate } from './world/warm.js';
+import { playGateCue } from './world/sound.js';
 
 function initGateCinematic(showScene) {
   const root = document.querySelector('#cemetery');
@@ -37,6 +38,14 @@ function initGateCinematic(showScene) {
   let revealTimer = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   gateVideo.muted = true;
+  let openingCuePlayed = false;
+  const playOpeningCueAtGateMotion = () => {
+    if (stage !== 'gates' || openingCuePlayed || gateVideo.currentTime < 3.65) return;
+    openingCuePlayed = true;
+    gateVideo.removeEventListener('timeupdate', playOpeningCueAtGateMotion);
+    playGateCue('open');
+  };
+  gateVideo.addEventListener('timeupdate', playOpeningCueAtGateMotion);
   const syncSkip = () => { if (skip) skip.hidden = !(stage === 'gates' && !gateVideo.paused && !gateVideo.ended); };
   ['playing', 'pause', 'ended', 'error'].forEach((type) => gateVideo.addEventListener(type, syncSkip));
   // Once the film is fully buffered, nothing is left competing with it: fetch the Coroner stills.
@@ -91,6 +100,7 @@ function initGateCinematic(showScene) {
   }
   function showArrival() {
     if (['arrival', 'coroner', 'cemetery-arrival', 'mausoleum'].includes(stage)) return;
+    gateVideo.removeEventListener('timeupdate', playOpeningCueAtGateMotion);
     warmIntroStills();
     stage = 'arrival';
     publishStage();
@@ -143,6 +153,8 @@ function initGateCinematic(showScene) {
   });
   function resetGate() {
     clearInterval(typingTimer); clearTimeout(advanceTimer); clearTimeout(revealTimer);
+    openingCuePlayed = false;
+    gateVideo.removeEventListener('timeupdate', playOpeningCueAtGateMotion);
     gateVideo.pause(); gateVideo.currentTime = 0;
     stage = 'idle';
     publishStage();
@@ -173,6 +185,8 @@ function initGateCinematic(showScene) {
   });
   function beginVideos() {
     stage = 'gates';
+    openingCuePlayed = false;
+    gateVideo.addEventListener('timeupdate', playOpeningCueAtGateMotion);
     gateFilm.hidden = false;
     root.classList.add('is-playing');
     // Landscape or portrait clip and matching gate poster, chosen at ENTER.

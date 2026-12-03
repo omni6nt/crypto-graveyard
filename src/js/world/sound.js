@@ -7,16 +7,19 @@
  *   evidence cues — playEvidenceCue(): thread twang, thread snap, clue tone.
  *   ghost cues    — playGhostCue(): one quiet cue per ghost encounter, driven by
  *                   ghost-encounters.js and stopped with the encounter.
+ *   gate cues     — playGateCue(): the entrance recording and short edited
+ *                   closing sequence, with a natural impact decay.
  *
  * Legacy sound design, kept in code but silenced by LEGACY_SOUNDS_PAUSED:
  *   synthesised wind/drone, night calls (crow/howl), playEffect() cues
  *   (fog transition, bell, gate groan, laughter, apparition) and playFile()
  *   (the old book-to-Evidence-Room page pull).
  *
- * Default is muted. One master gain controls everything, so ambience and
+ * Sound starts enabled on a first visit; the saved visitor choice is respected
+ * on return. One master gain controls everything, so ambience and
  * effects can never play over each other at uncontrolled volume. The audio
- * context is only created after the visitor turns sound on (a user gesture),
- * and is suspended while the tab is hidden.
+ * context starts after the visitor's first gesture, and is suspended while
+ * the tab is hidden. Muting fades the ambience but leaves its loop running.
  */
 let ctx = null;
 let master = null;
@@ -31,6 +34,18 @@ let nightCallTimer = 0;
 const LEGACY_SOUNDS_PAUSED = true;
 
 export const AMBIENCE_URL = 'assets/audio/haunted-graveyard-ambience.mp3';
+const GATE_CUE_URL = 'assets/audio/gate-heavy-open-close-pixabay.mp3';
+const GATE_CLOSE_CUE_URL = 'assets/audio/gate-close-sequence.mp3';
+const GATE_CUE_SEGMENTS = {
+  open: { offset: 0.05, duration: 2.5 },
+  close: { offset: 0, duration: 1.9 },
+};
+const GATE_CUE_PLAYBACK_RATE = { open: 1, close: 0.88 };
+const GATE_CUE_LEVEL = 0.16;
+const GATE_CLOSE_TAIL_SECONDS = 0.48;
+const GATE_CUE_MAX_LATENESS_MS = 300;
+let gateCueRequest = 0;
+let activeGateCue = null;
 const PAGE_TURN_URL = 'assets/transition/page-pull.wav';
 let pageTurnSource = null;
 // Ghost encounter cues (AlesiaDavina, Pixabay Content License; see assets/CREDITS.md).
@@ -186,16 +201,12 @@ function startAmbienceBed() {
     .finally(() => { ambienceLoading = null; });
 }
 
-let suspendTimer = 0;
 function fadeOutAmbienceBed() {
   if (!ctx) return;
   if (ambienceBed) rampParam(ambienceBed.gain.gain, 0, AMBIENCE_FADE_OUT);
-  // Once the fade has finished, pause the audio context so a muted site does
-  // no audio processing. Turning sound back on resumes it.
-  clearTimeout(suspendTimer);
-  suspendTimer = window.setTimeout(() => {
-    if (!enabled && ctx?.state === 'running') ctx.suspend().catch(() => {});
-  }, AMBIENCE_FADE_OUT * 1000 + 100);
+  // Keep the looping source and audio clock running while muted. Its gain fades
+  // to zero, so unmuting fades in the current point of the loop instead of
+  // restarting it. Tab visibility still suspends the context separately.
 }
 
 export function setSoundEnabled(on) {
@@ -208,12 +219,15 @@ export function setSoundEnabled(on) {
     // Decode the short page cue ahead of time so it can begin with the next
     // book gesture instead of waiting for a network fetch during the turn.
     loadSample(PAGE_TURN_URL).catch((error) => console.warn('[sound] could not preload page turn', PAGE_TURN_URL, error));
+    loadSample(GATE_CUE_URL).catch((error) => console.warn('[sound] could not preload gate cue', GATE_CUE_URL, error));
+    loadSample(GATE_CLOSE_CUE_URL).catch((error) => console.warn('[sound] could not preload closing gate cue', GATE_CLOSE_CUE_URL, error));
     preloadGhostCues();
     if (!LEGACY_SOUNDS_PAUSED) {
       startAmbience();
       scheduleNightCall();
     }
   } else {
+    stopGateCue();
     fadeOutAmbienceBed();
     stopGhostCue();
     for (const cue of [...activeEvidencePulls]) cue.stop();
@@ -261,6 +275,84 @@ function loadSample(url) {
     pending.catch(() => sampleBuffers.delete(url));
   }
   return pending;
+}
+
+/** Stop a gate excerpt cleanly and invalidate any still-loading request. */
+function stopGateCue() {
+  gateCueRequest++;
+  const cue = activeGateCue;
+  activeGateCue = null;
+  if (!cue) return;
+  const now = ctx?.currentTime ?? 0;
+  try {
+    cue.gain.gain.cancelScheduledValues(now);
+    cue.gain.gain.setValueAtTime(cue.gain.gain.value, now);
+    cue.gain.gain.linearRampToValueAtTime(0, now + 0.06);
+    cue.source.stop(now + 0.07);
+  } catch { /* already ended */ }
+}
+
+/**
+ * Play the entrance excerpt or the edited closing sequence. The closing cue
+ * runs slightly slower and adds a quiet, short resonance after the impact.
+ * Late loads are skipped so it cannot drift away from the visible movement.
+ */
+export function playGateCue(direction) {
+  if (!['open', 'close'].includes(direction) || !enabled || !ctx || !master || document.hidden) return;
+  stopGateCue();
+  const cueUrl = direction === 'open' ? GATE_CUE_URL : GATE_CLOSE_CUE_URL;
+  const request = gateCueRequest;
+  const requestedAt = performance.now();
+  loadSample(cueUrl).then((buffer) => {
+    if (request !== gateCueRequest || !enabled || !ctx || !master || ctx.state !== 'running' || document.hidden) return;
+    if (performance.now() - requestedAt > GATE_CUE_MAX_LATENESS_MS) return;
+
+    const segment = GATE_CUE_SEGMENTS[direction];
+    const offset = Math.min(segment.offset, Math.max(0, buffer.duration - 0.1));
+    const duration = Math.min(segment.duration, buffer.duration - offset);
+    if (!(duration > 0.1)) return;
+    const now = ctx.currentTime;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    const playbackRate = GATE_CUE_PLAYBACK_RATE[direction];
+    source.playbackRate.setValueAtTime(playbackRate, now);
+    const playbackDuration = duration / playbackRate;
+    const fade = Math.min(direction === 'close' ? 0.42 : 0.28, playbackDuration * 0.22);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(GATE_CUE_LEVEL, now + 0.07);
+    gain.gain.setValueAtTime(GATE_CUE_LEVEL, now + playbackDuration - fade);
+    gain.gain.linearRampToValueAtTime(0, now + playbackDuration);
+    source.connect(gain);
+    gain.connect(master);
+    let tail = null;
+    let tailGain = null;
+    if (direction === 'close' && typeof ctx.createConvolver === 'function') {
+      // A brief synthetic impulse adds a little outdoor resonance to the slam
+      // without adding another downloaded sound file.
+      const length = Math.ceil(ctx.sampleRate * GATE_CLOSE_TAIL_SECONDS);
+      const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+      for (let channel = 0; channel < impulse.numberOfChannels; channel++) {
+        const samples = impulse.getChannelData(channel);
+        for (let i = 0; i < length; i++) {
+          samples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3.8);
+        }
+      }
+      tail = ctx.createConvolver();
+      tail.buffer = impulse;
+      tailGain = ctx.createGain();
+      tailGain.gain.value = 0.13;
+      gain.connect(tail).connect(tailGain).connect(master);
+    }
+    source.onended = () => {
+      window.setTimeout(() => {
+        try { source.disconnect(); gain.disconnect(); tail?.disconnect(); tailGain?.disconnect(); } catch { /* already disconnected */ }
+        if (activeGateCue?.source === source) activeGateCue = null;
+      }, tail ? GATE_CLOSE_TAIL_SECONDS * 1000 : 0);
+    };
+    activeGateCue = { source, gain, tail, tailGain };
+    source.start(now, offset, duration);
+  }).catch((error) => console.warn('[sound] could not play gate cue', cueUrl, error));
 }
 
 /**
