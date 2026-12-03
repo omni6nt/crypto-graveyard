@@ -1170,8 +1170,8 @@ export const evidenceCases = {
       {
         "id": "t2",
         "title": "Sales expansion",
-        "text": "DOJ court filings state that OneCoin generated more than €4 billion in sales and promoted the scheme to millions of participants.",
-        "preview": "DOJ court filings state that OneCoin generated more than €4 billion in sales and promoted the scheme to millions of participants.",
+        "text": "DOJ records state that OneCoin generated €4.037 billion in sales revenue from Q4 2014 through Q4 2016 and promoted the scheme to millions of participants.",
+        "preview": "DOJ records state that OneCoin generated €4.037 billion in sales revenue from Q4 2014 through Q4 2016 and promoted the scheme to millions of participants.",
         "kind": "clipping",
         "claimType": "court_finding",
         "sources": [

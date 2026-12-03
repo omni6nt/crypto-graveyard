@@ -1,5 +1,7 @@
 # Crypto Graveyard
 
+**Live site:** https://crypto-graveyard-lake.vercel.app/
+
 Where Failed Projects Rest in Peace.
 
 Crypto Graveyard is a Halloween-themed educational investigation of eight well-documented crypto collapses and failures. You pass through the cemetery gate and meet the Coroner. Then you pick a grave in the Mausoleum, read that case's autopsy report, and connect the clues on the Evidence Room board to reach the cause of death.

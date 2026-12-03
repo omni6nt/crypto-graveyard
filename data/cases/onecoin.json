@@ -5,7 +5,7 @@
   "classification": "Court-established international cryptocurrency pyramid scheme and fraud",
   "researchCutoff": "2026-11-19",
   "identity": {
-    "description": "OneCoin Ltd. was founded in 2014 in Sofia, Bulgaria, by Ruja Ignatova and Karl Sebastian Greenwood. It marketed a purported cryptocurrency through a global multi-level-marketing network. Members bought packages and received commissions for recruiting others to purchase packages. U.S. prosecutors stated that more than three million people invested and that the scheme generated over $4 billion in sales during its operation.",
+    "description": "OneCoin Ltd. was founded in 2014 in Sofia, Bulgaria, by Ruja Ignatova and Karl Sebastian Greenwood. It marketed a purported cryptocurrency through a global multi-level-marketing network. Members bought packages and received commissions for recruiting others to purchase packages. DOJ records state that OneCoin generated €4.037 billion in sales revenue from the fourth quarter of 2014 through the fourth quarter of 2016; prosecutors separately said victims invested more than $4 billion worldwide.",
     "sourceIds": [
       "onecoin-src-001",
       "onecoin-src-002"
@@ -48,7 +48,7 @@
     },
     {
       "date": "2014-2016",
-      "event": "DOJ court filings state that OneCoin generated more than €4 billion in sales and promoted the scheme to millions of participants.",
+      "event": "DOJ court filings state that OneCoin generated €4.037 billion in sales revenue from Q4 2014 through Q4 2016 and promoted the scheme to millions of participants.",
       "claimType": "court_finding",
       "sourceIds": [
         "onecoin-src-001"
@@ -411,7 +411,7 @@
       "bullets": [
         "Founded in 2014 in Sofia, Bulgaria, by Ruja Ignatova and Karl Greenwood.",
         "It marketed a purported cryptocurrency through global multi-level marketing.",
-        "U.S. prosecutors: over three million invested; sales topped $4 billion."
+        "DOJ records: €4.037 billion in sales revenue from Q4 2014 through Q4 2016; prosecutors separately said victims invested more than $4 billion worldwide."
       ],
       "sourceIds": [
         "onecoin-src-001",
@@ -438,7 +438,7 @@
     "incident": {
       "bullets": [
         "Between 2014 and 2019, OneCoin marketed packages globally and raised over $4 billion, according to DOJ.",
-        "DOJ court filings say OneCoin generated over €4 billion in sales and reached millions of participants.",
+        "DOJ records state that OneCoin generated €4.037 billion in sales revenue from Q4 2014 through Q4 2016; prosecutors separately said victims invested more than $4 billion worldwide.",
         "Co-founder Karl Sebastian Greenwood pleaded guilty to wire fraud and money laundering in December 2022.",
         "He was sentenced to 20 years in September 2023.",
         "Co-founder Ruja Ignatova was charged in the U.S. in 2017 and remains at large, says the FBI."
@@ -483,7 +483,7 @@
         },
         {
           "date": "2014-2016",
-          "text": "DOJ filings say OneCoin generated over €4 billion in sales."
+          "text": "DOJ records say OneCoin generated €4.037 billion in sales revenue from Q4 2014 through Q4 2016."
         },
         {
           "date": "Oct 12, 2017",
