@@ -10,6 +10,7 @@ This page records where the project's visual and media assets came from. The pro
 | `cemetery-environment.webp`, `coroner-case-closed.png`, `enter-gate-stone.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
 | `mausoleum/room-q92.webp`, `mausoleum/grave-q92.webp`, `mausoleum/nominate.webp` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner; current delivery files are optimized WebP versions |
 | `evidence-room/verdict.png` | AI-generated for Crypto Graveyard with ChatGPT or Gemini, as identified by the project owner |
+| `coroner-notice-ghost.png` | Generated for Crypto Graveyard with OpenAI ImageGen on 2026-12-03 |
 
 ## Format conversions (not new artwork)
 | Files | Origin |

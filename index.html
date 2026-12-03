@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="src/css/jolly-paper-consistency.css">
   <link rel="stylesheet" href="src/css/responsive-coroner.css">
   <link rel="stylesheet" href="src/css/design-lab.css">
+  <link rel="stylesheet" href="src/css/coroner-notice.css?v=4">
 </head>
 <body data-current-scene="cemetery">
 
@@ -232,10 +233,14 @@
 
   <div class="wraith-flight-layer" id="wraith-flight-layer" aria-hidden="true"></div>
 
-  <!-- One persistent control rail. Scares are always available;
-       Exit appears only after the Coroner reaches the cemetery. -->
+  <!-- One persistent control rail. The notice stays available; Exit appears
+       after the Coroner reaches the cemetery. -->
   <div class="persistent-controls" id="persistent-controls" role="region" aria-label="Graveyard controls">
     <div class="persistent-controls__right">
+      <button class="coroner-notice-trigger world-control" id="coroner-notice-trigger" type="button" aria-haspopup="dialog" aria-controls="coroner-notice" aria-label="Open the Coroner’s Notice" title="Coroner’s Notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6M12 7.5h.01"/></svg>
+        <span>Coroner’s Notice</span>
+      </button>
       <button class="world-sound world-control" id="world-sound" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on" hidden>
         <svg class="world-sound__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
@@ -244,15 +249,39 @@
         </svg>
         <span class="visually-hidden world-sound__label">Sound off</span>
       </button>
-      <button class="world-exit world-control" id="world-exit" type="button" aria-haspopup="dialog">
+      <button class="world-exit world-control" id="world-exit" type="button" aria-label="Exit Graveyard" title="Exit Graveyard">
         <svg class="world-exit__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M5 21V9a7 7 0 0 1 14 0v12" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M9 21v-7a3 3 0 0 1 6 0v7M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Exit Graveyard</span>
       </button>
     </div>
   </div>
+
+  <dialog class="coroner-notice" id="coroner-notice" aria-labelledby="coroner-notice-title" aria-describedby="coroner-notice-copy">
+    <div class="coroner-notice__frame">
+      <button class="coroner-notice__close" type="button" aria-label="Close the Coroner’s Notice">×</button>
+      <h2 id="coroner-notice-title">A Notice from the Coroner</h2>
+      <div class="coroner-notice__divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 32 32"><path d="M16 4v20M9 8h14M11 8l-5 9h10L11 8Zm10 0-5 9h10L21 8ZM11 24h10M13 27h6"/></svg>
+        <span></span>
+      </div>
+      <div class="coroner-notice__content" id="coroner-notice-copy">
+        <div class="coroner-notice__copy">
+          <p>Crypto Graveyard is an independent educational archive. Case files draw on publicly available records to examine how these projects unfolded.</p>
+          <p>This material is for historical and educational purposes only. It is not financial, investment, or legal advice, and it is not a recommendation to buy, sell, or hold any digital asset.</p>
+          <p>Project names and logos are shown only to identify the subjects discussed. Their appearance does not imply affiliation, sponsorship, or endorsement by any project, company, person, or organization.</p>
+          <p>Case files summarize selected information in context. Sources are provided with each case so visitors can review the underlying records.</p>
+        </div>
+        <figure class="coroner-notice__specter" aria-hidden="true">
+          <img src="assets/coroner-notice-ghost.png?v=2" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+          <figcaption class="coroner-notice__boo">BOO!</figcaption>
+        </figure>
+      </div>
+      <button class="coroner-notice__return" type="button">Return to the Graveyard</button>
+    </div>
+  </dialog>
 
   <footer class="site-footer scene-footer">
     <p>Crypto Graveyard: educational purposes only. Not financial advice.</p>

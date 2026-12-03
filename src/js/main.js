@@ -3,6 +3,7 @@ import { loadState } from './world/storage.js';
 import { applyResponsiveVideo, primeResponsiveVideo } from './world/responsive-video.js';
 import { prepareTier, prepareAfter, warmIntroStills, pastGate } from './world/warm.js';
 import { playGateCue } from './world/sound.js';
+import './world/coroner-notice.js';
 
 function initGateCinematic(showScene) {
   const root = document.querySelector('#cemetery');
