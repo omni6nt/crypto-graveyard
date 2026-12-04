@@ -30,7 +30,6 @@ I want to grow the archive into sections that cover more of the crypto world, in
 
 ## Current limitations
 
-- The Nominate a Corpse form sends submissions to the project owner's inbox through FormSubmit, an external form service. It has been tested, and test nominations reached the inbox. Whether a message lands in the inbox or a spam folder depends on the receiving mail provider. Setup notes are in `docs/FORM-SUBMISSION-SETUP.md`.
 - Progress is saved only in your browser's local storage. There are no accounts and no server.
 
 ## What is in the repository
