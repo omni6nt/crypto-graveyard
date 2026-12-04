@@ -24,6 +24,10 @@ Then open `http://127.0.0.1:8125/`. Any free port works. Opening `index.html` st
 
 Each case record in `data/cases/` includes linked sources and labels that distinguish court findings, official statements, documented facts, reported claims, allegations and analysis. Each record also gives its research cutoff date.
 
+## What's next
+
+I want to grow the archive into sections that cover more of the crypto world, including exchanges, meme coins, fintech and trading. Visitors will be able to nominate projects for future investigations, with each case grounded in reliable records and sources. I also hope to add seasonal themes and continue improving load times across different devices and network speeds.
+
 ## Current limitations
 
 - The Nominate a Corpse form sends submissions to the project owner's inbox through FormSubmit, an external form service. It has been tested, and test nominations reached the inbox. Whether a message lands in the inbox or a spam folder depends on the receiving mail provider. Setup notes are in `docs/FORM-SUBMISSION-SETUP.md`.
