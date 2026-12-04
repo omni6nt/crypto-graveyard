@@ -33,7 +33,7 @@ const TIERS = {
   rooms: { cls: 'rooms-warm', urls: () => [`${A}cemetery-environment.webp`] },
 };
 // Which step a scene needs, and which step to prepare once the visitor is in that scene.
-const ROOM_TIER = { mausoleum: 'mausoleum', book: 'book', evidence: 'evidence', 'case-closed': 'case-closed', departure: 'rooms', journal: 'rooms', about: 'rooms' };
+const ROOM_TIER = { mausoleum: 'mausoleum', book: 'book', evidence: 'evidence', 'case-closed': 'case-closed', departure: 'rooms', about: 'rooms' };
 const NEXT_TIER = { mausoleum: 'book', book: 'evidence', evidence: 'case-closed' };
 
 const kept = new Map();   // url -> loaded <img>, kept so the decoded bitmap stays available

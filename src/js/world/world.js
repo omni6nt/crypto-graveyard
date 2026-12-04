@@ -6,7 +6,7 @@
  *   #mausoleum          Environment B — Mausoleum (eight graves)
  *   #theatre/<caseId>   Environment C — Autopsy Theatre for one case
  *   #departure          Exit branch — leaving the graveyard
- *   #journal, #about    existing information scenes
+ *   #about              existing information scene
  *
  * Transitions: a fog veil covers the stage, the next room is prepared while
  * covered (so there is never a blank screen), the rooms swap, and the camera
@@ -98,7 +98,7 @@ export function initWorld() {
     ghosts.setScene(name);
     document.body.dataset.currentScene = name;
     if (name === 'cemetery') document.body.classList.remove('is-departing');
-    if (name === 'cemetery') window.dispatchEvent(new CustomEvent('crypto-graveyard:restore-arrival', { detail:{ force:['mausoleum', 'journal'].includes(fromScene) } }));
+    if (name === 'cemetery') window.dispatchEvent(new CustomEvent('crypto-graveyard:restore-arrival', { detail:{ force:fromScene === 'mausoleum' } }));
     document.querySelectorAll('.nav-list a[data-scene-target]').forEach((a) => {
       if (a.dataset.sceneTarget === NAV_SECTION[name]) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
